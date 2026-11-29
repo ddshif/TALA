@@ -1,4 +1,4 @@
-# Third-party notices (release-candidate audit)
+# Third-party notices
 
 The runtime depends on PyTorch and NumPy. Optional data preparation uses
 PyArrow and tiktoken; optional scaling analysis uses SciPy. Official-task
@@ -11,6 +11,6 @@ datasets, prompts, and generated samples are not vendored in this candidate.
 Obtain them from their upstream project and audit the applicable code and data
 licenses before redistribution.
 
-This file does not grant a license for TALA. Public redistribution remains
-blocked until the rights holder approves a repository license and the final
-dependency-license review.
+The repository's [Apache License 2.0](LICENSE) applies to the TALA files it
+covers. It does not grant rights to separately obtained third-party packages,
+datasets, model weights, or evaluation assets.

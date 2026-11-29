@@ -25,9 +25,6 @@ the selected TALA+SWA implementation, in which later recursions jointly attend
 to the full recursion-one history and an overlapping current-recursion Local64
 bank under one normalization denominator.
 
-> This is a release candidate. No license has been authorized yet. Do not
-> redistribute it as open source until the rights holder selects a license.
-
 ## Scope and research-data boundary
 
 The public candidate contains model/training/evaluation code and result-free
@@ -298,5 +295,7 @@ or DOI is claimed by this release candidate.
 }
 ```
 
-No final public license has been selected. Third-party dependencies and their
-upstream locations are listed in `THIRD_PARTY_NOTICES.md`.
+The TALA source code, configurations, and documentation in this repository
+are licensed under the [Apache License 2.0](LICENSE). External dependencies,
+datasets, model weights, and evaluation assets are governed by their respective
+terms. See [Third-party notices](THIRD_PARTY_NOTICES.md).
