@@ -1,0 +1,93 @@
+{
+  "architecture": {
+    "family": "LPT-MLA",
+    "position_banks": "one_Pos32",
+    "rank_lpt": 384
+  },
+  "architecture_id": "lpt_mla_c1_l10",
+  "canonical_FLOPs_breakdown": {
+    "attention_output_projection": 32768000.0,
+    "backward_matmul_flops_per_position": 1383322046.1108398,
+    "executed_recomputation_multiplier": 1.0,
+    "ffn_linear": 393216000.0,
+    "forward_matmul_flops_per_position": 691661023.0554199,
+    "lm_head": 64328960.0,
+    "logical_attention_qk_av": 107549663.05541992,
+    "memory_projection": 44236800.0,
+    "position_projection": 409600.0,
+    "q_projection": 49152000.0,
+    "train_matmul_flops_per_position": 2074983069.1662598
+  },
+  "canonical_FLOPs_per_position": 2074983069.16626,
+  "context_length": 4096,
+  "data_identity": {
+    "limitation": "The historical shuffled-v2 LPT stream is not relabeled as the fresh shuffled-v3 stream. Common-prefix eligibility follows the frozen audit.",
+    "status": "HISTORICAL_DIFFERENT_DATA",
+    "strict_common_stream_eligible": true,
+    "verified_common_prefix_positions": 10000269312
+  },
+  "data_pass_seed": 20261107,
+  "dataset": {
+    "manifest_sha256": "ab26a0432222f9b1f567a2ad3e9805a8c923e993a02af22e6f5565309af8bb81",
+    "path": "${TALA_DATA_ROOT}/dataset.json",
+    "profile": "fineweb_edu_gpt2_10b_shuffled_v2"
+  },
+  "dataset_manifest_sha256": "ab26a0432222f9b1f567a2ad3e9805a8c923e993a02af22e6f5565309af8bb81",
+  "distributed": {
+    "allowed_world_sizes": [
+      8,
+      16,
+      32
+    ],
+    "gradient_accumulation": 8,
+    "micro_batch_size": 1,
+    "world_size": 16
+  },
+  "dropout": 0.0,
+  "endpoints": [
+    {
+      "actual_C": 3000397099046296576,
+      "branch_at_update": 2482,
+      "budget": "C1",
+      "cooldown_updates": 276,
+      "processed_positions": 1445986304,
+      "target_C": 3e+18,
+      "updates_total": 2758
+    }
+  ],
+  "family": "LPT-MLA",
+  "ffn_hidden_size": 2560,
+  "global_batch_size": 128,
+  "head_dim": 64,
+  "heads": 10,
+  "hidden_size": 640,
+  "initializer_std": 0.02,
+  "layers": 10,
+  "loops": 4,
+  "normalization": "update_norm",
+  "objective": "final_only_ntp",
+  "optimizer": {
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "end_lr": 6e-05,
+    "eps": 1e-08,
+    "grad_clip": 1.0,
+    "lr": 0.0006,
+    "name": "AdamW",
+    "weight_decay": 0.1
+  },
+  "paper_display_name": "LPT-MLA",
+  "precision": "bf16",
+  "rms_norm_eps": 1e-06,
+  "rope_dim": 32,
+  "schedule": {
+    "cooldown": "independent_last_10pct_linear_to_6e-5",
+    "stable": "linear_warmup_then_peak"
+  },
+  "seed": 20261027,
+  "stable_end_update": 8272,
+  "vocab_size": 50257,
+  "warmup_updates": 400
+}

@@ -1,0 +1,88 @@
+{
+  "accounting": {
+    "canonical_flops_breakdown": {
+      "attention_output_projection": 47775744.0,
+      "backward_matmul_flops_per_position": 1859657142.1497803,
+      "embedding_table_lookup_flops_excluded": false,
+      "executed_recomputation_multiplier": 1.0,
+      "ffn_linear": 573308928.0,
+      "forward_matmul_flops_per_position": 929828571.0748901,
+      "lm_head": 115792128.0,
+      "logical_attention_qk_av": 87115227.07489014,
+      "memory_projection": 32845824.0,
+      "norm_softmax_rope_optimizer_excluded": true,
+      "position_projection": 1327104.0,
+      "q_projection": 71663616.0,
+      "train_matmul_flops_per_position": 2789485713.2246704
+    },
+    "canonical_flops_per_position": 2789485713.2246704
+  },
+  "architecture": {
+    "mode": "mla",
+    "rank": 264
+  },
+  "architecture_id": "02_mla_s_20b",
+  "batching": {
+    "global_batch_sequences": 128,
+    "gradient_accumulation": 8,
+    "micro_batch_size": 1,
+    "processed_positions_per_update": 524288,
+    "sequence_length": 4096,
+    "world_size": 16
+  },
+  "continuation": {
+    "parent_completed_update": 17166,
+    "parent_public_config_id": "N01-04-MLA-S",
+    "resume_policy": "restore complete optimizer scheduler RNG and global data cursor"
+  },
+  "model": {
+    "context_length": 4096,
+    "dropout": 0.0,
+    "ffn_hidden_size": 4608,
+    "head_dim": 64,
+    "heads": 18,
+    "hidden_size": 1152,
+    "initializer_std": 0.02,
+    "layers": 18,
+    "memory_norm_eps": 1e-05,
+    "objective": "final_only_ntp",
+    "positional_dim": 32,
+    "recursions": 1,
+    "rms_norm_eps": 1e-06,
+    "vocab_size": 50257
+  },
+  "optimizer": {
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "end_lr": 6e-05,
+    "eps": 1e-08,
+    "grad_clip": 1.0,
+    "lr": 0.0006,
+    "name": "AdamW",
+    "weight_decay": 0.1
+  },
+  "paper_display_name": "MLA-S",
+  "schedule": {
+    "cooldown_updates": 3815,
+    "final_lr": 6e-05,
+    "final_update": 38147,
+    "parent_completed_update": 17166,
+    "resume_lr": 0.0006,
+    "resume_policy": "restore complete optimizer scheduler RNG and global data cursor",
+    "stable_end_update": 34332,
+    "warmup_updates_original_10b": 264
+  },
+  "schema": "TALA_PUBLIC_RESOLVED_CONFIG_V1",
+  "training": {
+    "data_manifest_sha256": "cfd8e6931f0f3a49fc9703ba865ca511d4661ae36d6d636bc303e3b8e13dafb9",
+    "data_profile": "fineweb_edu_gpt2_20b_shuffled_v3_prefix10b_locked",
+    "final_processed_positions": 20000014336,
+    "new_updates_after_parent": 20981,
+    "parent_processed_positions": 8999927808,
+    "seed": 20261027,
+    "sequence_permutation_sha256": "57d5a78050d06c079bcbc13c8b805c2acfd08f15acdb844ae59001b408bf8ccf",
+    "tokens_sha256": "8c0d8a923e8ea0c91a84d308a8975190de02f0887e6d012f1885a5270b6ad883"
+  }
+}

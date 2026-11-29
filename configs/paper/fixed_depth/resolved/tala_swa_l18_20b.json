@@ -1,0 +1,103 @@
+{
+  "dataset": {
+    "manifest_sha256": "cfd8e6931f0f3a49fc9703ba865ca511d4661ae36d6d636bc303e3b8e13dafb9",
+    "path": "${TALA_DATA_ROOT}/dataset.json",
+    "profile": "fineweb_edu_gpt2_20b_shuffled_v3_prefix10b_locked"
+  },
+  "paper_display_name": "TALA+SWA",
+  "science": {
+    "architecture": {
+      "base_down_once_per_forward": true,
+      "base_up_once_per_layer_per_forward": true,
+      "base_width": 1088,
+      "family": "TALA_SWA",
+      "global_base_writer_count": 1,
+      "joint_softmax": true,
+      "local_window": 64,
+      "new_local_parameters": false,
+      "r1_global_stage": true,
+      "r2_r4_full_head_local64": true,
+      "source_family": "TALA_SWA",
+      "stage_codec_tied_across_recursions": true,
+      "stage_width": 272,
+      "variant": "TALA-HYBRID-LOCAL64"
+    },
+    "architecture_id": "tala_swa_l18_20b",
+    "canonical_FLOPs_breakdown": {
+      "attention_output_projection": 191102976.0,
+      "backward_matmul_flops_per_position": 7290154358.070969,
+      "base_down_invocations_per_forward": 1.0,
+      "base_projection": 92749824.0,
+      "base_up_invocations_per_layer_per_forward": 1.0,
+      "eliminated_redundant_r1_redecode_projection": 157261824.0,
+      "executed_memory_projection": 228114432.0,
+      "executed_recomputation_multiplier": 1.0,
+      "ffn_linear": 2293235712.0,
+      "forward_matmul_flops_per_position": 3645077179.0354843,
+      "lm_head": 115792128.0,
+      "logical_attention_qk_av": 367607227.0354843,
+      "mean_global_causal_pairs_per_query": 840.2317426204681,
+      "mean_local64_causal_pairs_per_query": 61.55580869317055,
+      "memory_projection": 385376256.0,
+      "position_projection": 5308416.0,
+      "q_projection": 286654464.0,
+      "stage_projection": 135364608.0,
+      "stage_write_decode_invocations_per_layer_per_forward": 4.0,
+      "train_matmul_flops_per_position": 10935231537.106453
+    },
+    "canonical_FLOPs_per_position": 10935231537.106453,
+    "context_length": 4096,
+    "data_pass_seed": 20261107,
+    "dataset_manifest": "${TALA_DATA_ROOT}/dataset.json",
+    "dataset_manifest_sha256": "cfd8e6931f0f3a49fc9703ba865ca511d4661ae36d6d636bc303e3b8e13dafb9",
+    "distributed": {
+      "global_batch_assertion": 128,
+      "gradient_accumulation": 2,
+      "micro_batch_size": 2,
+      "world_size": 32
+    },
+    "dropout": 0.0,
+    "endpoints": [
+      {
+        "actual_C": 2.1870478750960838e+20,
+        "branch_at_update": 34332,
+        "budget": "20B",
+        "cooldown_updates": 3815,
+        "processed_positions": 20000014336,
+        "updates_total": 38147
+      }
+    ],
+    "family": "TALA_SWA",
+    "ffn_hidden_size": 4608,
+    "global_batch_size": 128,
+    "head_dim": 64,
+    "heads": 18,
+    "hidden_size": 1152,
+    "initializer_std": 0.02,
+    "layers": 18,
+    "loops": 4,
+    "new_parameter_seed": 20261118,
+    "normalization": "update_norm",
+    "objective": "final_only_ntp",
+    "optimizer": {
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "end_lr": 6e-05,
+      "eps": 1e-08,
+      "grad_clip": 1.0,
+      "lr": 0.0006,
+      "name": "AdamW",
+      "weight_decay": 0.1
+    },
+    "precision": "bf16",
+    "rms_norm_eps": 1e-06,
+    "rope_dim": 32,
+    "seed": 20261027,
+    "source_family": "TALA_SWA",
+    "stable_end_update": 34332,
+    "vocab_size": 50257,
+    "warmup_updates": 264
+  }
+}

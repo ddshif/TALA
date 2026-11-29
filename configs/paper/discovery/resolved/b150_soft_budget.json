@@ -1,0 +1,75 @@
+{
+  "architecture_id": "b150_soft_budget",
+  "artifact_type": "soft_bank_discovery_diagnostic",
+  "data": {
+    "manifest_sha256": "ab26a0432222f9b1f567a2ad3e9805a8c923e993a02af22e6f5565309af8bb81",
+    "packing_format": "physical_window_rows_v2",
+    "physical_order": "final_sequence_permutation",
+    "profile": "fineweb_edu_gpt2_10b_shuffled_v2",
+    "source_sequence_ids_sha256": "ceb8236094306ac9a01b71f4db862f29c0d764094f10f6d263a5043468dce1c3"
+  },
+  "interpretation_boundary": "All four dense K/V banks are physically written and retained. B_soft is a differentiable usage proxy, not measured cache saving.",
+  "model": {
+    "architecture": "R4_SOFT_BANK_150M",
+    "context_length": 4096,
+    "dropout": 0.0,
+    "ffn_hidden_size": 3072,
+    "gate_temperature": 1.0,
+    "head_dim": 64,
+    "heads": 12,
+    "hidden_size": 768,
+    "layers": 12,
+    "normalization": "update_norm",
+    "objective": "final_only_ntp",
+    "recursions": 4,
+    "rms_ema_decay": 0.99,
+    "rms_norm_eps": 1e-06,
+    "vocab_size": 50257
+  },
+  "paper_display_name": "B150_SOFT_BUDGET",
+  "resources": {
+    "parameter_breakdown": {
+      "gate": 4608,
+      "total": 151868160
+    },
+    "parameter_count": 151868160
+  },
+  "schema": "TALA_DISCOVERY_RESOLVED_CONFIG_V1",
+  "soft_budget": {
+    "actual_bytes_per_token_per_layer": 12288,
+    "actual_materialized_banks": 4,
+    "gate_parameters": 4608,
+    "lambda": 0.04,
+    "physical_pruning": false,
+    "proxy_only": true,
+    "target_proxy_banks": 2.5
+  },
+  "training": {
+    "actual_processed_positions": 10000269312,
+    "global_batch_sequences": 96,
+    "gradient_accumulation": 2,
+    "micro_batch_size": 3,
+    "optimizer": {
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "grad_clip": 1.0,
+      "lr": 0.0006,
+      "name": "AdamW",
+      "weight_decay": 0.1
+    },
+    "precision": "bf16",
+    "schedule": {
+      "decay_start_positions": 9000000000,
+      "end_lr": 6e-05,
+      "name": "WSD",
+      "warmup_positions": 50000000
+    },
+    "seed": 20261026,
+    "target_processed_positions": 10000000000,
+    "updates": 25432,
+    "world_size": 16
+  }
+}

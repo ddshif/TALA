@@ -1,0 +1,87 @@
+{
+  "architecture": {
+    "content_banks": "independent_R1_R2_R3_R4",
+    "parameters_shared_across_recursions": true,
+    "position_banks": "independent_Pos32_R1_R2_R3_R4",
+    "rank": 136,
+    "source_family": "LT_MLA"
+  },
+  "architecture_id": "lt_mla_c3_l16",
+  "canonical_FLOPs_breakdown": {
+    "attention_output_projection": 134217728.0,
+    "backward_matmul_flops_per_position": 4764164418.84375,
+    "executed_recomputation_multiplier": 1.0,
+    "ffn_linear": 1610612736.0,
+    "forward_matmul_flops_per_position": 2382082209.421875,
+    "lm_head": 102926336.0,
+    "logical_attention_qk_av": 275327137.421875,
+    "memory_projection": 53477376.0,
+    "position_projection": 4194304.0,
+    "q_projection": 201326592.0,
+    "train_matmul_flops_per_position": 7146246628.265625
+  },
+  "canonical_FLOPs_per_position": 7146246628.265625,
+  "context_length": 4096,
+  "data_identity": {
+    "status": "FRESH_SHUFFLED_V3",
+    "strict_common_stream_eligible": true
+  },
+  "data_pass_seed": 20261107,
+  "dataset": {
+    "manifest_sha256": "cfd8e6931f0f3a49fc9703ba865ca511d4661ae36d6d636bc303e3b8e13dafb9",
+    "path": "${TALA_DATA_ROOT}/dataset.json",
+    "profile": "fineweb_edu_gpt2_20b_shuffled_v3_prefix10b_locked"
+  },
+  "dataset_manifest_sha256": "cfd8e6931f0f3a49fc9703ba865ca511d4661ae36d6d636bc303e3b8e13dafb9",
+  "distributed": {
+    "global_batch_assertion": 128,
+    "gradient_accumulation": 8,
+    "micro_batch_size": 1,
+    "world_size": 16
+  },
+  "dropout": 0.0,
+  "endpoints": [
+    {
+      "actual_C": 2.9999757657386705e+19,
+      "branch_at_update": 7206,
+      "budget": "C3",
+      "cooldown_updates": 801,
+      "processed_positions": 4197974016,
+      "target_C": 3e+19,
+      "updates_total": 8007
+    }
+  ],
+  "family": "LT_MLA",
+  "ffn_hidden_size": 4096,
+  "global_batch_size": 128,
+  "head_dim": 64,
+  "heads": 16,
+  "hidden_size": 1024,
+  "initializer_std": 0.02,
+  "layers": 16,
+  "loops": 4,
+  "new_parameter_seed": 20261118,
+  "normalization": "update_norm",
+  "objective": "final_only_ntp",
+  "optimizer": {
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "end_lr": 6e-05,
+    "eps": 1e-08,
+    "grad_clip": 1.0,
+    "lr": 0.0006,
+    "name": "AdamW",
+    "weight_decay": 0.1
+  },
+  "paper_display_name": "LT-MLA",
+  "precision": "bf16",
+  "rms_norm_eps": 1e-06,
+  "rope_dim": 32,
+  "seed": 20261027,
+  "source_family": "LT_MLA",
+  "stable_end_update": 24021,
+  "vocab_size": 50257,
+  "warmup_updates": 104
+}

@@ -1,0 +1,92 @@
+{
+  "architecture": {
+    "base_up": "independent_per_physical_layer",
+    "base_width": 704,
+    "base_writer": "R1_L1_pre_attention",
+    "mode": "gall_uniform_tied_stage",
+    "position_banks": "one_Pos32_per_physical_layer",
+    "r1_stage_present": true,
+    "source_family": "TALA",
+    "stage_codec_shared_across_recursions": true,
+    "stage_width": 176
+  },
+  "architecture_id": "tala_c4_l18",
+  "canonical_FLOPs_breakdown": {
+    "attention_output_projection": 191102976.0,
+    "backward_matmul_flops_per_position": 7118708952.599121,
+    "executed_recomputation_multiplier": 1.0,
+    "ffn_linear": 2293235712.0,
+    "forward_matmul_flops_per_position": 3559354476.2995605,
+    "lm_head": 115792128.0,
+    "logical_attention_qk_av": 348460908.29956055,
+    "memory_projection": 322781184.0,
+    "position_projection": 1327104.0,
+    "public_redecode_projection": 0.0,
+    "q_projection": 286654464.0,
+    "train_matmul_flops_per_position": 10678063428.898682
+  },
+  "canonical_FLOPs_per_position": 10678063428.898682,
+  "context_length": 4096,
+  "data_identity": {
+    "status": "FRESH_SHUFFLED_V3",
+    "strict_common_stream_eligible": true
+  },
+  "data_pass_seed": 20261107,
+  "dataset": {
+    "manifest_sha256": "cfd8e6931f0f3a49fc9703ba865ca511d4661ae36d6d636bc303e3b8e13dafb9",
+    "path": "${TALA_DATA_ROOT}/dataset.json",
+    "profile": "fineweb_edu_gpt2_20b_shuffled_v3_prefix10b_locked"
+  },
+  "dataset_manifest_sha256": "cfd8e6931f0f3a49fc9703ba865ca511d4661ae36d6d636bc303e3b8e13dafb9",
+  "distributed": {
+    "global_batch_assertion": 128,
+    "gradient_accumulation": 8,
+    "micro_batch_size": 1,
+    "world_size": 16
+  },
+  "dropout": 0.0,
+  "endpoints": [
+    {
+      "actual_C": 9.999827283056434e+19,
+      "branch_at_update": 16075,
+      "budget": "C4",
+      "cooldown_updates": 1787,
+      "processed_positions": 9364832256,
+      "target_C": 1e+20,
+      "updates_total": 17862
+    }
+  ],
+  "family": "TALA",
+  "ffn_hidden_size": 4608,
+  "global_batch_size": 128,
+  "head_dim": 64,
+  "heads": 18,
+  "hidden_size": 1152,
+  "initializer_std": 0.02,
+  "layers": 18,
+  "loops": 4,
+  "new_parameter_seed": 20261118,
+  "normalization": "update_norm",
+  "objective": "final_only_ntp",
+  "optimizer": {
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "end_lr": 6e-05,
+    "eps": 1e-08,
+    "grad_clip": 1.0,
+    "lr": 0.0006,
+    "name": "AdamW",
+    "weight_decay": 0.1
+  },
+  "paper_display_name": "TALA",
+  "precision": "bf16",
+  "rms_norm_eps": 1e-06,
+  "rope_dim": 32,
+  "seed": 20261027,
+  "source_family": "TALA",
+  "stable_end_update": 16075,
+  "vocab_size": 50257,
+  "warmup_updates": 264
+}

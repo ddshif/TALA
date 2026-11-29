@@ -1,0 +1,85 @@
+{
+  "architecture": {
+    "content_banks": "four independent dense K/V states per physical layer",
+    "local_kv": false,
+    "parameters_shared_across_recursions": true,
+    "position_banks": "one R1 Pos32 state per physical layer",
+    "reader_scope": "same recursion same physical layer"
+  },
+  "architecture_id": "vanilla_lt_c2_l14",
+  "canonical_FLOPs_breakdown": {
+    "backward_matmul_flops_per_position": 5204143616.0,
+    "f16": 25255702528,
+    "f32": 50639855616,
+    "f8": 12611794944,
+    "fit_constant": 0.0,
+    "fit_linear": 1574467328.0,
+    "fit_quadratic": 250880.0,
+    "forward_matmul_flops_per_position": 2602071808.0,
+    "train_matmul_flops_per_position": 7806215424.0
+  },
+  "canonical_FLOPs_per_position": 7806215424.0,
+  "context_length": 4096,
+  "data_identity": {
+    "status": "FRESH_SHUFFLED_V3",
+    "strict_common_stream_eligible": true
+  },
+  "data_pass_seed": 20261107,
+  "dataset": {
+    "manifest_sha256": "cfd8e6931f0f3a49fc9703ba865ca511d4661ae36d6d636bc303e3b8e13dafb9",
+    "path": "${TALA_DATA_ROOT}/dataset.json",
+    "profile": "fineweb_edu_gpt2_20b_shuffled_v3_prefix10b_locked"
+  },
+  "dataset_manifest_sha256": "cfd8e6931f0f3a49fc9703ba865ca511d4661ae36d6d636bc303e3b8e13dafb9",
+  "distributed": {
+    "global_batch_assertion": 128,
+    "gradient_accumulation": 8,
+    "micro_batch_size": 1,
+    "world_size": 16
+  },
+  "dropout": 0.0,
+  "endpoints": [
+    {
+      "actual_C": 9.998478491428848e+18,
+      "branch_at_update": 2198,
+      "budget": "C2",
+      "cooldown_updates": 245,
+      "processed_positions": 1280835584,
+      "rounding_deviation": -1521508571152384.0,
+      "target_C": 1e+19,
+      "updates_total": 2443
+    }
+  ],
+  "family": "LT-MHA-native",
+  "ffn_hidden_size": 3584,
+  "global_batch_size": 128,
+  "head_dim": 64,
+  "heads": 14,
+  "hidden_size": 896,
+  "initializer_std": 0.02,
+  "layers": 14,
+  "loops": 4,
+  "normalization": "update_norm",
+  "objective": "final_only_ntp",
+  "optimizer": {
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "end_lr": 6e-05,
+    "eps": 1e-08,
+    "grad_clip": 1.0,
+    "lr": 0.0006,
+    "name": "AdamW",
+    "weight_decay": 0.1
+  },
+  "paper_display_name": "vanilla-LT",
+  "precision": "bf16",
+  "rms_norm_eps": 1e-06,
+  "rope_dim": 32,
+  "seed": 20261027,
+  "source_family": "VANILLA_LT",
+  "stable_end_update": 6597,
+  "vocab_size": 50257,
+  "warmup_updates": 160
+}

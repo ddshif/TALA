@@ -1,0 +1,23 @@
+{
+  "architecture": "tala_swa",
+  "vocab_size": 257,
+  "num_layers": 2,
+  "hidden_size": 128,
+  "num_heads": 2,
+  "head_dim": 64,
+  "position_dim": 32,
+  "ffn_hidden_size": 512,
+  "recursions": 4,
+  "context_length": 80,
+  "group_span": 2,
+  "base_width": 64,
+  "stage_widths": [16, 16, 16, 16],
+  "tied_stage": true,
+  "local_window": 64,
+  "rms_norm_eps": 1e-6,
+  "initializer_std": 0.02,
+  "dropout": 0.0,
+  "backend": "reference",
+  "initialization_seed": 20261027,
+  "stage_initialization_seed": 20261117
+}

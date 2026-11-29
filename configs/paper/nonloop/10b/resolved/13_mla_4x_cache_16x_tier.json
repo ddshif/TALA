@@ -1,0 +1,102 @@
+{
+  "dataset": {
+    "manifest_sha256": "cfd8e6931f0f3a49fc9703ba865ca511d4661ae36d6d636bc303e3b8e13dafb9",
+    "path": "${TALA_DATA_ROOT}/dataset.json",
+    "profile": "fineweb_edu_gpt2_20b_shuffled_v3_prefix10b_locked"
+  },
+  "paper_display_name": "MLA (4x cache, 16x tier)",
+  "science": {
+    "architecture": {
+      "layer_ranks": [
+        568,
+        560,
+        568,
+        568,
+        560,
+        568,
+        568,
+        560,
+        568,
+        568,
+        560,
+        568,
+        568,
+        560,
+        568,
+        568,
+        560,
+        568
+      ],
+      "mode": "mla_by_layer"
+    },
+    "architecture_id": "13_mla_4x_cache_16x_tier",
+    "canonical_FLOPs_breakdown": {
+      "attention_output_projection": 47775744.0,
+      "backward_matmul_flops_per_position": 1934638518.1497803,
+      "executed_recomputation_multiplier": 1.0,
+      "extra_elementwise_ops_per_position_excluded": 0.0,
+      "ffn_linear": 573308928.0,
+      "forward_matmul_flops_per_position": 967319259.0748901,
+      "lm_head": 115792128.0,
+      "logical_attention_qk_av": 87115227.07489014,
+      "memory_projection": 70336512.0,
+      "norm_softmax_rope_optimizer_excluded": true,
+      "position_projection": 1327104.0,
+      "q_projection": 71663616.0,
+      "token_or_hash_table_lookup_flops_excluded": false,
+      "train_matmul_flops_per_position": 2901957777.2246704
+    },
+    "canonical_FLOPs_per_position": 2901957777.2246704,
+    "context_length": 4096,
+    "data_seed": 20261107,
+    "dataset_manifest": "${TALA_DATA_ROOT}/dataset.json",
+    "distributed": {
+      "global_batch_assertion": 128,
+      "gradient_accumulation": 8,
+      "micro_batch_size": 1,
+      "world_size": 16
+    },
+    "dropout": 0.0,
+    "endpoints": [
+      {
+        "actual_C": 2.9020359304299606e+19,
+        "branch_at_update": 17166,
+        "budget": "10B_positions",
+        "cooldown_updates": 1908,
+        "processed_positions": 10000269312,
+        "updates_total": 19074
+      }
+    ],
+    "ffn_hidden_size": 4608,
+    "global_batch_size": 128,
+    "head_dim": 64,
+    "heads": 18,
+    "hidden_size": 1152,
+    "initializer_std": 0.02,
+    "layers": 18,
+    "loops": 1,
+    "memory_norm_eps": 1e-05,
+    "objective": "final_only_ntp",
+    "optimizer": {
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "end_lr": 6e-05,
+      "eps": 1e-08,
+      "grad_clip": 1.0,
+      "lr": 0.0006,
+      "name": "AdamW",
+      "weight_decay": 0.1
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_dim": 32,
+    "safety_level": "extended",
+    "seed": 20261027,
+    "training_conditions_frozen": true,
+    "validation_budget_seconds": 600,
+    "vocab_size": 50257,
+    "warmup_updates": 264
+  },
+  "training_cohort": "NONLOOP_10B_V3"
+}
