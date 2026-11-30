@@ -15,9 +15,13 @@ and values at the same token positions before attention.
 
 ## Explainer video
 
-https://github.com/user-attachments/assets/5f334bec-51d7-439e-b838-ac6deabc397b
+[![Watch the TALA explainer. One token-derived Base feeds every loop. Each execution adds its own Stage contribution to form content K/V.](docs/media/tala-explainer-cover.png)](#play-the-video)
 
-[Download full explainer · 2:52 · 1080p MP4](docs/media/tala-explainer.mp4?raw=true) ·
+### Play the video
+
+https://github.com/user-attachments/assets/b94c817d-034e-4b8f-a067-f845047613c7
+
+[Download full explainer · 2:55 · 1080p MP4](docs/media/tala-explainer.mp4?raw=true) ·
 [English subtitles](docs/media/tala-explainer.en.srt?raw=true) ·
 [Animated preview](docs/media/tala-explainer-preview.gif)
 
