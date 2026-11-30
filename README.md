@@ -33,9 +33,9 @@ https://github.com/user-attachments/assets/b94c817d-034e-4b8f-a067-f845047613c7
 
 ### 播放中文版
 
-https://github.com/user-attachments/assets/a9dc867c-35c8-46d7-858e-d4c07cd89807
+https://github.com/user-attachments/assets/4e0ef5aa-7855-47ff-901b-704de131eb76
 
-[下载 1080p 完整视频 · 3:22](docs/media/tala-explainer-zh-cn.mp4?raw=true) ·
+[下载 1080p 完整视频 · 3:38](docs/media/tala-explainer-zh-cn.mp4?raw=true) ·
 [简体中文字幕](docs/media/tala-explainer.zh-cn.srt?raw=true)
 
 ## Architecture
