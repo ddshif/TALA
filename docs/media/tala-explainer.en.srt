@@ -1,0 +1,151 @@
+1
+00:00:00,300 --> 00:00:03,300
+Why store the same token's information again and again?
+
+2
+00:00:03,567 --> 00:00:07,600
+A looped Transformer reuses one stack of weights across several passes.
+
+3
+00:00:07,867 --> 00:00:11,167
+But each execution writes its own key-value history.
+
+4
+00:00:11,433 --> 00:00:15,267
+Twelve layers, run four times, mean forty-eight KV histories.
+
+5
+00:00:15,533 --> 00:00:17,433
+How much of that memory could we share?
+
+6
+00:00:18,033 --> 00:00:22,933
+We let each pass learn to mix its own KV bank with earlier banks at the
+same layer.
+
+7
+00:00:23,200 --> 00:00:27,100
+Then we added a soft storage penalty. All four banks stayed in memory.
+
+8
+00:00:27,367 --> 00:00:32,533
+For the fourth pass, the first bank's key weight rose from point one seven
+to point four one.
+
+9
+00:00:32,800 --> 00:00:37,100
+The middle banks still mattered. So we kept room for information that
+changes.
+
+10
+00:00:37,667 --> 00:00:41,033
+We first shared a base across recursions within each layer.
+
+11
+00:00:41,300 --> 00:00:45,333
+Then we widened the sharing groups, until all twelve layers read one base.
+
+12
+00:00:45,600 --> 00:00:50,300
+In this sweep, full-stack sharing cut KV storage by about forty-four
+percent.
+
+13
+00:00:50,567 --> 00:00:52,833
+Validation NLL fell as well.
+
+14
+00:00:53,433 --> 00:00:56,867
+That gives us TALA: Token-Anchored Latent Attention.
+
+15
+00:00:57,133 --> 00:01:03,267
+Before contextual attention, we project each token's initial representation
+into one global base.
+
+16
+00:01:03,533 --> 00:01:06,733
+Every physical layer can read it with its own up-projections.
+
+17
+00:01:07,000 --> 00:01:11,933
+Each execution also projects its current hidden state into a narrow stage
+latent.
+
+18
+00:01:12,200 --> 00:01:17,867
+Projection weights are reused across passes. Stage states are specific to
+each execution.
+
+19
+00:01:18,133 --> 00:01:24,033
+At each historical position, we add the decoded base and stage keys. We do
+the same for values.
+
+20
+00:01:24,300 --> 00:01:29,167
+The query reads the entire causal history for this execution, with one
+softmax.
+
+21
+00:01:29,433 --> 00:01:33,533
+The base comes from the existing embedding, with no extra token table.
+
+22
+00:01:34,200 --> 00:01:37,700
+Across contexts, the same token supplies the same base.
+
+23
+00:01:37,967 --> 00:01:48,333
+In a held-out probe, token identity predicted TALA's stage-key scores less
+well than independent MLA's native-key scores, across all four passes.
+
+24
+00:01:48,600 --> 00:01:55,367
+That supports a division of labor: stage keys refine retrieval, and stage
+values add contextual content.
+
+25
+00:01:55,933 --> 00:02:02,700
+We compared four architectures across four training compute budgets, using
+ninety-two model and data allocations.
+
+26
+00:02:02,967 --> 00:02:07,133
+At every budget, TALA had the lowest observed validation loss.
+
+27
+00:02:07,400 --> 00:02:15,733
+At a validation NLL of two point six five, fitted savings range from
+twenty-three point seven to fifty-seven point two percent.
+
+28
+00:02:16,000 --> 00:02:18,167
+The vanilla estimate is extrapolated.
+
+29
+00:02:18,767 --> 00:02:25,100
+In a separate twenty-billion-token run, we held depth fixed, at roughly
+four hundred fifty million parameters.
+
+30
+00:02:25,367 --> 00:02:32,900
+Against vanilla, TALA used about one twelfth of the KV cache and
+twenty-eight point four percent fewer training FLOPs.
+
+31
+00:02:33,167 --> 00:02:36,700
+Validation loss and both downstream averages improved.
+
+32
+00:02:36,967 --> 00:02:41,667
+We also saw gains at nearly matched cache sizes, and in Transformers
+without loops.
+
+33
+00:02:42,400 --> 00:02:45,667
+Share what remains useful across computation stages.
+
+34
+00:02:45,933 --> 00:02:47,400
+Preserve what changes.
