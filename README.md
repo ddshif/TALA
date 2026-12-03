@@ -9,34 +9,17 @@ one token-derived **Base** shared across the full stack and a compact **Stage**
 for each execution. Each layer decodes and adds their contributions to keys
 and values at the same token positions before attention.
 
-[English video](#explainer-video) · [中文视频](#中文视频) · [Architecture](#architecture) ·
+[Architecture](#architecture) ·
 [Results](#paper-highlights) · [Quick start](#quick-start) ·
 [Reproduction](#reproducing-paper-experiments) · [Citation](#citation-and-license)
 
-## Explainer video
-
-[![Watch the TALA explainer. One token-derived Base feeds every loop. Each execution adds its own Stage contribution to form content K/V.](docs/media/tala-explainer-cover.png)](#play-the-video)
-
-### Play the video
+## English explainer
 
 https://github.com/user-attachments/assets/b94c817d-034e-4b8f-a067-f845047613c7
 
-[Download full explainer · 2:55 · 1080p MP4](docs/media/tala-explainer.mp4?raw=true) ·
-[English subtitles](docs/media/tala-explainer.en.srt?raw=true) ·
-[Animated preview](docs/media/tala-explainer-preview.gif)
-
 ## 中文视频
 
-**一份 Base，每轮都复用。** 用动画拆解 TALA 如何为循环 Transformer 共享 KV 缓存，并解释各轮的 Stage 如何补充上下文信息。
-
-[![TALA 中文讲解封面。每个 token 共享一份 Base，各轮用自己的 Stage 生成内容 K/V。](docs/media/tala-explainer-cover-zh-cn.png)](#播放中文版)
-
-### 播放中文版
-
 https://github.com/user-attachments/assets/4e0ef5aa-7855-47ff-901b-704de131eb76
-
-[下载 1080p 完整视频 · 3:38](docs/media/tala-explainer-zh-cn.mp4?raw=true) ·
-[简体中文字幕](docs/media/tala-explainer.zh-cn.srt?raw=true)
 
 ## Architecture
 
@@ -342,7 +325,7 @@ configs/paper/            result-free resolved paper configurations
 scripts/                  portable train/evaluate/data entry points
 analysis/                 result-input analysis programs (no original data)
 docs/                     architecture and reproduction documentation
-docs/media/               paper figures and English explainer
+docs/media/               paper figures and bilingual explainers
 tests/                    reference and configuration regression tests
 ```
 
