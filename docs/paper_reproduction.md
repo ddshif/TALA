@@ -28,10 +28,11 @@ training entry point.  The full paper runs require substantial GPU time and a
 matching corpus order; this repository does not claim that they were rerun as
 part of release validation.
 
-`analysis/fit_scaling.py` accepts user-produced endpoint data. Original loss
-tables, training curves, downstream outputs, and mechanism-analysis arrays are
-intentionally absent. The following extracted analysis entry points consume
-user-generated sufficient statistics:
+The [v1 results bundle](../reproducibility/v1/) provides the released aggregate
+scaling endpoints, training trajectory observations, compact sweep data and
+downstream scores. It includes commands to refit the scaling surface and draw
+Figures 3–6. The following analysis entry points accept user-generated inputs
+for additional studies:
 
 ```bash
 python analysis/soft_bank.py \
