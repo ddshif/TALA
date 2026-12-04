@@ -2,7 +2,7 @@
 
 **Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents**
 
-[Paper (arXiv)](https://arxiv.org/abs/2611.39694v1) · [Read on alphaXiv](https://www.alphaxiv.org/abs/2611.39694) · [Hugging Face Papers](https://huggingface.co/papers/2611.39694) · [Quick start](#quick-start) · [Reproduction](#reproducing-paper-experiments)
+[Paper (arXiv)](https://arxiv.org/abs/2611.39694v1) · [Read on alphaXiv](https://www.alphaxiv.org/abs/2611.39694) · [Hugging Face Papers](https://huggingface.co/papers/2611.39694) · [Project Page](https://ddshif.github.io/TALA/) · [Quick start](#quick-start) · [Reproduction](#reproducing-paper-experiments)
 
 **Could Transformers be repeatedly encoding information that only needs to be represented once?**
 
@@ -116,11 +116,11 @@ Engram, Per-Layer Embeddings, and Memory Attention also make token-dependent inf
 ## Repository scope
 
 The repository contains model, training, and evaluation code, result-free
-paper configurations, and the figures and main tables from arXiv v1. Checkpoints, original
-training logs and curve data, downstream outputs, mechanism-analysis data,
-internal reports, unpublished experiments, cluster metadata, and the paper
-source remain outside the release. Analysis entry points accept results you
-generate locally.
+paper configurations, and the figures and main tables from arXiv v1. The
+[v1 results bundle](reproducibility/v1/) includes 92 scaling endpoints,
+selected aggregate task scores and trajectories, and scripts to regenerate
+figures from those values. Checkpoints, raw training logs, per-example outputs,
+internal reports and paper source remain outside this release.
 
 Implemented model families include TALA, TALA+SWA, vanilla looped attention,
 LT-MLA, LPT-MLA, LPT-MLA+SWA, the paper's non-loop TALA configurations, and
@@ -313,8 +313,8 @@ tala-evaluate-tasks \
 ```
 
 The interface requires `lm_eval==0.4.13`, zero-shot evaluation, the registered
-metrics and full task populations. RULER task YAML and original samples are not
-bundled; obtain and freeze them from the upstream project. See
+metrics and documented sample expectations. Exact paper comparisons also
+require the corresponding task YAML, prompt and sample revisions. See
 [`docs/evaluation.md`](docs/evaluation.md).
 
 ## Persistent-memory accounting

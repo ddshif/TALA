@@ -1,0 +1,11 @@
+paper_group,model,unique_params_m,training_eflops,kv_bytes_per_token_per_physical_layer,validation_nll,cs9_pct,niah6_pct,base,stage_or_mla,projection
+Without local window,vanilla-LT,452.753,298.141,18496.000,2.538,50.11,73.81,–,–,–
+Without local window,LT-MLA,414.934,199.211,1536.000,2.552,49.37,74.87,–,160/160/160/160,tied
+Without local window,LT-MLA (wide),450.776,216.410,6144.000,2.541,49.93,63.63,–,736/736/736/736,tied
+Without local window,LPT-MLA,450.776,210.677,1536.000,2.552,49.30,70.18,–,736 ∗,–
+Without local window,TALA,445.937,213.561,1550.222,2.511,51.31,80.74,704,176/176/176/176,tied
+With local window,LPT-MLA+SWA,444.304,223.889,1547.000,2.524,51.42,54.25,–,632 ∗,–
+With local window,TALA+SWA,468.279,218.705,947.889,2.505,51.91,78.01,1088,272 ∗,–
+Additional projection and stage-allocation ablations,"TALA (nonuniform, untied)",477.954,213.341,1533.33,2.512,51.04,75.17,696,0/344/176/176,untied
+Additional projection and stage-allocation ablations,TALA (untied),478.793,213.561,1550.22,2.504,51.13,73.73,704,176/176/176/176,untied
+Additional projection and stage-allocation ablations,LT-MLA (untied),444.794,199.211,1536,2.547,49.56,68.12,–,160/160/160/160,untied

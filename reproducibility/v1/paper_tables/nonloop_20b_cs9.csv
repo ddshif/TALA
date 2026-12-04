@@ -1,0 +1,5 @@
+model,lambada_openai,lambada_standard,hellaswag,piqa,winogrande,arc_easy,arc_challenge,sciq,mmlu_continuation,cs9_pct
+MHA,35.28,27.87,44.95,68.39,52.49,56.52,30.46,77.40,30.14,47.06
+MHA+DirectKV,37.38,30.60,46.09,68.23,52.88,55.47,29.52,77.90,29.80,47.54
+MLA,36.04,29.69,44.33,67.57,52.17,55.89,29.52,77.20,29.27,46.85
+TALA,37.78,31.94,45.99,69.10,53.51,56.36,30.55,78.90,29.60,48.19

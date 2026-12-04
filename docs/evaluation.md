@@ -39,9 +39,19 @@ tala-evaluate-tasks \
 The entry point rejects lm-evaluation-harness versions other than 0.4.13 and
 uses zero shots, GPT-2 tokenization, greedy generation, fixed random seeds,
 10,000 harness bootstrap iterations, and logged per-sample outputs. The task
-names, metrics, and full expected populations are frozen in
-`tala/evaluation/tasks.py`. `--limit` exists only for smoke tests and must never
-be reported as a formal result.
+names, metrics and expected counts are listed in `tala/evaluation/tasks.py`.
+The [fixed-depth score ledger](../reproducibility/v1/data/fixed_depth_task_scores.csv)
+also records observed counts. Counts alone do not establish sample identity.
+The paper flags LPT-MLA's two largest-budget scaling comparisons (Table 1)
+for separate runs with unverified sample equivalence. Report `--limit` runs
+as smoke tests.
+
+Both evaluation entry points also accept `--release /path/to/model-bundle`
+in place of `--config` and `--checkpoint`. Install the
+[model I/O extra](model_io.md) for this verified safetensors path. The task
+runner can use `--device cpu --backend reference` for a local smoke test.
+Packed-document validation uses the existing CUDA runner and requires the
+prepared data manifest.
 
 The adapter uses the same strict left-padded log-likelihood alignment as the
 formal evaluator. Its portable generation path performs full-prefix forward

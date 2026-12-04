@@ -1,0 +1,8 @@
+paper_group,model,training_flops,kv_compression_x,validation_nll,lambada_openai,lambada_standard,hellaswag,piqa,winogrande,arc_easy,arc_challenge,sciq,mmlu_continuation,cs9_pct,niah6_pct
+Without local window,vanilla-LT,2.98e20,1.00,2.538,40.42,32.66,49.12,70.02,56.04,57.66,33.11,82.10,29.82,50.11,73.81
+Without local window,LT-MLA,1.99e20,12.04,2.552,39.57,32.99,48.50,69.04,55.25,56.48,30.20,81.80,30.52,49.37,74.87
+Without local window,LT-MLA (wide),2.16e20,3.01,2.541,38.83,31.83,49.03,69.21,57.85,59.47,31.57,81.10,30.47,49.93,63.63
+Without local window,LPT-MLA,2.11e20,12.04,2.552,40.54,31.96,48.10,68.77,54.38,57.95,31.91,79.70,30.35,49.30,70.18
+Without local window,TALA,2.14e20,11.93,2.511,41.74,34.87,50.48,68.66,57.14,60.44,34.30,83.70,30.49,51.31,80.74
+With local window (64 tokens),LPT-MLA+SWA,2.24e20,11.96,2.524,41.43,35.44,50.66,69.75,55.80,61.62,34.56,82.80,30.73,51.42,54.25
+With local window (64 tokens),TALA+SWA,2.19e20,19.51,2.505,42.32,34.76,51.38,70.29,57.06,61.53,34.39,84.30,31.16,51.91,78.01

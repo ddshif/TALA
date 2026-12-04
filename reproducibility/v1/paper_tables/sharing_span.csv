@@ -1,0 +1,6 @@
+group_span,base_banks,unique_params_m,training_eflops,persistent_kv_bytes_per_token,validation_nll
+1,12,157,10,22272,2.982
+2,6,155,10,16896,2.954
+4,3,154,10,14208,2.950
+6,2,154,10,13312,2.943
+12,1,153,10,12416,2.941
