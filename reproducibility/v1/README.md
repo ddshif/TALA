@@ -67,11 +67,11 @@ coefficients. The endpoint refit yields savings of 23.7%, 32.2% and 57.2%
 versus LT-MLA, LPT-MLA and vanilla-LT at NLL 2.65 (last extrapolated), at
 the precision printed in the paper.
 
-The independent Figure 5 interpolation at 1.9e20 FLOPs gives ΔNLL −0.06949.
-TALA's first crossing of the reference NLL gives a 1.98× ratio. Figure 5
-reports 1.92× using its matched point. The curve crosses this threshold
-multiple times, so the selected crossing affects the ratio. The code writes
-its measured-data interpolation and procedure to `training-comparison.json`.
+Figure 5 interpolation at 1.9e20 FLOPs gives ΔNLL −0.06949. TALA passes
+downward through the reference NLL twice during the stable phase. The two
+crossings give 1.98× and 1.92× respectively. Figure 5 marks the later crossing,
+at about 0.990e20 FLOPs. The code writes both ratios and its interpolation
+procedure to `training-comparison.json`.
 
 The checks cover allocation uniqueness, resource accounting, 23 matched
 rankings, Table 1 minima, fixed-depth task means, sharing endpoints and curve
