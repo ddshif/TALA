@@ -1,0 +1,5 @@
+model,unique_params_m,training_eflops,persistent_kv_bytes_per_token,validation_nll,cs9_pct,niah6_pct
+MHA,453,60,84096,2.596,47.06,65.48
+MHA+DirectKV,501,65,84096,2.586,47.54,67.38
+MLA,421,56,10656,2.618,46.85,60.82
+TALA,455,60,10656,2.582,48.19,75.81

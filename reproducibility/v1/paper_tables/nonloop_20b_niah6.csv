@@ -1,0 +1,5 @@
+model,niah_single_1,niah_single_2,niah_single_3,niah_multikey_1,niah_multivalue,niah_multiquery,niah6_pct
+MHA,97.40,98.00,93.20,44.40,31.75,28.10,65.48
+MHA+DirectKV,97.60,99.00,87.80,47.80,40.60,31.50,67.38
+MLA,99.40,99.00,89.40,45.60,15.15,16.35,60.82
+TALA,99.60,100.00,94.00,63.00,53.20,45.05,75.81

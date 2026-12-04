@@ -1,0 +1,106 @@
+paper_display_name,task_family,task_id,metric,score_percent,observed_n
+LPT-MLA,Commonsense9,lambada_openai,acc,40.53949155831554,5153
+LPT-MLA,Commonsense9,lambada_standard,acc,31.96196390452164,5153
+LPT-MLA,Commonsense9,hellaswag,acc_norm,48.09798844851623,10042
+LPT-MLA,Commonsense9,piqa,acc_norm,68.77040261153428,1838
+LPT-MLA,Commonsense9,winogrande,acc,54.38042620363063,1267
+LPT-MLA,Commonsense9,arc_easy,acc_norm,57.95454545454546,2376
+LPT-MLA,Commonsense9,arc_challenge,acc_norm,31.91126279863481,1172
+LPT-MLA,Commonsense9,sciq,acc_norm,79.7,1000
+LPT-MLA,Commonsense9,mmlu_continuation,acc,30.35180173764421,14042
+LPT-MLA,RULER6@4096,niah_single_1,string_match,100.0,500
+LPT-MLA,RULER6@4096,niah_single_2,string_match,94.6,500
+LPT-MLA,RULER6@4096,niah_single_3,string_match,95.6,500
+LPT-MLA,RULER6@4096,niah_multikey_1,string_match,49.2,500
+LPT-MLA,RULER6@4096,niah_multivalue,string_match,40.45,500
+LPT-MLA,RULER6@4096,niah_multiquery,string_match,41.2,500
+LPT-MLA+SWA,Commonsense9,lambada_openai,acc,41.43217543178731,5153
+LPT-MLA+SWA,Commonsense9,lambada_standard,acc,35.435668542596545,5153
+LPT-MLA+SWA,Commonsense9,hellaswag,acc_norm,50.657239593706436,10042
+LPT-MLA+SWA,Commonsense9,piqa,acc_norm,69.74972796517955,1838
+LPT-MLA+SWA,Commonsense9,winogrande,acc,55.80110497237569,1267
+LPT-MLA+SWA,Commonsense9,arc_easy,acc_norm,61.61616161616161,2376
+LPT-MLA+SWA,Commonsense9,arc_challenge,acc_norm,34.55631399317406,1172
+LPT-MLA+SWA,Commonsense9,sciq,acc_norm,82.8,1000
+LPT-MLA+SWA,Commonsense9,mmlu_continuation,acc,30.72924084888193,14042
+LPT-MLA+SWA,RULER6@4096,niah_single_1,string_match,98.0,500
+LPT-MLA+SWA,RULER6@4096,niah_single_2,string_match,63.6,500
+LPT-MLA+SWA,RULER6@4096,niah_single_3,string_match,44.6,500
+LPT-MLA+SWA,RULER6@4096,niah_multikey_1,string_match,56.39999999999999,500
+LPT-MLA+SWA,RULER6@4096,niah_multivalue,string_match,34.4,500
+LPT-MLA+SWA,RULER6@4096,niah_multiquery,string_match,28.499999999999996,500
+LT-MLA,Commonsense9,lambada_openai,acc,39.56918300019406,5153
+LT-MLA,Commonsense9,lambada_standard,acc,32.99049097613041,5153
+LT-MLA,Commonsense9,hellaswag,acc_norm,48.49631547500498,10042
+LT-MLA,Commonsense9,piqa,acc_norm,69.0424374319913,1838
+LT-MLA,Commonsense9,winogrande,acc,55.24861878453039,1267
+LT-MLA,Commonsense9,arc_easy,acc_norm,56.481481481481474,2376
+LT-MLA,Commonsense9,arc_challenge,acc_norm,30.204778156996586,1172
+LT-MLA,Commonsense9,sciq,acc_norm,81.8,1000
+LT-MLA,Commonsense9,mmlu_continuation,acc,30.515596068936045,14042
+LT-MLA,RULER6@4096,niah_single_1,string_match,100.0,500
+LT-MLA,RULER6@4096,niah_single_2,string_match,99.0,500
+LT-MLA,RULER6@4096,niah_single_3,string_match,87.4,500
+LT-MLA,RULER6@4096,niah_multikey_1,string_match,50.2,500
+LT-MLA,RULER6@4096,niah_multivalue,string_match,55.45,500
+LT-MLA,RULER6@4096,niah_multiquery,string_match,57.15,500
+LT-MLA (wide),Commonsense9,lambada_openai,acc,38.83174849602173,5153
+LT-MLA (wide),Commonsense9,lambada_standard,acc,31.826120706384632,5153
+LT-MLA (wide),Commonsense9,hellaswag,acc_norm,49.03405696076479,10042
+LT-MLA (wide),Commonsense9,piqa,acc_norm,69.2056583242655,1838
+LT-MLA (wide),Commonsense9,winogrande,acc,57.85319652722968,1267
+LT-MLA (wide),Commonsense9,arc_easy,acc_norm,59.46969696969697,2376
+LT-MLA (wide),Commonsense9,arc_challenge,acc_norm,31.569965870307158,1172
+LT-MLA (wide),Commonsense9,sciq,acc_norm,81.10000000000001,1000
+LT-MLA (wide),Commonsense9,mmlu_continuation,acc,30.465745620282007,14042
+LT-MLA (wide),RULER6@4096,niah_single_1,string_match,96.6,500
+LT-MLA (wide),RULER6@4096,niah_single_2,string_match,96.4,500
+LT-MLA (wide),RULER6@4096,niah_single_3,string_match,87.8,500
+LT-MLA (wide),RULER6@4096,niah_multikey_1,string_match,44.6,500
+LT-MLA (wide),RULER6@4096,niah_multivalue,string_match,33.550000000000004,500
+LT-MLA (wide),RULER6@4096,niah_multiquery,string_match,22.8,500
+TALA,Commonsense9,lambada_openai,acc,41.74267417038618,5153
+TALA,Commonsense9,lambada_standard,acc,34.87288957888608,5153
+TALA,Commonsense9,hellaswag,acc_norm,50.477992431786504,10042
+TALA,Commonsense9,piqa,acc_norm,68.66158868335147,1838
+TALA,Commonsense9,winogrande,acc,57.14285714285714,1267
+TALA,Commonsense9,arc_easy,acc_norm,60.437710437710436,2376
+TALA,Commonsense9,arc_challenge,acc_norm,34.30034129692833,1172
+TALA,Commonsense9,sciq,acc_norm,83.7,1000
+TALA,Commonsense9,mmlu_continuation,acc,30.4871100982766,14042
+TALA,RULER6@4096,niah_single_1,string_match,96.39999999999999,500
+TALA,RULER6@4096,niah_single_2,string_match,96.8,500
+TALA,RULER6@4096,niah_single_3,string_match,85.6,500
+TALA,RULER6@4096,niah_multikey_1,string_match,76.2,500
+TALA,RULER6@4096,niah_multivalue,string_match,63.0,500
+TALA,RULER6@4096,niah_multiquery,string_match,66.45,500
+TALA+SWA,Commonsense9,lambada_openai,acc,42.324859305259075,5153
+TALA+SWA,Commonsense9,lambada_standard,acc,34.75645255191151,5153
+TALA+SWA,Commonsense9,hellaswag,acc_norm,51.3841864170484,10042
+TALA+SWA,Commonsense9,piqa,acc_norm,70.29379760609358,1838
+TALA+SWA,Commonsense9,winogrande,acc,57.06393054459353,1267
+TALA+SWA,Commonsense9,arc_easy,acc_norm,61.531986531986526,2376
+TALA+SWA,Commonsense9,arc_challenge,acc_norm,34.38566552901024,1172
+TALA+SWA,Commonsense9,sciq,acc_norm,84.3,1000
+TALA+SWA,Commonsense9,mmlu_continuation,acc,31.163651901438545,14042
+TALA+SWA,RULER6@4096,niah_single_1,string_match,100.0,500
+TALA+SWA,RULER6@4096,niah_single_2,string_match,97.6,500
+TALA+SWA,RULER6@4096,niah_single_3,string_match,90.0,500
+TALA+SWA,RULER6@4096,niah_multikey_1,string_match,63.6,500
+TALA+SWA,RULER6@4096,niah_multivalue,string_match,59.9,500
+TALA+SWA,RULER6@4096,niah_multiquery,string_match,56.95,500
+vanilla-LT,Commonsense9,lambada_openai,acc,40.423054531340966,5153
+vanilla-LT,Commonsense9,lambada_standard,acc,32.660586066369106,5153
+vanilla-LT,Commonsense9,hellaswag,acc_norm,49.12368054172476,10042
+vanilla-LT,Commonsense9,piqa,acc_norm,70.02176278563657,1838
+vanilla-LT,Commonsense9,winogrande,acc,56.03788476716653,1267
+vanilla-LT,Commonsense9,arc_easy,acc_norm,57.65993265993266,2376
+vanilla-LT,Commonsense9,arc_challenge,acc_norm,33.105802047781566,1172
+vanilla-LT,Commonsense9,sciq,acc_norm,82.1,1000
+vanilla-LT,Commonsense9,mmlu_continuation,acc,29.817689787779518,14042
+vanilla-LT,RULER6@4096,niah_single_1,string_match,95.0,500
+vanilla-LT,RULER6@4096,niah_single_2,string_match,95.0,500
+vanilla-LT,RULER6@4096,niah_single_3,string_match,91.4,500
+vanilla-LT,RULER6@4096,niah_multikey_1,string_match,47.599999999999994,500
+vanilla-LT,RULER6@4096,niah_multivalue,string_match,59.699999999999996,500
+vanilla-LT,RULER6@4096,niah_multiquery,string_match,54.15,500

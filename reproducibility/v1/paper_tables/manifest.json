@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "paper": "arXiv:2611.39694v1",
+  "source_kind": "paper_transcribed",
+  "rounding": "Published display precision. Task columns are percentages.",
+  "files": [
+    {
+      "path": "isoflops_selected.csv",
+      "rows": 16,
+      "sha256": "53fde17120de53cf44395f79cca33c1ab2ff36eec4942c245c5f32b46789513d",
+      "source": "https://arxiv.org/html/2611.39694v1#S4.T1"
+    },
+    {
+      "path": "looped_20b_scores.csv",
+      "rows": 7,
+      "sha256": "7409efbe18629b6eafe73c8424e8d5f9bace61f8c3ce77483a70b09d10553977",
+      "source": "https://arxiv.org/html/2611.39694v1#S4.T2"
+    },
+    {
+      "path": "nonloop_10b_scores.csv",
+      "rows": 16,
+      "sha256": "cb731e0dafe5f83f11fdd6add964d51dae8ca2bd39e6ca9be04d7ee3f756c738",
+      "source": "https://arxiv.org/html/2611.39694v1#S4.T3"
+    },
+    {
+      "path": "sharing_span.csv",
+      "rows": 5,
+      "sha256": "a60a41065256ff4a35380e590b6711b50637f5b575427875adab0e091907d394",
+      "source": "https://arxiv.org/html/2611.39694v1#A1.T5"
+    },
+    {
+      "path": "looped_20b_resources.csv",
+      "rows": 10,
+      "sha256": "881d543872cf5c548edeb86adfc40b3ef2b3b3a45a628cab2197f40f7315c4c2",
+      "source": "https://arxiv.org/html/2611.39694v1#A2.T6"
+    },
+    {
+      "path": "published_fit.csv",
+      "rows": 4,
+      "sha256": "549d05b28fa2fc40557f1777fdc999c538791fc212b07dc81e8a00d532d493cc",
+      "source": "https://arxiv.org/html/2611.39694v1#A2.T10"
+    },
+    {
+      "path": "nonloop_20b_resources.csv",
+      "rows": 4,
+      "sha256": "113f96c6a1604433d8f0fcc4cdf73a7d4c62db747a18163c7ef751fbce4972cc",
+      "source": "https://arxiv.org/html/2611.39694v1#A3.T15"
+    },
+    {
+      "path": "nonloop_20b_cs9.csv",
+      "rows": 4,
+      "sha256": "9a2cd0726051a3a82cbccbd4448b7207f46761c45fabdecb476fa4132ee2f48b",
+      "source": "https://arxiv.org/html/2611.39694v1#A3.T16"
+    },
+    {
+      "path": "nonloop_20b_niah6.csv",
+      "rows": 4,
+      "sha256": "5c72c2eafd5437f17300f135fb08694a91fc66a52a062a9193e8c486f8c713d6",
+      "source": "https://arxiv.org/html/2611.39694v1#A3.T17"
+    }
+  ]
+}
