@@ -262,7 +262,9 @@ The production runtime provides:
 - atomic full-state checkpoints with model, optimizer, RNG, and data cursor;
 - strict resume and machine-readable metrics.
 
-The mature GPT-2/FineWeb-Edu streaming tokenizer and document-aware packer is
+### Data preparation
+
+The GPT-2/FineWeb-Edu streaming tokenizer and document-aware packer is
 available as a public entry point:
 
 ```bash
@@ -377,11 +379,13 @@ introduce expected numerical variation.
 
 https://github.com/user-attachments/assets/b94c817d-034e-4b8f-a067-f845047613c7
 
+[English MP4](docs/media/tala-explainer.mp4) · [English subtitles](docs/media/tala-explainer.en.srt)
+
 ## 中文视频
 
 https://github.com/user-attachments/assets/4e0ef5aa-7855-47ff-901b-704de131eb76
 
-[English subtitles](docs/media/tala-explainer.en.srt) · [简体中文字幕](docs/media/tala-explainer.zh-cn.srt) · [Animated preview](docs/media/tala-explainer-preview.gif)
+[简体中文 MP4](docs/media/tala-explainer-zh-cn.mp4) · [简体中文字幕](docs/media/tala-explainer.zh-cn.srt) · [Animated preview](docs/media/tala-explainer-preview.gif)
 
 ## Citation and license
 
