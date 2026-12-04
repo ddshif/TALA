@@ -177,7 +177,7 @@ def plot_training(output):
         x, y = np.vstack((stable[architecture][-1], decay)).T
         axis.plot(x / 1e20, y, "--", color=color)
     # Figure 5 shows the matched-compute comparison at 1.9e20 FLOPs.
-    # Interpolate between recorded observations and use TALA's first crossing.
+    # Interpolate both downward crossings and mark the later one shown in Figure 5.
     budget = 1.9e20
     baseline_x, baseline_y = stable["vanilla-LT"].T
     tala_x, tala_y = stable["TALA"].T
@@ -185,8 +185,10 @@ def plot_training(output):
         raise ValueError("comparison budget is outside the shared stable phase")
     reference = np.interp(budget, baseline_x, baseline_y)
     at_budget = np.interp(budget, tala_x, tala_y)
-    i = np.flatnonzero(tala_y <= reference)[0]
-    crossing = np.interp(reference, tala_y[i-1:i+1][::-1], tala_x[i-1:i+1][::-1])
+    indices = np.flatnonzero((tala_y[1:] <= reference) & (tala_y[:-1] > reference)) + 1
+    crossings = [np.interp(reference, tala_y[i-1:i+1][::-1], tala_x[i-1:i+1][::-1])
+                 for i in indices]
+    crossing = crossings[-1]
     ratio = budget / crossing
     axis.annotate("", (crossing / 1e20, reference), (budget / 1e20, reference),
                   arrowprops={"arrowstyle": "<->", "color": "#265f63"})
@@ -201,10 +203,11 @@ def plot_training(output):
     plt.close(fig)
     comparison = {
         "source_kind": "derived",
-        "method": "interpolation at 1.9e20 FLOPs and first TALA crossing within shared stable phase",
+        "method": "interpolation at 1.9e20 FLOPs; later TALA downcrossing shown in Figure 5",
         "reference_nll": float(reference),
         "matched_compute_delta_nll": float(at_budget - reference),
         "matched_nll_flop_ratio": float(ratio),
+        "downcrossing_flop_ratios": [float(budget / value) for value in crossings],
     }
     (output / "training-comparison.json").write_text(json.dumps(comparison, indent=2) + "\n")
     print(json.dumps(comparison))
