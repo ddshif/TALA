@@ -13,8 +13,11 @@ from ..evaluation.tasks import COMMONSENSE9, RULER6, TASK_SPECS
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, required=True)
-    parser.add_argument("--checkpoint", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--checkpoint", type=Path, help="trusted training .pt file")
+    source.add_argument("--release", type=Path, help="verified model-only bundle directory")
+    parser.add_argument("--config", type=Path, help="required with --checkpoint")
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     parser.add_argument("--suite", choices=("commonsense9", "ruler6", "all"), default="all")
     parser.add_argument("--task", action="append", choices=tuple(TASK_SPECS))
     parser.add_argument("--output", type=Path, required=True)
@@ -23,6 +26,10 @@ def main() -> None:
     parser.add_argument("--backend", choices=("reference", "sdpa", "flex"), default="flex")
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
+    if (args.config is not None) != (args.checkpoint is not None):
+        parser.error("--config is required with --checkpoint and is built into --release")
+    if args.device == "cpu" and args.backend == "flex":
+        parser.error("--device cpu requires --backend reference or sdpa")
     try:
         from lm_eval import simple_evaluate
         from lm_eval.tasks import TaskManager
@@ -41,10 +48,10 @@ def main() -> None:
         }[args.suite]
     if any(TASK_SPECS[task].family == "ruler" for task in tasks) and args.include_path is None:
         raise ValueError("RULER6 requires --include-path to the audited task YAML directory")
-    raw = json.loads(args.config.read_text(encoding="utf-8"))
+    raw = json.loads(args.config.read_text(encoding="utf-8")) if args.config else None
     model = build_lm_eval_adapter(
         raw_config=raw, checkpoint=args.checkpoint, batch_size=args.batch_size,
-        backend=args.backend,
+        release=args.release, device=args.device, backend=args.backend,
     )
     manager_kwargs = {"metadata": {"tokenizer": "gpt2", "max_seq_lengths": [4096]}}
     if args.include_path is not None:

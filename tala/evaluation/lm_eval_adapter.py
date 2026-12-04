@@ -17,13 +17,15 @@ import torch
 from torch import Tensor
 from torch.nn import functional as F
 
+from ..release import load_pretrained
 from ..training.checkpoint import load_checkpoint
 from ..training.runtime import build_training_model, load_model_config
 
 
 def build_lm_eval_adapter(
-    *, raw_config: dict[str, Any], checkpoint: Path, device: str = "cuda",
-    batch_size: int = 8, backend: str = "flex",
+    *, raw_config: dict[str, Any] | None = None, checkpoint: Path | None = None,
+    release: Path | None = None, device: str = "cuda", batch_size: int = 8,
+    backend: str = "flex",
 ):
     """Return a ``TemplateLM`` without importing optional eval deps at install."""
     try:
@@ -33,11 +35,19 @@ def build_lm_eval_adapter(
     except ImportError as error:  # pragma: no cover - optional evaluation dependency
         raise RuntimeError("install the 'evaluation' extra to run official tasks") from error
 
-    model_config, looped = load_model_config(raw_config, backend=backend)
-    payload = load_checkpoint(checkpoint, map_location="cpu")
-    model = build_training_model(model_config, looped)
-    model.load_state_dict(payload["model"], strict=True)
-    model.to(device).eval()
+    if release is not None:
+        if raw_config is not None or checkpoint is not None:
+            raise ValueError("choose a model-only release or a trusted checkpoint and config")
+        model = load_pretrained(release, backend=backend, device=device)
+        model_config = model.config
+    else:
+        if raw_config is None or checkpoint is None:
+            raise ValueError("a trusted checkpoint requires its config")
+        model_config, looped = load_model_config(raw_config, backend=backend)
+        payload = load_checkpoint(checkpoint, map_location="cpu")
+        model = build_training_model(model_config, looped)
+        model.load_state_dict(payload["model"], strict=True)
+        model.to(device).eval()
 
     class ReleaseLM(TemplateLM):
         def __init__(self) -> None:
@@ -68,9 +78,10 @@ def build_lm_eval_adapter(
         def tok_decode(self, tokens: Iterable[int]) -> str:
             return self.tokenizer.decode(list(tokens))
 
-        @staticmethod
-        def _autocast():
-            return torch.autocast("cuda", dtype=torch.bfloat16)
+        def _autocast(self):
+            if self._device.type == "cuda":
+                return torch.autocast("cuda", dtype=torch.bfloat16)
+            return contextlib.nullcontext()
 
         def _forward_batch(self, rows: list[list[int]]) -> tuple[Tensor, list[int]]:
             lengths = [len(row) for row in rows]

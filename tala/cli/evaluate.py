@@ -22,14 +22,17 @@ import torch.distributed as dist
 import torch.nn.functional as F
 
 from ..data.packed import ShuffledPackedTokenStream
+from ..release import load_pretrained
 from ..training.checkpoint import load_checkpoint
 from ..training.runtime import build_training_model, load_model_config
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", type=Path, required=True)
-    parser.add_argument("--checkpoint", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--checkpoint", type=Path, help="trusted training .pt file")
+    source.add_argument("--release", type=Path, help="verified model-only bundle directory")
+    parser.add_argument("--config", type=Path, help="required with --checkpoint")
     parser.add_argument("--data-manifest", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--backend", choices=("reference", "sdpa", "flex"), default="flex")
@@ -37,16 +40,22 @@ def main() -> None:
     parser.add_argument("--sequence-start", type=int, default=65)
     parser.add_argument("--sequence-end", type=int, default=321)
     args = parser.parse_args()
+    if (args.config is not None) != (args.checkpoint is not None):
+        parser.error("--config is required with --checkpoint and is built into --release")
 
     rank = int(os.environ.get("RANK", "0")); world = int(os.environ.get("WORLD_SIZE", "1")); local = int(os.environ.get("LOCAL_RANK", "0"))
     distributed = world > 1
     torch.cuda.set_device(local); device = torch.device("cuda", local)
     if distributed: dist.init_process_group("nccl", device_id=device)
-    raw = json.loads(args.config.read_text(encoding="utf-8"))
-    config, looped = load_model_config(raw, backend=args.backend)
-    payload = load_checkpoint(args.checkpoint, map_location="cpu")
-    model = build_training_model(config, looped)
-    model.load_state_dict(payload["model"], strict=True); model.to(device).eval()
+    if args.release is not None:
+        model = load_pretrained(args.release, backend=args.backend, device=device)
+    else:
+        raw = json.loads(args.config.read_text(encoding="utf-8"))
+        config, looped = load_model_config(raw, backend=args.backend)
+        payload = load_checkpoint(args.checkpoint, map_location="cpu")
+        model = build_training_model(config, looped)
+        model.load_state_dict(payload["model"], strict=True)
+        model.to(device).eval()
     stream = ShuffledPackedTokenStream(args.data_manifest, args.split)
     if stream.format != "contiguous_stream_v1": raise ValueError("document aggregation requires contiguous_stream_v1")
     target_ids = np.asarray(stream.starts, dtype=np.int64).cumsum() - 1
