@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use TALA, please cite the paper below."
+title: "TALA: Token-Anchored Latent Attention"
+type: software
+authors:
+  - name: "TALA Project"
+repository-code: "https://github.com/ddshif/TALA"
+url: "https://github.com/ddshif/TALA"
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents"
+  authors:
+    - family-names: Zheng
+      given-names: Dehong
+    - family-names: Zhu
+      given-names: Tong
+    - family-names: Chai
+      given-names: Yunkai
+    - family-names: Chen
+      given-names: Xiaoyang
+    - family-names: He
+      given-names: Zefeng
+    - family-names: Xu
+      given-names: Zhe
+    - family-names: Hu
+      given-names: Xuyang
+    - family-names: Zhang
+      given-names: Xinyu
+    - family-names: Wu
+      given-names: Zongliang
+    - family-names: Zhang
+      given-names: Zhongzhi
+    - family-names: Li
+      given-names: Yafu
+    - family-names: Cheng
+      given-names: Yu
+  year: 2026
+  journal: "arXiv preprint arXiv:2611.39694"
+  url: "https://arxiv.org/abs/2611.39694"
