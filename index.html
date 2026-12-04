@@ -111,7 +111,7 @@
   <section class="chapter" id="non-loop">
     <div class="section-intro"><p class="label">Beyond loops</p>
       <div><h2>The shared Base also works across depth alone</h2>
-      <p>With one pass through the layers at roughly 450M parameters and 10B tokens, TALA improves NLL and both downstream means over eight standard attention configurations. The matched-cache MLA comparison carries through to a separate 20B continuation.</p></div>
+      <p>With one pass through the layers at roughly 450M parameters and 10B tokens, TALA improves NLL and both downstream means over eight standard attention configurations. The matched-cache MLA comparison carries through to a separate 20B continuation. Sharing token-derived memory across depth connects TALA to learned token-level memory mechanisms such as Engram, PLE and Memory Attention.</p></div>
     </div>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Matched-cache non-loop results table">
       <table>
@@ -136,10 +136,11 @@
   <section class="chapter use" id="reproduce">
     <div class="section-intro"><p class="label">Use and reproduce</p>
       <div><h2>Explore the implementation and protocols</h2>
-      <p>The public repository includes the TALA and TALA+SWA implementations, baseline models, formal configurations, and training and evaluation entry points. The paper provides the v1 aggregate results. Model weights and original experiment logs are outside the current public release.</p></div>
+      <p>The public repository includes the TALA and TALA+SWA implementations, baseline models, formal configurations, and training and evaluation entry points. The v1 results bundle includes 92 scaling endpoints, four training trajectories, controlled sweeps and scripts to refit and redraw the results. Model weights and the original experiment logs are outside the current public release.</p></div>
     </div>
     <ul class="resources">
       <li><a href="https://github.com/ddshif/TALA#quick-start"><strong>Code quick start</strong><span>Install and run a small model</span></a></li>
+      <li><a href="https://github.com/ddshif/TALA/tree/main/reproducibility/v1"><strong>v1 data and plots</strong><span>Download aggregates and rerun the fits</span></a></li>
       <li><a href="https://github.com/ddshif/TALA/blob/main/docs/paper_reproduction.md"><strong>Paper configurations</strong><span>Training and resource accounting</span></a></li>
       <li><a href="https://github.com/ddshif/TALA/blob/main/docs/evaluation.md"><strong>Evaluation guide</strong><span>Zero-shot and packed-document evaluation</span></a></li>
     </ul>

@@ -74,7 +74,7 @@ thead { background: var(--ink); color: white; }
 caption { text-align: left; padding-bottom: .5rem; font-weight: 620; color: var(--muted); }
 .highlight { background: var(--tint); color: #1c4668; }
 .footnote { color: var(--muted); font-size: .875rem; max-width: 53rem; }
-.resources { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 0; padding: 0; }
+.resources { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 0; padding: 0; }
 .resources a { display: block; height: 100%; padding: .9rem 1rem; border: 1px solid var(--rule); background: white; text-decoration: none; }
 .resources a:hover { border-color: var(--stage); }
 .resources span { display: block; color: var(--muted); font-size: .9rem; }
