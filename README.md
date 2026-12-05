@@ -84,7 +84,7 @@ selected aggregate task scores and trajectories, and scripts to regenerate
 figures from those values. Raw training logs, per-example outputs, internal
 reports and paper source remain outside this release.
 
-The [TALA Research Models collection](https://huggingface.co/collections/zdh2026/tala-research-models) hosts the three Apache-2.0 checkpoints. Each model card includes reference CPU generation instructions.
+The [TALA Research Models collection](https://huggingface.co/collections/zdh2026/tala-research-models) hosts the three Apache-2.0 checkpoints. Each model card includes reference CPU generation instructions. The [checkpoint loading guide](docs/model_io.md) also gives a pinned source archive for installation without Git.
 
 Paper sweeps share a common training stack and use resolved JSON configurations.
 

@@ -10,6 +10,13 @@ python -m pip install -e '.[release,dev]'
 OMP_NUM_THREADS=2 python -m pytest -q tests/test_release.py
 ```
 
+If the installation command on a model card cannot connect to GitHub through
+Git, install the same pinned v1 source from the HTTPS archive:
+
+```bash
+python -m pip install 'tala[release] @ https://codeload.github.com/ddshif/TALA/tar.gz/8ccec13f0fc5fc9d7ef46418dd0a58c7c170d83a'
+```
+
 A v1 bundle contains `resolved_config.json`, `model.safetensors` and
 `release_manifest.json`. The manifest gives file sizes and SHA-256 digests,
 model dimensions, unique parameter count and saved floating-point dtype. The
