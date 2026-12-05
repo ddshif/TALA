@@ -16,14 +16,8 @@ TALA combines this globally shared token representation with compact stage-speci
 
 ## Highlights
 
-- **~12× KV cache compression, 28.4% fewer training FLOPs, and better quality** than vanilla looped Transformers (~450M parameters, four recursions, 20B tokens). In the shared stable phase, TALA reaches a matched training NLL with **about 48% fewer FLOPs (1.92× compute efficiency)**.
-- **Share more, learn better:** full-stack Base sharing lowers validation NLL from 2.982 to 2.941 and reduces KV storage by ~44% compared with layer-private bases (~150M parameters, L=12, R=4, 3B tokens).
-- **Compute-optimal scaling:** 92 model–data allocations, four compute budgets, and all 23 matched budget–depth settings favor TALA over all three baselines in validation NLL. At NLL 2.65, the fitted savings are 23.7% vs. LT-MLA and 32.2% vs. LPT-MLA. The 57.2% estimate vs. vanilla-LT is extrapolated.
-- **2 loops beat 8:** in the ~150M, 3B-token recursion-depth study, two-recursion TALA reaches lower validation NLL than eight-recursion LT-MLA (2.985 vs. 3.012), with ~71% less training compute and ~1/4 of the KV cache.
-- **36× beats 6×:** in the ~150M, 3B-token sweep at four recursions, TALA at 36× nominal compression attains slightly lower validation NLL than LT-MLA at 6× compression, using ~1/6 of its KV cache.
-- **Beyond loops:** in conventional Transformers (~450M, 10B tokens), TALA beats eight tested standard attention configurations on validation NLL and both downstream averages, including MHA, GQA, MLA, CLA, CLLA, and YOCO-SWA. At matched KV capacity, TALA improves over MLA by 0.045 NLL, 1.66 commonsense points, and 14.76 RULER-NIAH points.
-
-All compression ratios refer to persistent BF16 KV storage under the paper's accounting at 4K, including positional states. The paper accounts for compute in training FLOPs. See the paper for experimental conditions and qualifications.
+- **Share more, learn better.** Full-stack Base sharing lowers validation NLL from 2.982 to 2.941 and reduces KV storage by about 44% compared with layer-private Bases at fixed latent widths in the 12-layer, four-recursion study.
+- **Three TALA variants.** Looped TALA runs four recursions with full history. Non-loop TALA shares the Base across a single pass through the layers. Looped TALA+SWA uses the full first-recursion history and a 64-token local window in later recursions.
 
 **Use and reproduce** · [Quick start](#quick-start) · [Python API](#python-api) · [Formal configurations](#formal-configurations) · [Evaluation](#evaluation) · [Repository scope](#repository-scope) · [Citation and license](#citation-and-license)
 
@@ -63,47 +57,17 @@ v_{\ell,j}^{C,(r)}&=W_{\ell,B}^{UV}b_j+W_{\ell,S}^{UV}s_{\ell,j}^{(r)}.
 
 Layer-specific readouts let different layers retrieve distinct features from the same Base. Evolving queries and Stage latents refine retrieval and content at each execution. Projection weights are shared across recursions in the default model, but each execution retains its own Stage history. In the full-history variant, content and positional scores enter one causal softmax. A global–local TALA+SWA variant is also evaluated. See [architecture notes](docs/architecture.md).
 
-## Results
+## TALA model variants
 
-### Fixed-depth pretraining
+These 18-layer checkpoints use a 4,096-token context and were trained on 20B tokens. CS9 and NIAH6 are mean percentages over nine zero-shot language benchmarks and six 4K RULER retrieval tasks, respectively.
 
-Approx. 450M unique parameters, L=18, R=4, 20B tokens. The table reports validation NLL and zero-shot mean percentages across nine language benchmarks (CS) and six 4K RULER-NIAH tasks (NIAH).
+| Model | Recursions | Attention | Validation NLL ↓ | CS9 ↑ | NIAH6 ↑ |
+|---|---:|---|---:|---:|---:|
+| Looped TALA | 4 | Full history | 2.511 | 51.31 | 80.74 |
+| Non-loop TALA | 1 | Full history | 2.582 | 48.19 | 75.81 |
+| Looped TALA+SWA | 4 | Global history and 64-token local window | 2.505 | 51.91 | 78.01 |
 
-| Model | Training FLOPs (EF) | KV compression vs. vanilla-LT | NLL ↓ | CS ↑ | NIAH ↑ |
-|---|---:|---:|---:|---:|---:|
-| vanilla-LT | 298.141 | 1.00× | 2.538 | 50.11 | 73.81 |
-| LT-MLA | 199.211 | 12.04× | 2.552 | 49.37 | 74.87 |
-| LT-MLA (wide) | 216.410 | 3.01× | 2.541 | 49.93 | 63.63 |
-| LPT-MLA | 210.677 | 12.04× | 2.552 | 49.30 | 70.18 |
-| **TALA** | 213.561 | 11.93× | **2.511** | **51.31** | **80.74** |
-
-At nearly matched cache capacity, TALA improves all three quality metrics over LT-MLA. In this equal-token comparison, TALA uses 445.937M parameters and 213.561 EF, versus 414.934M and 199.211 EF for LT-MLA.
-
-[![Figure 5 — Training trajectories](docs/media/paper/figure-05.png)](docs/media/paper/figure-05.png)
-
-### Global–local attention
-
-With the same 64-token window policy, TALA+SWA reaches 78.01 NIAH versus 54.25 for LPT-MLA+SWA, using 38.7% less KV storage and 2.3% fewer training FLOPs. Later recursions attend jointly to the full first-recursion history and their own local window.
-
-[Full Table 2, including the global–local comparison](docs/media/paper/table-02.png)
-
-### Compute-optimal scaling
-
-[![Figure 4 — Compute-optimal scaling](docs/media/paper/figure-04.png)](docs/media/paper/figure-04.png)
-
-TALA achieves the lowest observed validation NLL across all four compute budgets (3e18 to 1e20 FLOPs). Its fitted compute-optimal frontier remains below those of the three baselines over the examined range. [Full Table 1 and its evaluation qualification](docs/media/paper/table-01.png).
-
-### Scaling recurrence depth and KV compression
-
-[![Figure 6 — Recursion depth and KV compression](docs/media/paper/figure-06.png)](docs/media/paper/figure-06.png)
-
-The advantage persists across 2, 4 and 8 recursions and generally grows under tighter KV budgets. Each nominal compression ratio uses the dense baseline at its corresponding recursion depth.
-
-### Beyond looped Transformers
-
-[Full Table 3, including high-compression variants and token-table comparisons](docs/media/paper/table-03.png).
-
-In the ~450M, 10B-token non-loop comparison, TALA uses about one-eighth of MHA’s KV with nearly identical training FLOPs. At matched cache capacity, TALA reaches 2.654 NLL versus MLA’s 2.699, using 29.9 EF versus 27.9 EF. The advantages over MLA persist at nominal 16× and 32× compression and after extending pretraining to 20B tokens. See Section 4.4 and Appendix C.3 of the paper.
+The [paper](https://arxiv.org/abs/2611.39694v1) reports the scores in Tables 2 and 15 and describes the evaluation protocols.
 
 ## Why does sharing help?
 
@@ -122,15 +86,9 @@ selected aggregate task scores and trajectories, and scripts to regenerate
 figures from those values. Raw training logs, per-example outputs, internal
 reports and paper source remain outside this release.
 
-The [TALA Research Models collection](https://huggingface.co/collections/zdh2026/tala-research-models)
-lists the released final 20B checkpoints under Apache-2.0. Each model card
-includes instructions for CPU reference generation.
+Download the [looped TALA checkpoint](https://huggingface.co/zdh2026/TALA-450M-20B) or browse the [TALA Research Models collection](https://huggingface.co/collections/zdh2026/tala-research-models) for available weights and model cards. The cards include reference CPU generation instructions.
 
-Implemented model families include TALA, TALA+SWA, vanilla looped attention,
-LT-MLA, LPT-MLA, LPT-MLA+SWA, the paper's non-loop TALA configurations, and
-the registered non-loop attention baselines. Paper sweeps share one model and
-training stack; they are controlled by resolved JSON configurations rather than
-forked trainers.
+Paper sweeps share a common training stack and use resolved JSON configurations.
 
 ## Installation
 
@@ -375,21 +333,6 @@ compared against the reference backend. Such short tests establish local
 training-path equivalence; they do not prove bitwise identity after a complete
 20B-position run. Hardware, corpus ordering, and library versions can also
 introduce expected numerical variation.
-
-<a name="explainer-video"></a>
-<a name="play-the-video"></a>
-
-## English explainer
-
-https://github.com/user-attachments/assets/b94c817d-034e-4b8f-a067-f845047613c7
-
-[English MP4](docs/media/tala-explainer.mp4) · [English subtitles](docs/media/tala-explainer.en.srt)
-
-## 中文视频
-
-https://github.com/user-attachments/assets/4e0ef5aa-7855-47ff-901b-704de131eb76
-
-[简体中文 MP4](docs/media/tala-explainer-zh-cn.mp4) · [简体中文字幕](docs/media/tala-explainer.zh-cn.srt) · [Animated preview](docs/media/tala-explainer-preview.gif)
 
 ## Citation and license
 
