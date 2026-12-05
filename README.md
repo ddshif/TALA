@@ -119,8 +119,12 @@ The repository contains model, training, and evaluation code, result-free
 paper configurations, and the figures and main tables from arXiv v1. The
 [v1 results bundle](reproducibility/v1/) includes 92 scaling endpoints,
 selected aggregate task scores and trajectories, and scripts to regenerate
-figures from those values. Checkpoints, raw training logs, per-example outputs,
-internal reports and paper source remain outside this release.
+figures from those values. Raw training logs, per-example outputs, internal
+reports and paper source remain outside this release.
+
+The [LT-MLA 450M / 20B checkpoint](https://huggingface.co/zdh2026/LT-MLA-450M-20B)
+provides the looped baseline weights under Apache-2.0 and a model card
+with CPU reference generation instructions.
 
 Implemented model families include TALA, TALA+SWA, vanilla looped attention,
 LT-MLA, LPT-MLA, LPT-MLA+SWA, the paper's non-loop TALA configurations, and
