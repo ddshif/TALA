@@ -41,11 +41,10 @@
       <a href="https://huggingface.co/papers/2611.39694">HF Papers</a>
     </div>
   </section>
-  <section class="numbers" aria-label="Reported headline results">
-    <div><strong>12×</strong><p>Persistent KV compression</p></div>
-    <div><strong>28.4%</strong><p>Fewer training FLOPs at 20B tokens</p></div>
-    <div><strong>1.92×</strong><p>Training FLOP efficiency at matched NLL in the shared stable phase</p></div>
-    <p class="numbers-context">Compared with vanilla-LT at approximately 450M parameters, 18 layers and 4 recursions. Cache accounting is for persistent BF16 storage at 4K. <a href="#results">See conditions and results</a></p>
+  <section class="numbers" aria-label="TALA model settings">
+    <div><strong>18</strong><p>Physical transformer layers</p></div>
+    <div><strong>20B</strong><p>Training tokens per checkpoint</p></div>
+    <div><strong>4,096</strong><p>Token context length</p></div>
   </section>
 
   <section class="chapter" id="findings">
@@ -74,55 +73,22 @@
 
   <section class="chapter" id="results">
     <div class="section-intro">
-      <p class="label">Evidence</p>
-      <div><h2>Quality under memory and compute budgets</h2>
-      <p>At L18/R4 and 20B tokens, TALA improves validation NLL and both downstream means over all four full-history baselines. Against nearly matched-cache LT-MLA, TALA improves NLL from 2.552 to 2.511 with about 7.2% more training FLOPs at the same token count.</p></div>
+      <p class="label">Model variants</p>
+      <div><h2>Three TALA attention configurations</h2>
+      <p>The full-history looped model runs four recursions. The non-loop model makes one pass through the layer stack. The looped sliding-window model uses the full first-recursion history and a 64-token window for each later recursion.</p></div>
     </div>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Fixed-depth results table">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="TALA checkpoint evaluation results">
       <table>
-        <caption>Selected Table 2 rows · L18/R4, 20B tokens</caption>
-        <thead><tr><th scope="col">Model</th><th scope="col">KV comp.</th><th scope="col">Train EFLOPs</th><th scope="col">Validation NLL</th><th scope="col">CS9 %</th><th scope="col">NIAH6 %</th></tr></thead>
+        <caption>18 layers, 20B tokens · Tables 2 and 15</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Recursions</th><th scope="col">Attention</th><th scope="col">Validation NLL</th><th scope="col">CS9 %</th><th scope="col">NIAH6 %</th></tr></thead>
         <tbody>
-          <tr><th scope="row">vanilla-LT</th><td>1.00×</td><td>298.141</td><td>2.538</td><td>50.11</td><td>73.81</td></tr>
-          <tr><th scope="row">LT-MLA</th><td>12.04×</td><td>199.211</td><td>2.552</td><td>49.37</td><td>74.87</td></tr>
-          <tr class="highlight"><th scope="row">TALA</th><td>11.93×</td><td>213.561</td><td>2.511</td><td>51.31</td><td>80.74</td></tr>
-          <tr><th scope="row">LPT-MLA+SWA</th><td>11.96×</td><td>223.889</td><td>2.524</td><td>51.42</td><td>54.25</td></tr>
-          <tr class="highlight"><th scope="row">TALA+SWA</th><td>19.51×</td><td>218.705</td><td>2.505</td><td>51.91</td><td>78.01</td></tr>
+          <tr><th scope="row">Looped TALA</th><td>4</td><td>Full history</td><td>2.511</td><td>51.31</td><td>80.74</td></tr>
+          <tr><th scope="row">Non-loop TALA</th><td>1</td><td>Full history</td><td>2.582</td><td>48.19</td><td>75.81</td></tr>
+          <tr><th scope="row">Looped TALA+SWA</th><td>4</td><td>Global history and local window</td><td>2.505</td><td>51.91</td><td>78.01</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="footnote">KV compression uses vanilla-LT’s persistent BF16 storage as the reference. CS9 is the mean over nine zero-shot benchmarks. NIAH6 is the mean over six 4K RULER retrieval tasks. Both SWA variants use a 64-token window.</p>
-    <details><summary>Table 2 · Full fixed-depth evaluation</summary><figure class="plate"><a href="./assets/table-2.png"><img loading="lazy" src="./assets/table-2.png" width="3867" height="1534" alt="The complete Table 2 with per-task and aggregate results for seven looped variants."></a></figure></details>
-    <div class="plot-pair">
-      <div><h3>Compute-optimal scaling</h3>
-        <p>Across 92 allocations (4 architectures × 23 matched settings), TALA attains the lowest observed validation NLL at every evaluated budget. At fitted NLL 2.65, the estimated compute savings are 23.7% against LT-MLA, 32.2% against LPT-MLA and 57.2% against vanilla-LT (extrapolated).</p>
-        <figure class="plate"><a href="./assets/figure-4.png"><img loading="lazy" src="./assets/figure-4.png" width="1959" height="2068" alt="Figure 4. Fitted compute-optimal frontiers with dashed extrapolation beyond the observed allocation hull."></a></figure></div>
-      <div><h3>Training trajectories</h3>
-        <p>Within the shared stable learning-rate phase, TALA reaches the reference model’s matched smoothed training NLL with 1.92× FLOP efficiency. Figure 5 distinguishes this phase from learning-rate decay.</p>
-        <figure class="plate"><a href="./assets/figure-5.png"><img loading="lazy" src="./assets/figure-5.png" width="1967" height="1967" alt="Figure 5. Training NLL by FLOPs, with annotations for matched NLL and matched compute in the stable phase."></a></figure></div>
-    </div>
-    <details><summary>Table 1 · Best observed checkpoints by compute budget</summary><figure class="plate"><a href="./assets/table-1.png"><img loading="lazy" src="./assets/table-1.png" width="3867" height="2759" alt="Selected checkpoints across four budgets, with a dagger for LPT-MLA evaluations whose sample equivalence is unverified."></a></figure></details>
-    <h3>Two loops beat eight in validation NLL</h3>
-    <p class="read">At roughly 150M parameters and 3B tokens, 2-loop TALA reaches 2.985 versus 3.012 for 8-loop LT-MLA, using about 71% fewer training FLOPs and one-quarter of its KV. In the separate R4 compression sweep, nominal 36× TALA slightly improves NLL over nominal 6× LT-MLA with about one-sixth of the cache.</p>
-    <figure class="plate"><a href="./assets/figure-6.png"><img loading="lazy" src="./assets/figure-6.png" width="3867" height="1309" alt="Figure 6. Validation NLL by recursion depth and cache storage, with paired document bootstrap intervals."></a></figure>
-    <details><summary>Table 4 · Stage allocation and projection sharing</summary><figure class="plate"><a href="./assets/table-4.png"><img loading="lazy" src="./assets/table-4.png" width="3867" height="1243" alt="Ablation results for nonuniform and uniform Stage widths and tied versus untied Stage projections."></a></figure></details>
-  </section>
-
-  <section class="chapter" id="non-loop">
-    <div class="section-intro"><p class="label">Beyond loops</p>
-      <div><h2>The shared Base also works across depth alone</h2>
-      <p>With one pass through the layers at roughly 450M parameters and 10B tokens, TALA improves NLL and both downstream means over eight standard attention configurations. The matched-cache MLA comparison carries through to a separate 20B continuation. Sharing token-derived memory across depth connects TALA to learned token-level memory mechanisms such as Engram, PLE and Memory Attention.</p></div>
-    </div>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Matched-cache non-loop results table">
-      <table>
-        <caption>Matched-cache MLA → TALA · Tables 3 and 15</caption>
-        <thead><tr><th scope="col">Training tokens</th><th scope="col">Validation NLL</th><th scope="col">CS9 %</th><th scope="col">NIAH6 %</th></tr></thead>
-        <tbody><tr><th scope="row">10B</th><td>2.699 → 2.654</td><td>45.21 → 46.87</td><td>56.94 → 71.70</td></tr>
-        <tr><th scope="row">20B</th><td>2.618 → 2.582</td><td>46.85 → 48.19</td><td>60.82 → 75.81</td></tr></tbody>
-      </table>
-    </div>
-    <p class="footnote">The tested learned-memory variants MemAtten and MHA+KV tables get lower 10B validation NLL, with higher parameter and cache costs and lower downstream means than TALA.</p>
-    <details><summary>Table 3 · Full 10B non-loop evaluation</summary><figure class="plate"><a href="./assets/table-3.png"><img loading="lazy" src="./assets/table-3.png" width="3867" height="2917" alt="The complete Table 3 covering standard attention, stronger compression and learned-table variants."></a></figure></details>
+    <p class="footnote">CS9 is the mean over nine zero-shot benchmarks. NIAH6 is the mean over six 4K RULER retrieval tasks. See the <a href="https://arxiv.org/abs/2611.39694v1">paper</a> for training and evaluation conditions.</p>
   </section>
 
   <section class="chapter" id="mechanism">
@@ -137,7 +103,7 @@
     <div class="section-intro"><p class="label">Use and reproduce</p>
       <div><h2>Explore the implementation and protocols</h2>
       <p>The public repository includes the TALA and TALA+SWA implementations, baseline models, formal configurations, and training and evaluation entry points. The v1 results bundle includes 92 scaling endpoints, four training trajectories, controlled sweeps and scripts to refit and redraw the results.</p>
-      <p><a href="https://huggingface.co/collections/zdh2026/tala-research-models">Download the released 20B checkpoints and Model Cards</a> under Apache-2.0.</p></div>
+      <p><a href="https://huggingface.co/zdh2026/TALA-450M-20B">Download the looped TALA checkpoint</a> or browse the <a href="https://huggingface.co/collections/zdh2026/tala-research-models">TALA model collection</a> for available weights and Model Cards.</p></div>
     </div>
     <ul class="resources">
       <li><a href="https://github.com/ddshif/TALA#quick-start"><strong>Code quick start</strong><span>Install and run a small model</span></a></li>
@@ -147,11 +113,6 @@
     </ul>
   </section>
 
-  <section class="chapter compact" id="explainer">
-    <div class="section-intro"><p class="label">Explainer</p>
-      <div><h2>Watch the authors explain TALA</h2><p><a href="https://github.com/ddshif/TALA#explainer-video">English and Mandarin videos on GitHub</a></p></div>
-    </div>
-  </section>
   <section class="chapter compact" id="limitations">
     <div class="section-intro"><p class="label">Scope</p>
       <div><h2>Limitations</h2><p>The paper reports single-initialization pretraining results in the tested regimes. KV compression measures logical persistent storage. The FLOP comparisons measure reported training compute. Serving latency, throughput, peak GPU memory and transfer to other scales require separate measurements.</p></div>
