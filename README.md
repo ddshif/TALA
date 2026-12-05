@@ -71,11 +71,9 @@ The [paper](https://arxiv.org/abs/2611.39694v1) reports the scores in Tables 2 a
 
 ## Why does sharing help?
 
-[![Figure 7 — Functional specialization in attention matching](docs/media/paper/figure-07.png)](docs/media/paper/figure-07.png)
-
 A source token's identity remains stable even as its contextual representations evolve. Our analysis suggests the Base takes on reusable token-specific matching functions, leaving the Stage less reliant on repeating them. At fixed KV capacity in the non-loop ~450M/10B setting, token-prototype matching-score variance in the Stage falls from 0.352 to 0.162 as capacity moves from the Stage to the Base. Whether this specialization causes the quality gains remains an open question.
 
-Engram, Per-Layer Embeddings, and Memory Attention also make token-dependent information explicitly accessible. In TALA, the existing token embeddings provide the source for the shared memory. [Full Table 4](docs/media/paper/table-04.png) reports the Stage allocation and projection-sharing ablations.
+Engram, Per-Layer Embeddings, and Memory Attention also make token-dependent information explicitly accessible. In TALA, the existing token embeddings provide the source for the shared memory.
 
 ## Repository scope
 
