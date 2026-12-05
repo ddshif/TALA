@@ -8,11 +8,17 @@ with author authorization. It has no separately declared reuse license.
 | Source | Scope |
 |---|---|
 | `paper_tables/` | Published Tables 1–3, 5–6, 10 and 15–17, with their original display precision. |
-| `data/isoflops_results.csv` | All 92 measured endpoints, four architectures × 23 budget/depth settings. |
+| `data/isoflops_results.csv` | The 92 arXiv v1 IsoFLOPs endpoints, four architectures × 23 budget/depth settings. |
 | `data/training_curves.csv` | 15,290 logged observations for the four Figure 5 models. |
 | `data/fixed_depth_metrics.csv` and `data/fixed_depth_task_scores.csv` | Seven Table 2 models and 105 task scores at the 20B endpoints. |
 | `data/sharing_span_results.csv` | Five aggregates for the Figure 3 and Table 5 sharing-span sweep. |
 | `data/recursion_depth*.csv` and `data/kv_compression*.csv` | Figure 6 aggregates and paired bootstrap intervals. |
+
+The IsoFLOPs training results are limited to the 92 endpoints used for the
+v1 paper's scaling analysis. Table 1 selects 16 checkpoints from that same
+set. Table 10 gives fitted coefficients. The Figure 5 training trajectories
+come from the separate fixed-depth 20B comparison. The validator pins the
+approved IsoFLOPs CSV independently of the file manifest.
 
 The original-aggregate files contain selected fields from the v1 research
 ledgers. They omit run identifiers, dataset manifests, model states, raw

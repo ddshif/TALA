@@ -14,6 +14,8 @@ DATA = ROOT / "data"
 TABLES = ROOT / "paper_tables"
 BUDGETS = {"C1": 3e18, "C2": 1e19, "C3": 3e19, "C4": 1e20}
 FAMILIES = {"TALA", "LT-MLA", "LPT-MLA", "vanilla-LT"}
+# Pin the exact v1 endpoint export independently of the generated manifest.
+ISOFLOPS_V1_SHA256 = "ac3709df1b26b65c8d132417b613ad3e4838123b9eea49194ad4982af3792544"
 
 
 def read(path):
@@ -28,6 +30,10 @@ def require(condition, detail):
 
 def verify_release():
     entries = json.loads((DATA / "manifest.json").read_text())["files"]
+    names = [entry["path"] for entry in entries]
+    require(len(names) == len(set(names)), "duplicate aggregate filename in manifest")
+    require(set(names) == {path.name for path in DATA.iterdir() if path.name != "manifest.json"},
+            "aggregate directory differs from its release manifest")
     for entry in entries:
         path = DATA / entry["path"]
         require(hashlib.sha256(path.read_bytes()).hexdigest() == entry["sha256"], path.name)
@@ -38,7 +44,10 @@ def verify_release():
 def verify_endpoints():
     grouped = defaultdict(dict)
     maxima = {}
-    for row in read(DATA / "isoflops_results.csv"):
+    endpoints = DATA / "isoflops_results.csv"
+    require(hashlib.sha256(endpoints.read_bytes()).hexdigest() == ISOFLOPS_V1_SHA256,
+            "IsoFLOPs export differs from the approved 92 v1 endpoints")
+    for row in read(endpoints):
         name, budget = row["architecture"], row["budget"]
         key = (budget, int(row["depth"]))
         require(name in FAMILIES and budget in BUDGETS and name not in grouped[key], key)
@@ -56,13 +65,18 @@ def verify_endpoints():
     for key, values in grouped.items():
         require(values.keys() == FAMILIES, key)
         require(values["TALA"] == min(values.values()), key)
+    selected = set()
     for row in read(TABLES / "isoflops_selected.csv"):
         budget = tuple(BUDGETS)[["3× 10^18 FLOPs", "10^19 FLOPs",
                                  "3× 10^19 FLOPs", "10^20 FLOPs"].index(row["paper_group"])]
-        nll, depth = maxima[row["model"].rstrip("†"), budget]
+        key = (row["model"].rstrip("†"), budget)
+        require(key in maxima and key not in selected, "unexpected or duplicate Table 1 selection")
+        selected.add(key)
+        nll, depth = maxima[key]
         require(depth == int(row["physical_layers"]) and abs(nll - float(row["validation_nll"])) <= .0005,
                 "Table 1 minimum differs from the release")
-    print("Checked 92 unique allocations, all 23 matched NLL rankings and 16 Table 1 minima")
+    require(selected == maxima.keys(), "missing Table 1 selections")
+    print("Verified the exact 92 v1 endpoints, 23 matched NLL rankings and 16 Table 1 minima")
 
 
 def verify_metrics():
