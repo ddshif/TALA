@@ -122,9 +122,9 @@ selected aggregate task scores and trajectories, and scripts to regenerate
 figures from those values. Raw training logs, per-example outputs, internal
 reports and paper source remain outside this release.
 
-The [LT-MLA 450M / 20B checkpoint](https://huggingface.co/zdh2026/LT-MLA-450M-20B)
-provides the looped baseline weights under Apache-2.0 and a model card
-with CPU reference generation instructions.
+The [TALA Research Models collection](https://huggingface.co/collections/zdh2026/tala-research-models)
+lists the released final 20B checkpoints under Apache-2.0. Each model card
+includes instructions for CPU reference generation.
 
 Implemented model families include TALA, TALA+SWA, vanilla looped attention,
 LT-MLA, LPT-MLA, LPT-MLA+SWA, the paper's non-loop TALA configurations, and
