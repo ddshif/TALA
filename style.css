@@ -38,13 +38,6 @@ sup { margin-inline: .11em; line-height: 0; }
 .entry a, .citation-actions button, .citation-actions a { padding: .53rem .8rem; border: 1px solid var(--rule); border-radius: .25rem; background: white; color: var(--ink); font: 600 .91rem/1.4 system-ui, sans-serif; text-decoration: none; }
 .entry a:hover, .citation-actions a:hover, .citation-actions button:hover { border-color: var(--stage); }
 .entry .primary { background: var(--ink); border-color: var(--ink); color: white; }
-.numbers { display: grid; grid-template-columns: 1fr 1fr 1.33fr; border-block: 1px solid var(--rule); }
-.numbers div { padding: 1rem 1.2rem .4rem; }
-.numbers div:first-child { padding-left: 0; }
-.numbers div + div { border-left: 1px solid var(--rule); }
-.numbers strong { font: 500 clamp(2rem, 4vw, 3.1rem)/1 var(--display); color: var(--stage); font-variant-numeric: lining-nums tabular-nums; }
-.numbers div p { margin: .4rem 0 0; font-size: .9rem; font-weight: 630; line-height: 1.35; }
-.numbers-context { grid-column: 1/-1; margin: .7rem 0; color: var(--muted); font-size: .875rem; }
 .chapter { padding: 3.5rem 0; border-bottom: 1px solid var(--rule); }
 .chapter.compact { padding-block: 2.4rem; }
 .section-intro { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 5fr); gap: 1.2rem; margin-bottom: 1.35rem; }
@@ -88,8 +81,6 @@ pre { margin: 0; padding: 1rem; background: var(--tint); font-size: .83rem; over
   .top-inner { flex-wrap: wrap; gap: .4rem .8rem; padding-block: .65rem; }
   nav { gap: .2rem .75rem; }
   .hero { padding: 2rem 0 1.45rem; }
-  .numbers div { padding: .8rem .45rem .4rem; }
-  .numbers div p { font-size: .84rem; }
   .chapter { padding: 2.1rem 0; }
   .section-intro, .plot-pair, .resources { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   .section-intro .label { margin-top: 0; }

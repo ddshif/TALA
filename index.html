@@ -10,9 +10,9 @@
   <meta property="og:description" content="One shared token latent and compact stage-specific memory for looped Transformers.">
   <link rel="canonical" href="https://ddshif.github.io/TALA/">
   <meta property="og:url" content="https://ddshif.github.io/TALA/">
-  <meta property="og:image" content="https://ddshif.github.io/TALA/assets/social-preview.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="640">
+  <meta property="og:image" content="https://ddshif.github.io/TALA/assets/figure-1.png">
+  <meta property="og:image:width" content="3525">
+  <meta property="og:image:height" content="1967">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./site.js"></script>
@@ -41,12 +41,6 @@
       <a href="https://huggingface.co/papers/2611.39694">HF Papers</a>
     </div>
   </section>
-  <section class="numbers" aria-label="TALA model settings">
-    <div><strong>18</strong><p>Physical transformer layers</p></div>
-    <div><strong>20B</strong><p>Training tokens per checkpoint</p></div>
-    <div><strong>4,096</strong><p>Token context length</p></div>
-  </section>
-
   <section class="chapter" id="findings">
     <div class="section-intro">
       <p class="label">Discovery</p>
@@ -79,7 +73,7 @@
     </div>
     <div class="table-wrap" tabindex="0" role="region" aria-label="TALA checkpoint evaluation results">
       <table>
-        <caption>18 layers, 20B tokens · Tables 2 and 15</caption>
+        <caption>Published checkpoint results · Tables 2 and 15</caption>
         <thead><tr><th scope="col">Model</th><th scope="col">Recursions</th><th scope="col">Attention</th><th scope="col">Validation NLL</th><th scope="col">CS9 %</th><th scope="col">NIAH6 %</th></tr></thead>
         <tbody>
           <tr><th scope="row"><a href="https://huggingface.co/zdh2026/TALA-450M-20B">Looped TALA</a></th><td>4</td><td>Full history</td><td>2.511</td><td>51.31</td><td>80.74</td></tr>
