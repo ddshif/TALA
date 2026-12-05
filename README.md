@@ -63,9 +63,9 @@ These 18-layer checkpoints use a 4,096-token context and were trained on 20B tok
 
 | Model | Recursions | Attention | Validation NLL ↓ | CS9 ↑ | NIAH6 ↑ |
 |---|---:|---|---:|---:|---:|
-| Looped TALA | 4 | Full history | 2.511 | 51.31 | 80.74 |
-| Non-loop TALA | 1 | Full history | 2.582 | 48.19 | 75.81 |
-| Looped TALA+SWA | 4 | Global history and 64-token local window | 2.505 | 51.91 | 78.01 |
+| [Looped TALA](https://huggingface.co/zdh2026/TALA-450M-20B) | 4 | Full history | 2.511 | 51.31 | 80.74 |
+| [Non-loop TALA](https://huggingface.co/zdh2026/TALA-NonLoop-450M-20B) | 1 | Full history | 2.582 | 48.19 | 75.81 |
+| [Looped TALA+SWA](https://huggingface.co/zdh2026/TALA-SWA-450M-20B) | 4 | Global history and 64-token local window | 2.505 | 51.91 | 78.01 |
 
 The [paper](https://arxiv.org/abs/2611.39694v1) reports the scores in Tables 2 and 15 and describes the evaluation protocols.
 
@@ -84,7 +84,7 @@ selected aggregate task scores and trajectories, and scripts to regenerate
 figures from those values. Raw training logs, per-example outputs, internal
 reports and paper source remain outside this release.
 
-Download the [looped TALA checkpoint](https://huggingface.co/zdh2026/TALA-450M-20B) or browse the [TALA Research Models collection](https://huggingface.co/collections/zdh2026/tala-research-models) for available weights and model cards. The cards include reference CPU generation instructions.
+The [TALA Research Models collection](https://huggingface.co/collections/zdh2026/tala-research-models) hosts the three Apache-2.0 checkpoints. Each model card includes reference CPU generation instructions.
 
 Paper sweeps share a common training stack and use resolved JSON configurations.
 
