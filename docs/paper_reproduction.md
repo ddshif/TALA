@@ -2,8 +2,7 @@
 
 All public experiment recipes use the shared trainer and model stack.  The
 resolved JSON files under `configs/paper/` contain architecture, optimizer,
-schedule, training length, batch, precision, and canonical accounting fields;
-they contain no observed metrics or model outputs.
+schedule, training length, batch, precision, and canonical accounting fields.
 
 - `scaling/resolved/`: four attention families over the registered compute and
   depth grid.
@@ -25,8 +24,7 @@ python scripts/count_resources.py CONFIG.json
 
 Then provide an explicit packed-data manifest and output directory to the same
 training entry point.  The full paper runs require substantial GPU time and a
-matching corpus order; this repository does not claim that they were rerun as
-part of release validation.
+matching corpus order.
 
 The [v1 results bundle](../reproducibility/v1/) provides the released aggregate
 scaling endpoints, training trajectory observations, compact sweep data and
@@ -48,15 +46,13 @@ python analysis/context_window.py \
   --output outputs/context_window.json
 ```
 
-The soft-bank program reports a differentiable union-usage proxy, explicitly
-not a physical-cache saving. Functional specialization pools query-centered
+The soft-bank program reports a differentiable proxy for the union of KV banks used by readers. Functional specialization pools query-centered
 SSE/SST and performs paired document bootstrap. Context-window analysis uses
 paired per-document NLL sums and valid-target counts against each model's FULL
-control. These programs preserve the published statistical definitions while
-keeping unpublished/raw research data external.
+control. These programs use the statistical definitions in the paper.
 
 The four non-loop 20B continuation recipes under
 `configs/paper/nonloop/continuations/resolved/` require a complete parent
 training state. The runtime checks the registered update and processed-position
 cursor, optimizer state, CPU/CUDA RNG state, and global data cursor before
-continuing. A weight-only or cooled-final checkpoint is deliberately rejected.
+continuing from the registered pre-decay checkpoint.

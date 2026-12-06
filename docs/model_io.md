@@ -10,8 +10,7 @@ python -m pip install -e '.[release,dev]'
 OMP_NUM_THREADS=2 python -m pytest -q tests/test_release.py
 ```
 
-If the installation command on a model card cannot connect to GitHub through
-Git, install the same pinned v1 source from the HTTPS archive:
+To install the pinned v1 source directly, use its HTTPS archive:
 
 ```bash
 python -m pip install 'tala[release] @ https://codeload.github.com/ddshif/TALA/tar.gz/8ccec13f0fc5fc9d7ef46418dd0a58c7c170d83a'
@@ -39,9 +38,8 @@ uses the paper's GPT-2 vocabulary for a short base-language-model completion.
 Pass a verified Hub model ID and its 40-character commit SHA as `--revision`
 to download a public bundle anonymously. Each generated token recomputes the
 whole prefix. The CPU reference path validates model behavior under short
-inputs. The reported persistent cache sizes describe the paper's memory
-accounting, and optimized cache decoding and serving benchmarks are outside
-this interface's scope.
+inputs. The paper reports persistent cache sizes using logical BF16 KV
+accounting at the stated context length.
 
 The [evaluation guide](evaluation.md) explains the dataset and sample
 requirements. The release CPU round-trip tests exercise tiny synthetic

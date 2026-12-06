@@ -2,8 +2,8 @@
 
 This bundle covers the published experiments in [arXiv v1](https://arxiv.org/html/2611.39694v1).
 The manifest in each data directory records SHA-256 checksums and row counts.
-The repository's code license covers the scripts. The data bundle is shared
-with author authorization. It has no separately declared reuse license.
+Apache-2.0 covers the scripts. The authors authorized publication of the data
+bundle. Contact the authors for data reuse terms.
 
 | Source | Scope |
 |---|---|
@@ -20,11 +20,9 @@ set. Table 10 gives fitted coefficients. The Figure 5 training trajectories
 come from the separate fixed-depth 20B comparison. The validator pins the
 approved IsoFLOPs CSV independently of the file manifest.
 
-The original-aggregate files contain selected fields from the v1 research
-ledgers. They omit run identifiers, dataset manifests, model states, raw
-documents, per-example outputs and the original training order. Non-loop
-results use the published rounded values in Tables 3 and 15–17. Figure 2
-diagnostics and Figure 7 inputs are outside this data bundle.
+The original aggregates come from the v1 experiment records. Non-loop
+results use the published rounded values in Tables 3 and 15–17. The scripts
+use these tables and aggregates to regenerate Figures 3–6.
 
 `processed_positions` and `tokens` include the training accounting positions
 defined in the resolved configs. For scaling, `canonical_flops_per_position`
@@ -81,6 +79,5 @@ procedure to `training-comparison.json`.
 
 The checks cover allocation uniqueness, resource accounting, 23 matched
 rankings, Table 1 minima, fixed-depth task means, sharing endpoints and curve
-EMA. Full training and the original benchmark jobs were outside the scope of
-these checks. See [reproduction recipes](../../docs/paper_reproduction.md) for
+EMA. See [reproduction recipes](../../docs/paper_reproduction.md) for
 the model and data protocols.

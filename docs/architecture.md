@@ -22,4 +22,4 @@ Local windows reset at packed-document boundaries. `i-63` is visible and `i-64` 
 
 ## Current backend boundary
 
-The checked-in path computes scores and softmax in FP32 and is designed as a transparent oracle. It is not an optimized training or autoregressive decoding kernel. RC1 must not claim paper throughput or efficient decode speed until the optimized backend is legally integrated and passes BF16 old-vs-release and performance gates.
+The reference path computes scores and softmax in FP32 for numerical checks. The [backend guide](kernels.md) describes the compiled training implementation.

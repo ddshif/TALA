@@ -20,6 +20,6 @@ uses PyTorch 2.9.1, CUDA 13.0, BF16, and A100 80 GB.  Compilation happens on the
 first input shape.  Set `--backend reference` when debugging semantics; do not
 use reference-backend throughput as a performance estimate.
 
-The package vendors no private CUDA extension.  Backend selection is recorded
+The implementation uses PyTorch’s attention backends. Backend selection is recorded
 in `resolved_runtime.json` and every metrics row.
 
