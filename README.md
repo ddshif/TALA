@@ -79,9 +79,8 @@ Engram, Per-Layer Embeddings, and Memory Attention also make token-dependent inf
 
 The repository contains model, training, and evaluation code, resolved
 paper configurations, and the figures and main tables from arXiv v1. The
-[v1 results bundle](reproducibility/v1/) includes 92 scaling endpoints,
-selected aggregate task scores and trajectories, and scripts to regenerate
-figures from those values.
+[v1 results bundle](reproducibility/v1/) includes the published scaling
+tables, evaluation results, fit coefficients, and figure scripts.
 
 The [TALA Research Models collection](https://huggingface.co/collections/zdh2026/tala-research-models) hosts the three Apache-2.0 checkpoints. Each model card includes reference CPU generation instructions. The [checkpoint loading guide](docs/model_io.md) also gives a pinned source archive for direct installation.
 

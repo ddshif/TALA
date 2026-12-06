@@ -16,4 +16,4 @@ The CPU reference checks cover the following model, data and accounting behavior
 - exact parameter and logical-KV anchors for paper TALA and TALA+SWA;
 - exact `F_per_position * processed_positions` consistency for the 92 exported scaling configs.
 
-Use the [checkpoint loading guide](model_io.md) for a short CPU run with the released weights. The [v1 results bundle](../reproducibility/v1/) gives the original experimental aggregates and commands to validate, refit and plot them.
+Use the [checkpoint loading guide](model_io.md) for a short CPU run with the released weights. The [v1 results bundle](../reproducibility/v1/) gives the published tables, fit coefficients and commands to validate and plot them.

@@ -26,11 +26,10 @@ Then provide an explicit packed-data manifest and output directory to the same
 training entry point.  The full paper runs require substantial GPU time and a
 matching corpus order.
 
-The [v1 results bundle](../reproducibility/v1/) provides the released aggregate
-scaling endpoints, training trajectory observations, compact sweep data and
-downstream scores. It includes commands to refit the scaling surface and draw
-Figures 3–6. The following analysis entry points accept user-generated inputs
-for additional studies:
+The [v1 results bundle](../reproducibility/v1/) provides the published
+scaling tables, fit coefficients and downstream scores. Use the bundle to
+regenerate the sharing-span and fitted scaling-frontier plots. The following
+analysis entry points accept user-generated inputs for additional studies:
 
 ```bash
 python analysis/soft_bank.py \

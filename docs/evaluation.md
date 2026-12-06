@@ -40,9 +40,9 @@ The entry point rejects lm-evaluation-harness versions other than 0.4.13 and
 uses zero shots, GPT-2 tokenization, greedy generation, fixed random seeds,
 10,000 harness bootstrap iterations, and logged per-sample outputs. The task
 names, metrics and expected counts are listed in `tala/evaluation/tasks.py`.
-The [fixed-depth score ledger](../reproducibility/v1/data/fixed_depth_task_scores.csv)
-also records observed counts. Match the task revisions and sample populations
-when comparing with the reported scores.
+The [fixed-depth score table](../reproducibility/v1/paper_tables/looped_20b_scores.csv)
+reports task scores for the looped models. Match the task revisions and
+sample populations when comparing with those scores.
 The paper flags LPT-MLA's two largest-budget scaling comparisons (Table 1)
 for separate runs with unverified sample equivalence. Report `--limit` runs
 as smoke tests.

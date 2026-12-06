@@ -1,53 +1,5 @@
 {
   "schema_version": 1,
   "paper": "arXiv:2611.39694v1",
-  "source_kind": "approved_original_aggregate",
-  "source": "TALA v1 endpoint and curve ledgers, sanitized by column allowlist",
-  "files": [
-    {
-      "path": "isoflops_results.csv",
-      "rows": 92,
-      "sha256": "ac3709df1b26b65c8d132417b613ad3e4838123b9eea49194ad4982af3792544"
-    },
-    {
-      "path": "fixed_depth_metrics.csv",
-      "rows": 7,
-      "sha256": "5151dbff74fd9da9a015f4a61f304b3d38b46cff6d48fcb176d3d1f73be2a358"
-    },
-    {
-      "path": "fixed_depth_task_scores.csv",
-      "rows": 105,
-      "sha256": "4a6e43c42a2784bef863755b6507fae0036739d38ecf406ad98c40eafc1837b3"
-    },
-    {
-      "path": "training_curves.csv",
-      "rows": 15290,
-      "sha256": "c2bf85c73d803ffdf19378767a62c10cffdcd0a57c9f443e4afdb84373acb153"
-    },
-    {
-      "path": "sharing_span_results.csv",
-      "rows": 5,
-      "sha256": "edba3e7c4e832abcbbffe2da8e03c25238e4df13eb1824c17e631b3566c5429c"
-    },
-    {
-      "path": "recursion_depth.csv",
-      "rows": 6,
-      "sha256": "5640423e35d4005b80a1fcabcb2648f3c0d2faeebd6136a4f83b09d7ce260af7"
-    },
-    {
-      "path": "recursion_depth_paired.csv",
-      "rows": 3,
-      "sha256": "b63aaa946192508df2de613620816dea3b04871aedc8960a654bedb8d2db0b05"
-    },
-    {
-      "path": "kv_compression.csv",
-      "rows": 12,
-      "sha256": "a0799557fe7519692d65683c784f8954af9ba9704d6fb197f41ab4200d7de187"
-    },
-    {
-      "path": "kv_compression_paired.csv",
-      "rows": 6,
-      "sha256": "80e16a3ba318e8a2e30447eb8a5f73496232db2f351e29202714803ffdf11785"
-    }
-  ]
+  "files": []
 }

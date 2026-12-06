@@ -15,7 +15,6 @@ import numpy as np
 from scipy.spatial import Delaunay
 
 from transcribe_tables import CS9, NIAH6
-from validate_aggregates import DATA
 
 
 BUNDLE = Path(__file__).resolve().parents[1]
@@ -163,8 +162,8 @@ def curve_array(rows):
     return np.array([(float(r["cumulative_flops"]), float(r["ema_loss"])) for r in rows])
 
 
-def plot_training(output):
-    rows = read_csv(DATA / "training_curves.csv")
+def plot_training(output, aggregate_dir):
+    rows = read_csv(aggregate_dir / "training_curves.csv")
     stable = {}
     fig, axis = plt.subplots(figsize=(7.4, 4.5), layout="constrained")
     for architecture, color in PALETTE.items():
@@ -213,10 +212,10 @@ def plot_training(output):
     print(json.dumps(comparison))
 
 
-def plot_sweeps(output):
+def plot_sweeps(output, aggregate_dir):
     fig, axes = plt.subplots(1, 3, figsize=(11.5, 3.6), layout="constrained")
     for index, study in enumerate(("recursion_depth", "kv_compression")):
-        rows = read_csv(DATA / f"{study}.csv")
+        rows = read_csv(aggregate_dir / f"{study}.csv")
         for family in ("LT-MLA", "TALA"):
             key = "loops" if index == 0 else "kv_bytes_token_model"
             x = sorted((float(r[key]), float(r["nll"]))
@@ -227,7 +226,7 @@ def plot_sweeps(output):
         axes[index].set_ylabel("Validation NLL")
     axes[0].set(xlabel="Recursions", xticks=[2, 4, 8])
     axes[1].set(xlabel="Persistent KV (KiB/token)", xscale="log")
-    paired = sorted(read_csv(DATA / "kv_compression_paired.csv"),
+    paired = sorted(read_csv(aggregate_dir / "kv_compression_paired.csv"),
                     key=lambda row: int(row["nominal_compression_x"]))
     x = [int(row["nominal_compression_x"]) for row in paired]
     delta, low, high = np.array([[float(r[key]) for r in paired]
@@ -246,14 +245,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, help="write figures and derived values here")
     parser.add_argument("--fit-parameters", type=Path, help="use output from analysis/fit_scaling.py")
+    parser.add_argument("--aggregate-dir", type=Path, help="read local CSVs for Figures 5 and 6")
     args = parser.parse_args()
     validate_tables()
     if args.output_dir:
         args.output_dir.mkdir(parents=True, exist_ok=True)
         plot_sharing(args.output_dir)
         plot_frontiers(args.output_dir, args.fit_parameters)
-        plot_training(args.output_dir)
-        plot_sweeps(args.output_dir)
+        if args.aggregate_dir is not None:
+            plot_training(args.output_dir, args.aggregate_dir)
+            plot_sweeps(args.output_dir, args.aggregate_dir)
 
 
 if __name__ == "__main__":

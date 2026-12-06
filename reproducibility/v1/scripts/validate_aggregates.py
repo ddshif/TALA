@@ -1,5 +1,6 @@
 """Check reconciled v1 aggregates against their public tables and protocols."""
 
+import argparse
 import csv
 import hashlib
 import json
@@ -28,23 +29,22 @@ def require(condition, detail):
         raise ValueError(detail)
 
 
-def verify_release():
-    entries = json.loads((DATA / "manifest.json").read_text())["files"]
+def verify_release(directory):
+    entries = json.loads((directory / "manifest.json").read_text())["files"]
     names = [entry["path"] for entry in entries]
     require(len(names) == len(set(names)), "duplicate aggregate filename in manifest")
-    require(set(names) == {path.name for path in DATA.iterdir() if path.name != "manifest.json"},
-            "aggregate directory differs from its release manifest")
+    require(set(names) == {path.name for path in directory.iterdir() if path.name != "manifest.json"},
+            f"{directory.name} differs from its release manifest")
     for entry in entries:
-        path = DATA / entry["path"]
+        path = directory / entry["path"]
         require(hashlib.sha256(path.read_bytes()).hexdigest() == entry["sha256"], path.name)
         require(len(read(path)) == entry["rows"], path.name)
-    print(f"Verified {len(entries)} aggregate file checksums and row counts")
+    print(f"Verified {len(entries)} {directory.name} file checksums and row counts")
 
 
-def verify_endpoints():
+def verify_endpoints(endpoints):
     grouped = defaultdict(dict)
     maxima = {}
-    endpoints = DATA / "isoflops_results.csv"
     require(hashlib.sha256(endpoints.read_bytes()).hexdigest() == ISOFLOPS_V1_SHA256,
             "IsoFLOPs export differs from the approved 92 v1 endpoints")
     for row in read(endpoints):
@@ -79,12 +79,12 @@ def verify_endpoints():
     print("Verified the exact 92 v1 endpoints, 23 matched NLL rankings and 16 Table 1 minima")
 
 
-def verify_metrics():
-    fixed = {r["paper_display_name"]: r for r in read(DATA / "fixed_depth_metrics.csv")}
+def verify_metrics(directory):
+    fixed = {r["paper_display_name"]: r for r in read(directory / "fixed_depth_metrics.csv")}
     resource = {r["model"]: r for r in read(TABLES / "looped_20b_resources.csv")}
     require(fixed.keys() <= resource.keys(), "resource row identity")
     by_model = defaultdict(dict)
-    for row in read(DATA / "fixed_depth_task_scores.csv"):
+    for row in read(directory / "fixed_depth_task_scores.csv"):
         name = row["paper_display_name"]
         task = row["task_id"]
         require(name in fixed and task not in by_model[name], "duplicate or unknown fixed-depth score")
@@ -107,7 +107,7 @@ def verify_metrics():
             values = [score for task_family, score in by_model[name].values() if task_family == family]
             require(len(values) == count and abs(mean(values) - 100 * float(row[field])) < 1e-6,
                     f"{name}: {family} mean differs from endpoint ledger")
-    for source, paper in zip(sorted(read(DATA / "sharing_span_results.csv"), key=lambda r: int(r["group_span"])),
+    for source, paper in zip(sorted(read(directory / "sharing_span_results.csv"), key=lambda r: int(r["group_span"])),
                              read(TABLES / "sharing_span.csv"), strict=True):
         require(source["group_span"] == paper["group_span"] and
                 source["kv_bytes_token_model"] == paper["persistent_kv_bytes_per_token"] and
@@ -115,9 +115,9 @@ def verify_metrics():
     print("Reconciled Table 2/6 resources and 105 downstream scores plus all Table 5 endpoints")
 
 
-def verify_curves():
+def verify_curves(directory):
     curves = defaultdict(list)
-    for row in read(DATA / "training_curves.csv"):
+    for row in read(directory / "training_curves.csv"):
         curves[row["paper_display_name"]].append(row)
     require(curves.keys() == FAMILIES, "Figure 5 model identities")
     for name, rows in curves.items():
@@ -140,7 +140,15 @@ def verify_curves():
 
 
 if __name__ == "__main__":
-    verify_release()
-    verify_endpoints()
-    verify_metrics()
-    verify_curves()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--aggregate-dir", type=Path, help="also validate a local aggregate bundle")
+    parser.add_argument("--endpoints", type=Path, help="also validate a supplied v1 endpoint export")
+    args = parser.parse_args()
+    verify_release(DATA)
+    verify_release(TABLES)
+    if args.endpoints is not None:
+        verify_endpoints(args.endpoints)
+    if args.aggregate_dir is not None:
+        verify_release(args.aggregate_dir)
+        verify_metrics(args.aggregate_dir)
+        verify_curves(args.aggregate_dir)
