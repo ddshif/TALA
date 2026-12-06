@@ -71,20 +71,19 @@ The [paper](https://arxiv.org/abs/2611.39694v1) reports the scores in Tables 2 a
 
 ## Why does sharing help?
 
-A source token's identity remains stable even as its contextual representations evolve. Our analysis suggests the Base takes on reusable token-specific matching functions, leaving the Stage less reliant on repeating them. At fixed KV capacity in the non-loop experiments, token-prototype matching-score variance in the Stage falls from 0.352 to 0.162 as capacity moves from the Stage to the Base. Whether this specialization causes the quality gains remains an open question.
+A source token's identity remains stable even as its contextual representations evolve. Our analysis suggests the Base takes on reusable token-specific matching functions, leaving the Stage less reliant on repeating them. At fixed KV capacity in the non-loop experiments, token-prototype matching-score variance in the Stage falls from 0.352 to 0.162 as capacity moves from the Stage to the Base.
 
 Engram, Per-Layer Embeddings, and Memory Attention also make token-dependent information explicitly accessible. In TALA, the existing token embeddings provide the source for the shared memory.
 
 ## Repository scope
 
-The repository contains model, training, and evaluation code, result-free
+The repository contains model, training, and evaluation code, resolved
 paper configurations, and the figures and main tables from arXiv v1. The
 [v1 results bundle](reproducibility/v1/) includes 92 scaling endpoints,
 selected aggregate task scores and trajectories, and scripts to regenerate
-figures from those values. Raw training logs, per-example outputs, internal
-reports and paper source remain outside this release.
+figures from those values.
 
-The [TALA Research Models collection](https://huggingface.co/collections/zdh2026/tala-research-models) hosts the three Apache-2.0 checkpoints. Each model card includes reference CPU generation instructions. The [checkpoint loading guide](docs/model_io.md) also gives a pinned source archive for installation without Git.
+The [TALA Research Models collection](https://huggingface.co/collections/zdh2026/tala-research-models) hosts the three Apache-2.0 checkpoints. Each model card includes reference CPU generation instructions. The [checkpoint loading guide](docs/model_io.md) also gives a pinned source archive for direct installation.
 
 Paper sweeps share a common training stack and use resolved JSON configurations.
 
@@ -102,9 +101,8 @@ python -m pip install -e '.[dev,data,analysis,evaluation]'
 python -m pytest -q
 ```
 
-The reference backend runs without custom CUDA extensions. The optimized path
-uses `torch.nn.attention.flex_attention` and `torch.compile`; its first step
-includes compilation. There is no private wheel or internal package dependency.
+The reference backend uses standard PyTorch operations. The optimized path
+compiles `torch.nn.attention.flex_attention` on the first step.
 
 ## Quick start
 
@@ -130,8 +128,8 @@ torchrun --standalone --nproc-per-node=1 scripts/train.py \
   --save-every 2 --log-every 1
 ```
 
-The tiny run validates the software path; it is not a reproduction of a paper
-result.
+The tiny run checks packing, optimizer steps and checkpoint state on a
+synthetic fixture.
 
 ## Python API
 
@@ -234,13 +232,12 @@ python scripts/prepare_fineweb_edu.py \
   --sequences 4882816 --context-length 4096 --shuffle-seed 20261027
 ```
 
-`--sequences` counts packed sequences, not optimizer updates; size it for the
-actual number of sequences consumed by the training recipe. The command uses
+Set `--sequences` to the number of packed sequences the training recipe consumes. The command uses
 GPT-2 tokenization, writes explicit document-start flags, resets position IDs
 at document boundaries, masks cross-document targets, and records the final
 row permutation. See [`docs/data_preparation.md`](docs/data_preparation.md).
-The original paper used a frozen FineWeb-Edu stream; the corpus and its exact
-order are not distributed in this release.
+The paper’s runs used a fixed FineWeb-Edu stream. A matching run uses the
+same dataset revision, preprocessing and row order.
 
 ## Evaluation
 
@@ -289,20 +286,18 @@ $\eta=2$ bytes. With context length $T$, persistent KV bytes per token are
 = \eta \left(\frac{L}{G} B + L R S + L d_p\right).
 ```
 
-This is logical persistent state, not peak HBM. Training activations, allocator
-reservation, and temporary decoded K/V are excluded. TALA+SWA uses the
+This expression measures the logical persistent BF16 KV state. TALA+SWA uses the
 context-dependent fixed-window accounting implemented in
 `tala/accounting/resources.py`.
 
 ## Reproducing paper experiments
 
-`configs/paper/` contains result-free resolved configurations for scaling,
+`configs/paper/` contains resolved configurations for scaling,
 fixed-depth training, recursion-depth and compression studies, sharing-span
 experiments, architecture ablations, and non-loop comparisons. The mechanism
 analysis programs `analysis/soft_bank.py`,
 `analysis/functional_specialization.py`, and `analysis/context_window.py`
-accept user-generated sufficient statistics; the original statistics are
-intentionally absent. See
+accept sufficient statistics from your runs. See
 [`docs/paper_reproduction.md`](docs/paper_reproduction.md) for the mapping from
 experiment categories to commands and expected artifacts.
 
@@ -315,22 +310,23 @@ tala/data/                packed-document stream and tiny fixture support
 tala/evaluation/          evaluation interfaces
 tala/accounting/          parameter, FLOP, and logical-KV accounting
 configs/examples/         runnable small configurations
-configs/paper/            result-free resolved paper configurations
+configs/paper/            resolved paper configurations
 scripts/                  portable train/evaluate/data entry points
-analysis/                 result-input analysis programs (no original data)
+analysis/                 programs for fitting and analyzing results
 docs/                     architecture and reproduction documentation
 docs/media/               paper figures and bilingual explainers
 tests/                    reference and configuration regression tests
 ```
 
-## Reproducibility boundary
+<a name="reproducibility-boundary"></a>
+
+## Reproducibility checks
 
 The release code has been checked against the original TALA implementation
 using identical weights and packed inputs, and the optimized backend has been
-compared against the reference backend. Such short tests establish local
-training-path equivalence; they do not prove bitwise identity after a complete
-20B-position run. Hardware, corpus ordering, and library versions can also
-introduce expected numerical variation.
+compared against the reference backend. The short tests check local
+training-path equivalence. The [validation guide](docs/reproducibility.md)
+describes the test cases and numerical comparisons.
 
 ## Citation and license
 

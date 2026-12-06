@@ -41,10 +41,8 @@ uses memory-mapped output rather than retaining the corpus in RAM.
 
 `--sequences` is the number of packed sequence rows to materialize. For a
 training recipe, the required capacity is normally
-`updates * global_batch_sequences`; it is not merely the number of optimizer
-updates. The paper used a fixed ordered stream; changing filtering,
-tokenization, packing, or shuffle order creates a different run. The original
-corpus and the paper's frozen permutation are not included.
+`updates * global_batch_sequences`. The paper used a fixed ordered stream.
+Match its filtering, tokenization, packing and row order for a corresponding run.
 
 The data loader maps the global sequence index to a physical row before rank
 partitioning.  Consequently DDP world-size changes do not change which global

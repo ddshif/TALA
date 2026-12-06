@@ -13,8 +13,8 @@ python -m pytest -q
 
 Install the optional scaling-analysis dependency with `pip install -e
 '.[analysis]'`. Select the official PyTorch CUDA wheel appropriate for the
-local driver before installing this package. There is no custom extension or
-private wheel.
+local driver before installing this package. The implementation uses standard
+PyTorch packages.
 
 ## Troubleshooting
 
@@ -26,5 +26,4 @@ private wheel.
   through gradient accumulation.
 - Checkpoint loading is strict. Missing keys indicate a different architecture;
   do not hide them with non-strict loading.
-- Always pass explicit dataset and output paths. The repository contains no
-  internal data or model location.
+- Pass the paths to your dataset and output directory explicitly.

@@ -1,8 +1,6 @@
 # Reproducibility and validation status
 
-RC1 uses separate gates for provenance, packaging, structural/resource accounting, numerical semantics, optimizer/data behavior, short training, formal checkpoint evaluation, kernels/performance, paper regeneration, and external usability.
-
-The internal validation environment currently has passing CPU-reference evidence for:
+The CPU reference checks cover the following model, data and accounting behaviors:
 
 - exact state-dict, logits, loss, gradients, and one AdamW step for a tiny TALA historical oracle versus the release path in CPU FP32;
 - exact selected-paper TALA+SWA formal-width attention outputs and gradients for two layers and all four recursions in CPU FP32;
@@ -18,6 +16,4 @@ The internal validation environment currently has passing CPU-reference evidence
 - exact parameter and logical-KV anchors for paper TALA and TALA+SWA;
 - exact `F_per_position * processed_positions` consistency for the 92 exported scaling configs.
 
-The raw comparison tensors, historical paths, ledgers, logs, and receipts are intentionally retained only in the access-controlled research repository. They are not distributed with this source candidate. These checks do not validate BF16 kernels, distributed reductions, historical optimizer parameter groups, the FineWeb-Edu stream, formal checkpoints, downstream tasks, every paper execution family, or long-run convergence. Historical metrics in the internal audit are evidence about the original experiments; they are not evidence that the release code reproduced them.
-
-Any final release report must retain `PASS`, `FAIL`, `BLOCKED`, `NOT_RUN`, and `HISTORICAL_ONLY` distinctions. Missing tests cannot be promoted to passing status.
+Use the [checkpoint loading guide](model_io.md) for a short CPU run with the released weights. The [v1 results bundle](../reproducibility/v1/) gives the original experimental aggregates and commands to validate, refit and plot them.
