@@ -60,7 +60,7 @@
     <div class="section-intro">
       <p class="label">Method</p>
       <div><h2>One global Base. A Stage at every execution.</h2>
-      <p>TALA derives the <strong class="base">Base</strong> from the token’s initial representation, before contextual attention. Each layer execution derives its compact <strong class="stage">Stage</strong> from the current hidden state. Layer-specific readers decode both latents and add their content key and value contributions before one causal softmax. In the default TALA model, Stage projections share weights across recursions and each execution produces its own Stage activations. The architecture uses no extra learned token lookup table.</p></div>
+      <p>TALA derives the <strong class="base">Base</strong> from the token’s initial representation, before contextual attention. Each layer execution derives its compact <strong class="stage">Stage</strong> from the current hidden state. Layer-specific readers decode both latents and add their content key and value contributions before one causal softmax. In the default TALA model, Stage projections share weights across recursions and each execution produces its own Stage activations. The Base uses the existing token embedding table.</p></div>
     </div>
     <figure class="plate"><a href="./assets/figure-1.png"><img loading="lazy" src="./assets/figure-1.png" width="3525" height="1967" alt="Figure 1. The architecture shares the token-derived Base and adds decoded Base and Stage keys and values before attention."></a></figure>
   </section>
@@ -107,8 +107,8 @@
   </section>
 
   <section class="chapter compact" id="limitations">
-    <div class="section-intro"><p class="label">Scope</p>
-      <div><h2>Limitations</h2><p>The paper reports single-initialization pretraining results in the tested regimes. KV compression measures logical persistent storage. The FLOP comparisons measure reported training compute. Serving latency, throughput, peak GPU memory and transfer to other scales require separate measurements.</p></div>
+    <div class="section-intro"><p class="label">Evaluation</p>
+      <div><h2>How the paper measures efficiency</h2><p>Each reported pretraining run uses a single initialization. KV compression compares logical persistent BF16 storage at 4K context, and compute comparisons use training FLOPs.</p></div>
     </div>
   </section>
   <section class="chapter compact" id="cite">
