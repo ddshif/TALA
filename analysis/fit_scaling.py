@@ -134,7 +134,7 @@ def main() -> None:
         "--input",
         type=Path,
         required=True,
-        help="endpoint CSV supplied by the user; original paper results are not bundled",
+        help="CSV of model–data allocation endpoints",
     )
     parser.add_argument(
         "--output-dir",

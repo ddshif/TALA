@@ -121,7 +121,7 @@ def plot_frontiers(output, fit_output):
     if fit_output is not None:
         fitted = json.loads(fit_output.read_text())["families"]
         rows = [dict(architecture=row["paper_display_name"], **row) for row in fitted.values()]
-        coefficients = "re-fitted coefficients from approved original endpoint aggregates"
+        coefficients = "coefficients supplied with --fit-parameters"
     c = np.geomspace(.3, 30, 1200)
     fig, axis = plt.subplots(figsize=(6.8, 4.4), layout="constrained")
     summary = {}
