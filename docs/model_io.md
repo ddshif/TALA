@@ -36,10 +36,11 @@ print(new_tokens.tolist())
 `tala-complete /path/to/model-bundle --prompt "The river" --max-new-tokens 8`
 uses the paper's GPT-2 vocabulary for a short base-language-model completion.
 Pass a verified Hub model ID and its 40-character commit SHA as `--revision`
-to download a public bundle anonymously. Each generated token recomputes the
-whole prefix. The CPU reference path validates model behavior under short
-inputs. The paper reports persistent cache sizes using logical BF16 KV
-accounting at the stated context length.
+to download a public bundle anonymously. The reference backend recomputes
+the prefix for each token. Select `--inference-backend absorbed` for
+[cached full-history inference](inference.md) or `swa_absorbed` for the
+looped sliding-window bundle. The paper reports persistent cache sizes using
+logical BF16 KV accounting at the stated context length.
 
 The [evaluation guide](evaluation.md) explains the dataset and sample
 requirements. The release CPU round-trip tests exercise tiny synthetic

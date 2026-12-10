@@ -35,6 +35,34 @@ and 8,999,927,808 processed positions. The runtime rejects missing optimizer,
 RNG, or cursor state and rejects any mismatching parent step; it never resets
 AdamW or restarts the data stream.
 
+## L26 pretraining recipes
+
+The 100B recipes configure four recursions over 26 layers, a 4,096-token
+context, GPT-2 tokenization, and a global batch of 128 sequences. Both
+recipes use 190,735 updates, with 500 warmup updates and the final 19,074
+updates in linear decay. The original batch layout is 32 ranks with two
+sequences per rank and two accumulation steps.
+
+- [TALA L26](../configs/paper/fixed_depth/resolved/tala_l26_100b.json) uses a
+  shared Base and a tied Stage codec.
+- [LT-MLA L26](../configs/paper/fixed_depth/resolved/lt_mla_l26_100b.json)
+  shares the memory projection parameters across recursions.
+
+After installing the package, check both model definitions without allocating
+weights or starting training.
+
+```bash
+tala-train --backend reference --dry-run \
+  --config configs/paper/fixed_depth/resolved/tala_l26_100b.json
+tala-train --backend reference --dry-run \
+  --config configs/paper/fixed_depth/resolved/lt_mla_l26_100b.json
+```
+
+Use the [data preparation guide](data_preparation.md) to construct a packed
+FineWeb-Edu stream and supply its `dataset.json` through `--data-manifest`.
+Record the input shards, ordering, and filtering when reporting results from
+your own stream. The package uses the BF16/DDP runtime described above.
+
 Use `--dry-run` to parse a config and meta-build the model without allocating
 weights.  `--max-steps`, `--global-batch-size`, and `--micro-batch-size` are for
 software tests; using them changes the experiment contract.

@@ -20,6 +20,7 @@ analysis = ["scipy>=1.11"]
 data = ["pyarrow>=15", "tiktoken>=0.7"]
 evaluation = ["lm_eval==0.4.13", "tiktoken>=0.7"]
 release = ["safetensors>=0.4.5", "huggingface_hub>=0.28", "tiktoken>=0.7"]
+inference = ["nvidia-ml-py>=12"]
 
 [project.scripts]
 tala-count-resources = "tala.cli.count_resources:main"
@@ -27,6 +28,7 @@ tala-train = "tala.cli.train:main"
 tala-evaluate = "tala.cli.evaluate:main"
 tala-evaluate-tasks = "tala.cli.evaluate_tasks:main"
 tala-complete = "tala.cli.complete:main"
+tala-benchmark-inference = "tala.cli.benchmark_inference:main"
 
 [tool.setuptools.packages.find]
 include = ["tala*"]

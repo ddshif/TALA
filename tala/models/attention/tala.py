@@ -18,6 +18,7 @@ from ..components import (
     apply_rope,
     attention,
     causal_document_mask,
+    needs_reference_mask,
 )
 
 
@@ -149,7 +150,8 @@ class TALAReferenceAttention(nn.Module):
             content_v = base_v + stage_v
         positional_k = memory["kr1"].expand(-1, self.cfg.num_heads, -1, -1)
         key = torch.cat((content_k, positional_k), dim=-1)
-        legal = causal_document_mask(segment_ids)
+        legal = (causal_document_mask(segment_ids)
+                 if needs_reference_mask(segment_ids,self.cfg.backend) else None)
         heads = attention(
             query,
             key,

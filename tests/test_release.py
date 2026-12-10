@@ -12,8 +12,11 @@ from tala.training.runtime import build_training_model, load_model_config
 save_file = pytest.importorskip("safetensors.torch").save_file
 
 
-@pytest.mark.parametrize("variant", ["tala", "lt_mla", "nonloop_tala", "nonloop_mla"])
-def test_release_roundtrip(tmp_path, variant):
+@pytest.mark.parametrize(
+    ("variant", "paper_version"),
+    [("tala", 1), ("tala", 2), ("lt_mla", 1), ("nonloop_tala", 1), ("nonloop_mla", 1)],
+)
+def test_release_roundtrip(tmp_path, variant, paper_version):
     common = {
         "vocab_size": 73, "num_layers": 2, "hidden_size": 32, "num_heads": 2,
         "head_dim": 16, "position_dim": 8, "ffn_hidden_size": 64, "context_length": 16,
@@ -41,7 +44,7 @@ def test_release_roundtrip(tmp_path, variant):
     state = original.state_dict()
     save_file(state, checkpoint)
     manifest = {
-        "paper": "arXiv:2611.39694v1", "config_file": config_file.name,
+        "paper": f"arXiv:2611.39694v{paper_version}", "config_file": config_file.name,
         "weight_dtype": "float32",
         "unique_parameters": sum(x.numel() for x in original.parameters()),
         "physical_layers": config.num_layers, "recursions": config.recursions if looped else 1,
