@@ -28,7 +28,26 @@ TASK_SPECS = {
     "niah_multikey_1": TaskSpec("ruler", "4096", 500),
     "niah_multivalue": TaskSpec("ruler", "4096", 500),
     "niah_multiquery": TaskSpec("ruler", "4096", 500),
+    "niah_multikey_2": TaskSpec("ruler", "4096", 500),
+    "niah_multikey_3": TaskSpec("ruler", "4096", 500),
+    "ruler_vt": TaskSpec("ruler", "4096", 500),
+    "ruler_cwe": TaskSpec("ruler", "4096", 500),
+    "ruler_fwe": TaskSpec("ruler", "4096", 500),
+    "ruler_qa_squad": TaskSpec("ruler", "4096", 500),
+    "ruler_qa_hotpot": TaskSpec("ruler", "4096", 500),
 }
 
 COMMONSENSE9 = tuple(name for name, spec in TASK_SPECS.items() if spec.family == "commonsense")
-RULER6 = tuple(name for name, spec in TASK_SPECS.items() if spec.family == "ruler")
+RULER6 = (
+    "niah_single_1", "niah_single_2", "niah_single_3", "niah_multikey_1",
+    "niah_multivalue", "niah_multiquery",
+)
+RULER13 = tuple(name for name, spec in TASK_SPECS.items() if spec.family == "ruler")
+RULER_GENERATION_CAPS = {
+    **{name: 128 for name in RULER13 if name.startswith("niah_")},
+    "ruler_vt": 30,
+    "ruler_cwe": 120,
+    "ruler_fwe": 50,
+    "ruler_qa_squad": 32,
+    "ruler_qa_hotpot": 32,
+}

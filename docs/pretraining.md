@@ -70,3 +70,28 @@ software tests; using them changes the experiment contract.
 For multi-node jobs, use standard torchrun rendezvous arguments.  Each rank is
 assigned a private local Inductor/Triton cache to prevent concurrent compiler
 cache corruption.  Do not place that cache on shared network storage.
+
+## Prepare the short UltraChat SFT stream
+
+Use a local snapshot of `HuggingFaceH4/ultrachat_200k` at revision
+`8049631c405ae6576f93f445c6b8166f76f5505a`. The snapshot directory must contain
+the three `data/train_sft-*.parquet` shards and the `data/test_sft-*.parquet`
+shard. Install the data dependencies with the pinned GPT-2 tokenizer version.
+
+```bash
+python -m pip install -e '.[data]' 'tiktoken==0.12.0'
+python scripts/prepare_ultrachat_sft.py \
+  --raw-root /path/to/ultrachat_200k --output-dir outputs/ultrachat-sft
+```
+
+The script filters benchmark-related conversations, deduplicates within each
+split and orders conversations with a seeded hash. It packs complete
+conversations into 4,096-token rows with causal isolation and position resets
+at each conversation boundary.
+The loss mask selects assistant answer tokens and their terminating EOS. The
+full recipe produces 24,416 training rows and 128 held-out rows. Supply
+`--train-rows 1 --dev-rows 1` to inspect small prefixes. The manifest records
+input hashes, packed-array checksums and whether the job used the full row count.
+
+Use this command for data preparation. Training the short-SFT checkpoint uses
+the separate assistant-only objective and warmup/cosine schedule.
