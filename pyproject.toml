@@ -18,7 +18,7 @@ dependencies = [
 dev = ["pytest>=8"]
 analysis = ["scipy>=1.11"]
 data = ["pyarrow>=15", "tiktoken>=0.7"]
-evaluation = ["lm_eval==0.4.13", "tiktoken>=0.7"]
+evaluation = ["lm_eval==0.4.13", "tiktoken>=0.7", "transformers>=4.1"]
 release = ["safetensors>=0.4.5", "huggingface_hub>=0.28", "tiktoken>=0.7"]
 inference = ["nvidia-ml-py>=12"]
 
