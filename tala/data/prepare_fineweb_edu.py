@@ -59,8 +59,9 @@ def prepare_fineweb_edu(
     *, input_files: list[Path], output_dir: Path, sequences: int,
     context_length: int = 4_096, shuffle_seed: int = 20_261_027,
     id_column: str = "id", text_column: str = "text", batch_rows: int = 1_024,
+    split: str = "train",
 ) -> Path:
-    """Create a validated schema-v2 train manifest.
+    """Create a validated schema-v2 manifest for one split.
 
     Input documents are tokenized with ``tiktoken:gpt2`` and terminated by the
     GPT-2 end-of-text token.  A source window starts every ``context_length``
@@ -74,6 +75,8 @@ def prepare_fineweb_edu(
         raise RuntimeError("FineWeb-Edu preparation requires tiktoken") from error
     if sequences <= 0 or context_length <= 0:
         raise ValueError("sequences and context_length must be positive")
+    if split not in {"train", "dev"}:
+        raise ValueError("split must be 'train' or 'dev'")
     output_dir = output_dir.resolve()
     if output_dir.exists():
         raise FileExistsError(f"refusing to overwrite {output_dir}")
@@ -119,9 +122,9 @@ def prepare_fineweb_edu(
         source_token_map = np.memmap(source_tokens, dtype="<u2", mode="r")
         source_start_map = np.memmap(source_starts, dtype="u1", mode="r")
         permutation = np.random.default_rng(shuffle_seed).permutation(sequences).astype(np.int64)
-        token_path = partial / "train.tokens.u16"
-        start_path = partial / "train.starts.u8"
-        ids_path = partial / "train.source_ids.npy"
+        token_path = partial / f"{split}.tokens.u16"
+        start_path = partial / f"{split}.starts.u8"
+        ids_path = partial / f"{split}.source_ids.npy"
         np.save(ids_path, permutation)
         width = context_length + 1
         token_rows = np.memmap(token_path, dtype="<u2", mode="w+", shape=(sequences, width))
@@ -145,7 +148,7 @@ def prepare_fineweb_edu(
                 "document_id_order_sha256": document_digest.hexdigest(),
                 "shuffle_seed": shuffle_seed,
             },
-            "train": {
+            split: {
                 "format": "physical_window_rows_v2",
                 "sequences": sequences,
                 "tokens": token_path.name,
