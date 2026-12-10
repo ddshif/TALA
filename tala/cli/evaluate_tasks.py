@@ -1,4 +1,4 @@
-"""Run the frozen Commonsense9 or RULER6 task contract."""
+"""Run Commonsense9 or the six RULER needle tasks with lm-eval."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import importlib.metadata
 import json
 from pathlib import Path
 
+from ..evaluation.fewshot import lambada_validation_demos
 from ..evaluation.lm_eval_adapter import build_lm_eval_adapter
 from ..evaluation.tasks import COMMONSENSE9, RULER6, TASK_SPECS
 
@@ -25,6 +26,8 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--backend", choices=("reference", "sdpa", "flex"), default="flex")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--shots", type=int, choices=(0, 1, 5), default=0)
+    parser.add_argument("--aggregate-only", action="store_true")
     args = parser.parse_args()
     if (args.config is not None) != (args.checkpoint is not None):
         parser.error("--config is required with --checkpoint and is built into --release")
@@ -48,6 +51,8 @@ def main() -> None:
         }[args.suite]
     if any(TASK_SPECS[task].family == "ruler" for task in tasks) and args.include_path is None:
         raise ValueError("RULER6 requires --include-path to the audited task YAML directory")
+    if args.shots and any(TASK_SPECS[task].family != "commonsense" for task in tasks):
+        parser.error("--shots applies to commonsense tasks")
     raw = json.loads(args.config.read_text(encoding="utf-8")) if args.config else None
     model = build_lm_eval_adapter(
         raw_config=raw, checkpoint=args.checkpoint, batch_size=args.batch_size,
@@ -56,23 +61,42 @@ def main() -> None:
     manager_kwargs = {"metadata": {"tokenizer": "gpt2", "max_seq_lengths": [4096]}}
     if args.include_path is not None:
         manager_kwargs.update(include_path=str(args.include_path), include_defaults=True)
+    manager = TaskManager(**manager_kwargs)
+    selected_tasks = list(tasks)
+    if args.shots and "lambada_openai" in tasks:
+        from datasets import load_dataset
+
+        task = manager.load(["lambada_openai"])["tasks"]["lambada_openai"]
+        validation = load_dataset("cimec/lambada", "plain_text", split="validation")
+        pool = lambada_validation_demos(validation, task.test_docs())
+        if len(pool) <= args.shots:
+            raise RuntimeError("insufficient disjoint LAMBADA validation demonstrations")
+        task.sampler.df = pool
+        selected_tasks[tasks.index("lambada_openai")] = task
     result = simple_evaluate(
         model=model,
         model_args={"tokenizer": "gpt2"},
-        task_manager=TaskManager(**manager_kwargs),
-        tasks=list(tasks),
-        num_fewshot=0,
+        task_manager=manager,
+        tasks=selected_tasks,
+        num_fewshot=args.shots,
         limit=args.limit,
         bootstrap_iters=10_000,
-        log_samples=True,
+        log_samples=not args.aggregate_only,
         apply_chat_template=False,
         fewshot_as_multiturn=False,
         metadata={"tokenizer": "gpt2", "max_seq_lengths": [4096]},
         random_seed=0,
         numpy_random_seed=1234,
         torch_random_seed=1234,
-        fewshot_random_seed=1234,
+        fewshot_random_seed=42 if args.shots else 1234,
     )
+    if args.shots:
+        result["tala_fewshot"] = {"shots": args.shots, "seed": 42}
+        if "lambada_openai" in tasks:
+            result["tala_fewshot"]["lambada_openai"] = "cross-variant validation demonstrations"
+        if set(tasks) == set(COMMONSENSE9) and args.limit is None:
+            metrics = [result["results"][task][f"{TASK_SPECS[task].metric},none"] for task in tasks]
+            result["tala_fewshot"]["commonsense9_mean"] = sum(metrics) / len(metrics)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
         json.dumps(result, indent=2, ensure_ascii=False, default=handle_non_serializable) + "\n",

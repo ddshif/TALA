@@ -17,6 +17,7 @@ def main() -> None:
     parser.add_argument("--input-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--sequences", type=int, required=True)
+    parser.add_argument("--split", choices=("train", "dev"), default="train")
     parser.add_argument("--context-length", type=int, default=4_096)
     parser.add_argument("--shuffle-seed", type=int, default=20_261_027)
     parser.add_argument("--id-column", default="id")
@@ -35,6 +36,7 @@ def main() -> None:
         id_column=args.id_column,
         text_column=args.text_column,
         batch_rows=args.batch_rows,
+        split=args.split,
     )
     print(manifest)
 

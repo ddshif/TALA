@@ -36,8 +36,8 @@ tala-evaluate-tasks \
   --output outputs/ruler6.json
 ```
 
-The entry point rejects lm-evaluation-harness versions other than 0.4.13 and
-uses zero shots, GPT-2 tokenization, greedy generation, fixed random seeds,
+The entry point requires lm-evaluation-harness 0.4.13 and defaults to zero
+shots, GPT-2 tokenization, greedy generation, fixed random seeds,
 10,000 harness bootstrap iterations, and logged per-sample outputs. The task
 names, metrics and expected counts are listed in `tala/evaluation/tasks.py`.
 The [fixed-depth score table](../reproducibility/v1/paper_tables/looped_20b_scores.csv)
@@ -62,3 +62,33 @@ and scoring rules.
 
 The public checkpoint loader requires an exact match between model keys and
 the resolved architecture.
+
+## L26 evaluation
+
+For token-weighted validation NLL, prepare a held-out packed split and pass
+its manifest. A 100M-position evaluation uses 24,415 physical rows at context
+4,096. Supply the exact held-out population to compare against an existing
+run. Keep validation documents disjoint from the training stream.
+
+```bash
+python scripts/prepare_fineweb_edu.py --input-dir /path/to/held-out-parquet \
+  --output-dir /path/to/dev --sequences 24415 --context-length 4096 --split dev
+tala-evaluate --release /path/to/model-bundle --data-manifest /path/to/dev/dataset.json \
+  --split dev --sequence-start 0 --sequence-end 24415 --aggregate-only \
+  --output-dir outputs/dev100m
+```
+
+Use `--device cpu --backend reference` with a few rows for a local smoke
+test. Aggregate mode supports contiguous and physical-window rows and sums
+masked token NLL in FP64.
+
+The Commonsense9 task runner accepts `--shots 0`, `--shots 1` and `--shots 5`.
+The one- and five-shot settings use seed 42. LAMBADA OpenAI uses cross-variant
+demonstrations from LAMBADA Standard validation, in original validation order
+after Unicode-normalized de-duplication and exclusion of OpenAI test overlap.
+Results record that protocol separately from the upstream zero-shot task.
+
+```bash
+tala-evaluate-tasks --release /path/to/model-bundle --suite commonsense9 \
+  --shots 1 --aggregate-only --output outputs/commonsense9-1shot.json
+```
