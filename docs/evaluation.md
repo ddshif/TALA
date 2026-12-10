@@ -92,3 +92,22 @@ Results record that protocol separately from the upstream zero-shot task.
 tala-evaluate-tasks --release /path/to/model-bundle --suite commonsense9 \
   --shots 1 --aggregate-only --output outputs/commonsense9-1shot.json
 ```
+
+### RULER-13 with local task definitions
+
+Use the short-SFT checkpoint and a local, audited YAML directory for all
+13 tasks. The YAMLs should refer to the matched 4K prompt populations and
+use the scoring functions from `lm_eval==0.4.13`. The QA tasks use the
+partial-match scorer. Retain the variable-tracking and common-word extraction
+demonstrations. Use the same prompt populations for each model being compared.
+
+```bash
+tala-evaluate-tasks --config /path/to/model-config.json \
+  --checkpoint /path/to/trusted-short-sft.pt \
+  --suite ruler13 --include-path /path/to/audited-task-yamls \
+  --aggregate-only --output outputs/ruler13.json
+```
+
+The runner checks the task-specific generation limits and requires 500
+effective examples per task for the equally weighted suite average. With
+`--limit 1`, the output is labeled as a smoke test and includes per-task scores.
