@@ -2,7 +2,7 @@
 
 **Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents**
 
-[Paper](https://arxiv.org/abs/2611.39694) · [Project](https://ddshif.github.io/TALA/) · [Model checkpoints](https://huggingface.co/collections/zdh2026/tala-research-models) · [Quick start](#quick-start)
+[Paper](https://arxiv.org/abs/2611.39694) · [Project](https://ddshif.github.io/TALA/) · [TALA 1.2B base](https://huggingface.co/zdh2026/TALA-1.2B-100B) · [Model collection](https://huggingface.co/collections/zdh2026/tala-research-models) · [Quick start](#quick-start)
 
 [alphaXiv](https://www.alphaxiv.org/abs/2611.39694) · [Hugging Face Papers](https://huggingface.co/papers/2611.39694) · [Reproduction](#reproducing-paper-experiments)
 
@@ -63,7 +63,9 @@ Layer-specific readouts let different layers retrieve distinct features from the
 
 ## TALA model variants
 
-The three released checkpoints use a 4,096-token context. CS9 and NIAH6 are mean percentages over nine zero-shot language benchmarks and six 4K RULER retrieval tasks, respectively.
+The TALA 1.2B base checkpoint was pretrained on 100B tokens and uses a 4,096-token context. Its model card provides the weights and loading instructions.
+
+The three 450M checkpoints listed below also use a 4,096-token context. CS9 and NIAH6 are mean percentages over nine zero-shot language benchmarks and six 4K RULER retrieval tasks, respectively.
 
 | Model | Recursions | Attention | Validation NLL ↓ | CS9 ↑ | NIAH6 ↑ |
 |---|---:|---|---:|---:|---:|
@@ -86,7 +88,7 @@ paper configurations, and the figures and main tables from arXiv v1. The
 [v1 results bundle](reproducibility/v1/) includes the published scaling
 tables, evaluation results, fit coefficients, and figure scripts.
 
-The [TALA Research Models collection](https://huggingface.co/collections/zdh2026/tala-research-models) hosts the three Apache-2.0 checkpoints. Each model card includes reference CPU generation instructions. The [checkpoint loading guide](docs/model_io.md) also gives a pinned source archive for direct installation.
+The [TALA Research Models collection](https://huggingface.co/collections/zdh2026/tala-research-models) hosts the released Apache-2.0 checkpoints. Each model card includes reference CPU generation instructions. The [checkpoint loading guide](docs/model_io.md) also gives a pinned source archive for direct installation.
 
 Paper sweeps share a common training stack and use resolved JSON configurations.
 
