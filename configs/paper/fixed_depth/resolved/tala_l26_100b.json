@@ -1,0 +1,64 @@
+{
+  "batching": {
+    "global_batch_sequences": 128,
+    "gradient_accumulation": 2,
+    "micro_batch_size": 2,
+    "world_size": 32
+  },
+  "dataset": {
+    "name": "FineWeb-Edu",
+    "sequence_length": 4096,
+    "tokenizer": "tiktoken:gpt2"
+  },
+  "paper_display_name": "TALA",
+  "science": {
+    "architecture": {
+      "base_width": 1024,
+      "group_size": 26,
+      "stage_width": 256,
+      "tied_stage": true
+    },
+    "architecture_id": "tala_l26_100b",
+    "context_length": 4096,
+    "cooldown_updates": 19074,
+    "distributed": {
+      "activation_checkpointing": false,
+      "ddp_bucket_cap_mb": 200,
+      "static_graph": false
+    },
+    "dropout": 0.0,
+    "family": "TALA",
+    "ffn_hidden_size": 6656,
+    "global_batch_size": 128,
+    "head_dim": 64,
+    "heads": 26,
+    "hidden_size": 1664,
+    "initializer_std": 0.02,
+    "layers": 26,
+    "loops": 4,
+    "new_parameter_seed": 20261118,
+    "normalization": "update_norm",
+    "objective": "final_only_ntp",
+    "optimizer": {
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "end_lr": 6e-05,
+      "eps": 1e-08,
+      "grad_clip": 1.0,
+      "lr": 0.0006,
+      "name": "AdamW",
+      "weight_decay": 0.1
+    },
+    "precision": "bf16",
+    "rms_norm_eps": 1e-06,
+    "rope_dim": 32,
+    "seed": 20261027,
+    "stable_end_update": 171661,
+    "total_processed_positions": 100000071680,
+    "total_updates": 190735,
+    "vocab_size": 50257,
+    "warmup_updates": 500
+  }
+}

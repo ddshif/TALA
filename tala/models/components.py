@@ -13,6 +13,26 @@ from torch.nn.attention.flex_attention import create_block_mask, flex_attention
 _compiled_flex_attention = torch.compile(flex_attention, dynamic=False)
 
 
+def _flex_dispatch(query,key,value,*,block_mask,scale):
+    if query.is_cuda and torch.is_inference_mode_enabled():
+        from ..inference_compiler import compiled_flex_attention
+        return compiled_flex_attention(query,key,value,block_mask=block_mask,scale=scale)
+    return _compiled_flex_attention(query,key,value,block_mask=block_mask,scale=scale)
+
+
+def _flex_mask(mapping,batch,q_length,k_length,query):
+    if query.is_cuda and torch.is_inference_mode_enabled():
+        from ..inference_compiler import compiled_block_mask
+        return compiled_block_mask(mapping,batch=batch,query_length=q_length,
+                                   key_length=k_length,device=query.device)
+    return create_block_mask(mapping,B=batch,H=None,Q_LEN=q_length,KV_LEN=k_length,
+                             device=query.device,_compile=query.is_cuda)
+
+
+def needs_reference_mask(segment_ids,backend):
+    return not (backend=="flex" and segment_ids.is_cuda and torch.is_inference_mode_enabled())
+
+
 class RMSNorm(nn.Module):
     def __init__(self, width: int, eps: float) -> None:
         super().__init__()
@@ -97,7 +117,7 @@ def attention(
     query: Tensor,
     key: Tensor,
     value: Tensor,
-    legal: Tensor,
+    legal: Tensor | None,
     *,
     scale_dim: int,
     backend: str = "reference",
@@ -130,17 +150,9 @@ def attention(
                 allowed = allowed & (key_index > query_index - window)
             return allowed
 
-        block_mask = create_block_mask(
-            causal_document,
-            B=batch,
-            H=None,
-            Q_LEN=query_length,
-            KV_LEN=key_length,
-            device=query.device,
-            _compile=query.is_cuda,
-        )
+        block_mask = _flex_mask(causal_document,batch,query_length,key_length,query)
         query, key = _pad_qk(query, key)
-        return _compiled_flex_attention(
+        return _flex_dispatch(
             query, key, value, block_mask=block_mask, scale=scale
         )
     if backend == "sdpa":
@@ -203,17 +215,9 @@ def joint_global_local_attention(
             )
             return allowed & ((~is_local) | (key_index > query_index - window))
 
-        block_mask = create_block_mask(
-            global_local_mask,
-            B=batch,
-            H=None,
-            Q_LEN=query_length,
-            KV_LEN=2 * source_length,
-            device=query.device,
-            _compile=query.is_cuda,
-        )
+        block_mask = _flex_mask(global_local_mask,batch,query_length,2*source_length,query)
         query, key = _pad_qk(query, key)
-        return _compiled_flex_attention(
+        return _flex_dispatch(
             query, key, value, block_mask=block_mask, scale=scale
         )
 

@@ -43,6 +43,8 @@ class RuntimeConfig:
     precision: str
     resume_from_step: int | None = None
     resume_from_positions: int | None = None
+    ddp_bucket_cap_mb: int | None = None
+    static_graph: bool = False
 
 
 def _science(raw: dict[str, Any]) -> dict[str, Any]:
@@ -124,6 +126,7 @@ def resolve_runtime(raw: dict[str, Any], *, world_size: int, max_steps: int | No
     final_lr = float(optimizer.get("end_lr", schedule.get("final_lr", 6e-5)))
     if schedule.get("final_lr") is not None and not np.isclose(final_lr, float(schedule["final_lr"])):
         raise ValueError("optimizer end_lr and schedule final_lr disagree")
+    bucket_cap = distributed.get("ddp_bucket_cap_mb")
     return RuntimeConfig(
         total_steps=total, warmup_steps=warmup, decay_start_step=decay_start,
         peak_lr=peak_lr, final_lr=final_lr,
@@ -134,6 +137,8 @@ def resolve_runtime(raw: dict[str, Any], *, world_size: int, max_steps: int | No
         precision=str(training.get("precision", science.get("precision", "bf16"))),
         resume_from_step=(int(resume_from_step) if resume_from_step is not None else None),
         resume_from_positions=(int(resume_from_positions) if resume_from_positions is not None else None),
+        ddp_bucket_cap_mb=int(bucket_cap) if bucket_cap is not None else None,
+        static_graph=bool(distributed.get("static_graph", False)),
     )
 
 
@@ -243,7 +248,11 @@ def train(*, raw: dict[str, Any], data_manifest: Path, output_dir: Path, backend
         state_index = rank if len(cuda_states) == world else local
         torch.cuda.set_rng_state(cuda_states[state_index].cpu(), device=device)
     if distributed:
-        model = DDP(model, device_ids=[local], broadcast_buffers=False, gradient_as_bucket_view=True, find_unused_parameters=False)
+        model = DDP(
+            model, device_ids=[local], broadcast_buffers=False,
+            gradient_as_bucket_view=True, find_unused_parameters=False,
+            bucket_cap_mb=runtime.ddp_bucket_cap_mb, static_graph=runtime.static_graph,
+        )
     output_dir.mkdir(parents=True, exist_ok=True)
     schedule = WSDConfig(runtime.peak_lr, runtime.final_lr, runtime.warmup_steps, runtime.decay_start_step, runtime.total_steps)
     if rank == 0:

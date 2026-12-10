@@ -13,6 +13,7 @@ from ..components import (
     apply_rope,
     attention,
     causal_document_mask,
+    needs_reference_mask,
     joint_global_local_attention,
     split_heads,
 )
@@ -149,7 +150,8 @@ class BaselineReferenceAttention(nn.Module):
                 memory["kr1"] = self._position(hidden, cos, sin)
             position = memory["kr1"].expand(-1, self.cfg.num_heads, -1, -1)
             key = torch.cat((key, position), dim=-1)
-            legal = causal_document_mask(segment_ids)
+            legal = (causal_document_mask(segment_ids)
+                     if needs_reference_mask(segment_ids,self.cfg.backend) else None)
             heads = attention(
                 query, key, value, legal, scale_dim=scale_dim,
                 backend=self.cfg.backend, segment_ids=segment_ids,
@@ -182,7 +184,8 @@ class BaselineReferenceAttention(nn.Module):
             position = memory[f"kr{recursion}"].expand(
                 -1, self.cfg.num_heads, -1, -1
             )
-            legal = causal_document_mask(segment_ids)
+            legal = (causal_document_mask(segment_ids)
+                     if needs_reference_mask(segment_ids,self.cfg.backend) else None)
             heads = attention(
                 query, torch.cat((key, position), dim=-1), value, legal,
                 scale_dim=scale_dim, backend=self.cfg.backend,
@@ -199,7 +202,8 @@ class BaselineReferenceAttention(nn.Module):
                 -1, self.cfg.num_heads, -1, -1
             )
             if architecture == "lpt_mla" or recursion == 1:
-                legal = causal_document_mask(segment_ids)
+                legal = (causal_document_mask(segment_ids)
+                         if needs_reference_mask(segment_ids,self.cfg.backend) else None)
                 heads = attention(
                     query,
                     torch.cat((global_key, global_position), dim=-1),

@@ -280,6 +280,28 @@ class ReferenceTests(unittest.TestCase):
             self.assertEqual(runtime.peak_lr, 6e-4, path.name)
             self.assertEqual(runtime.final_lr, 6e-5, path.name)
 
+    def test_l26_training_runtime_contracts(self) -> None:
+        root = Path(__file__).resolve().parents[1] / "configs/paper/fixed_depth/resolved"
+        for name in ("tala_l26_100b", "lt_mla_l26_100b"):
+            with self.subTest(name=name):
+                raw = json.loads((root / f"{name}.json").read_text())
+                runtime = resolve_runtime(
+                    raw, world_size=32, max_steps=None,
+                    global_batch_size=None, micro_batch_size=None,
+                )
+                self.assertEqual(runtime.total_steps, 190_735)
+                self.assertEqual(runtime.warmup_steps, 500)
+                self.assertEqual(runtime.decay_start_step, 171_661)
+                self.assertEqual(runtime.total_steps - runtime.decay_start_step, 19_074)
+                self.assertEqual(runtime.global_batch_size, 128)
+                self.assertEqual(runtime.micro_batch_size, 2)
+                self.assertEqual(runtime.gradient_accumulation, 2)
+                self.assertEqual(runtime.ddp_bucket_cap_mb, 200)
+                self.assertFalse(runtime.static_graph)
+                self.assertEqual(runtime.precision, "bf16")
+                self.assertEqual(runtime.total_steps * runtime.global_batch_size * 4096,
+                                 raw["science"]["total_processed_positions"])
+
     def test_nonloop_continuation_requires_exact_full_state_parent(self) -> None:
         root = Path(__file__).resolve().parents[1]
         path = sorted(

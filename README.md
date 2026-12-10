@@ -2,7 +2,11 @@
 
 **Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents**
 
-[Paper (arXiv)](https://arxiv.org/abs/2611.39694v1) · [Read on alphaXiv](https://www.alphaxiv.org/abs/2611.39694) · [Hugging Face Papers](https://huggingface.co/papers/2611.39694) · [Project Page](https://ddshif.github.io/TALA/) · [Quick start](#quick-start) · [Reproduction](#reproducing-paper-experiments)
+[Paper](https://arxiv.org/abs/2611.39694) · [Project](https://ddshif.github.io/TALA/) · [Model checkpoints](https://huggingface.co/collections/zdh2026/tala-research-models) · [Quick start](#quick-start)
+
+[alphaXiv](https://www.alphaxiv.org/abs/2611.39694) · [Hugging Face Papers](https://huggingface.co/papers/2611.39694) · [Reproduction](#reproducing-paper-experiments)
+
+[Cached inference](docs/inference.md) · [L26 pretraining recipes](docs/pretraining.md#l26-pretraining-recipes)
 
 **Could Transformers be repeatedly encoding information that only needs to be represented once?**
 

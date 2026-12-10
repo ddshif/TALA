@@ -20,6 +20,7 @@ from ..components import (
     attention,
     causal_document_mask,
     joint_global_local_attention,
+    needs_reference_mask,
 )
 
 
@@ -143,12 +144,8 @@ class TALASWAReferenceAttention(nn.Module):
             positional = global_position.expand(-1, self.cfg.num_heads, -1, -1)
             key = torch.cat((global_k, positional), dim=-1)
             # R1 uses the same single-source causal attention as TALA.
-            length = segment_ids.shape[1]
-            positions = torch.arange(length, device=segment_ids.device)
-            legal = positions[None, :] <= positions[:, None]
-            legal = legal[None, None] & (
-                segment_ids[:, :, None] == segment_ids[:, None, :]
-            )[:, None]
+            legal = (causal_document_mask(segment_ids)
+                     if needs_reference_mask(segment_ids,self.cfg.backend) else None)
             heads = attention(
                 query,
                 key,
