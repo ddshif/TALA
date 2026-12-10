@@ -1,12 +1,15 @@
-# TALA: Token-Anchored Latent Attention
+<h3 align="center">TALA</h3>
 
-**Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents**
+<p align="center"><strong>Token-Anchored Latent Attention</strong></p>
 
-[Paper](https://arxiv.org/abs/2611.39694) · [Project](https://ddshif.github.io/TALA/) · [TALA 1.2B base](https://huggingface.co/zdh2026/TALA-1.2B-100B) · [Model collection](https://huggingface.co/collections/zdh2026/tala-research-models) · [Quick start](#quick-start)
+<p align="center"><sub>Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents</sub></p>
 
-[alphaXiv](https://www.alphaxiv.org/abs/2611.39694) · [Hugging Face Papers](https://huggingface.co/papers/2611.39694) · [Reproduction](#reproducing-paper-experiments)
-
-[Cached inference](docs/inference.md) · [L26 pretraining recipes](docs/pretraining.md#l26-pretraining-recipes)
+<p align="center">
+  <a href="https://arxiv.org/abs/2611.39694"><img src="docs/media/badges/paper.png" alt="arXiv · Paper" width="80" height="21"></a>
+  <a href="https://ddshif.github.io/TALA/"><img src="docs/media/badges/project.png" alt="Project Page" width="80" height="21"></a>
+  <a href="https://huggingface.co/collections/zdh2026/tala-research-models"><img src="docs/media/badges/models.png" alt="Hugging Face · Models" width="132" height="21"></a>
+  <a href="#quick-start"><img src="docs/media/badges/inference.png" alt="Quick Start · Inference" width="131" height="21"></a>
+</p>
 
 **Could Transformers be repeatedly encoding information that only needs to be represented once?**
 
@@ -24,6 +27,8 @@ TALA combines this globally shared token representation with compact stage-speci
 - **Three TALA variants.** Looped TALA runs four recursions with full history. Non-loop TALA shares the Base across a single pass through the layers. Looped TALA+SWA uses the full first-recursion history and a 64-token local window in later recursions.
 
 **Use and reproduce** · [Quick start](#quick-start) · [Python API](#python-api) · [Formal configurations](#formal-configurations) · [Evaluation](#evaluation) · [Repository scope](#repository-scope) · [Citation and license](#citation-and-license)
+
+[alphaXiv](https://www.alphaxiv.org/abs/2611.39694) · [Hugging Face Papers](https://huggingface.co/papers/2611.39694) · [Reproduction](#reproducing-paper-experiments) · [Cached inference](docs/inference.md) · [L26 pretraining recipes](docs/pretraining.md#l26-pretraining-recipes)
 
 ## A counterintuitive discovery
 
@@ -63,7 +68,7 @@ Layer-specific readouts let different layers retrieve distinct features from the
 
 ## TALA model variants
 
-The TALA 1.2B base checkpoint was pretrained on 100B tokens and uses a 4,096-token context. Its model card provides the weights and loading instructions.
+The [TALA 1.2B base checkpoint](https://huggingface.co/zdh2026/TALA-1.2B-100B) was pretrained on 100B tokens and uses a 4,096-token context. Its model card provides the weights and loading instructions.
 
 The three 450M checkpoints listed below also use a 4,096-token context. CS9 and NIAH6 are mean percentages over nine zero-shot language benchmarks and six 4K RULER retrieval tasks, respectively.
 
@@ -110,6 +115,22 @@ The reference backend uses standard PyTorch operations. The optimized path
 compiles `torch.nn.attention.flex_attention` on the first step.
 
 ## Quick start
+
+### Run a pretrained model
+
+Install `python -m pip install -e '.[release]'` and download the
+[TALA 1.2B base model bundle](https://huggingface.co/zdh2026/TALA-1.2B-100B/tree/741592cb8b69c2eaf8a0b3fb8dd71d3625a2cf17)
+into a local directory.
+
+```bash
+tala-complete /path/to/model-bundle --inference-backend absorbed \
+  --prompt 'A river flows through' --max-new-tokens 4
+```
+
+See [Incremental inference](docs/inference.md) for the sliding-window model,
+the Python API, and CUDA backends.
+
+### Run a tiny training example
 
 Inspect a small TALA model:
 
