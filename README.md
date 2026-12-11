@@ -19,6 +19,14 @@ Starting from this problem, we discovered that progressively expanding the shari
 
 TALA combines this globally shared token representation with compact stage-specific latents. Each physical layer decodes both into keys and values and adds their contributions before one causal softmax. TALA derives the Base from the existing token embedding table.
 
+## arXiv v2
+
+The [revised paper](https://arxiv.org/abs/2611.39694v2) reports TALA at the
+1.2B scale and an A100 study of training and decoding efficiency.
+[Download the TALA 1.2B base model](https://huggingface.co/zdh2026/TALA-1.2B-100B/tree/741592cb8b69c2eaf8a0b3fb8dd71d3625a2cf17) ·
+[Run incremental inference](docs/inference.md) ·
+[Read the Appendix E benchmark instructions](docs/reproduce_efficiency.md)
+
 <a name="paper-highlights"></a>
 
 ## Highlights
@@ -356,19 +364,19 @@ describes the test cases and numerical comparisons.
 
 ## Citation and license
 
-Cite the [arXiv preprint](https://arxiv.org/abs/2611.39694v1). GitHub also exposes the citation from [`CITATION.cff`](CITATION.cff).
+Cite the [arXiv preprint](https://arxiv.org/abs/2611.39694v2). GitHub also exposes the citation from [`CITATION.cff`](CITATION.cff).
 
 ```bibtex
 @misc{zheng2026sharedtokenlatents,
   title         = {Breaking the {KV} Cache Bottleneck in Looped Transformers with Shared Token Latents},
   author        = {Dehong Zheng and Tong Zhu and Yunkai Chai and Xiaoyang Chen and
                    Zefeng He and Zhe Xu and Xuyang Hu and Xinyu Zhang and
-                   Zongliang Wu and Zhongzhi Zhang and Yafu Li and Yu Cheng},
+                   Zongliang Wu and Zhongzhi Zhang and Yun Luo and Yafu Li and Yu Cheng},
   year          = {2026},
   eprint        = {2611.39694},
   archivePrefix = {arXiv},
   primaryClass  = {cs.CL},
-  url           = {https://arxiv.org/abs/2611.39694}
+  url           = {https://arxiv.org/abs/2611.39694v2}
 }
 ```
 

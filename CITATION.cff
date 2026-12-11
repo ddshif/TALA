@@ -31,10 +31,12 @@ preferred-citation:
       given-names: Zongliang
     - family-names: Zhang
       given-names: Zhongzhi
+    - family-names: Luo
+      given-names: Yun
     - family-names: Li
       given-names: Yafu
     - family-names: Cheng
       given-names: Yu
   year: 2026
   journal: "arXiv preprint arXiv:2611.39694"
-  url: "https://arxiv.org/abs/2611.39694"
+  url: "https://arxiv.org/abs/2611.39694v2"
