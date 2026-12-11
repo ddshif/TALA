@@ -29,10 +29,10 @@
 </header>
 <main id="main" class="wrap">
   <section class="hero" aria-labelledby="title">
-    <p class="eyebrow"><strong>Token-Anchored Latent Attention</strong><span>arXiv v1 · November 2026</span></p>
+    <p class="eyebrow"><strong>Token-Anchored Latent Attention</strong><span>arXiv v2 · December 2026</span></p>
     <h1 id="title">Breaking the KV Cache Bottleneck in Looped Transformers with <em>Shared Token Latents</em></h1>
     <p class="deck">How much of the KV cache can layers and recursions share? In TALA, a single token-derived Base serves every layer execution, and compact Stage latents carry information from the current hidden state.</p>
-    <p class="authors">Dehong Zheng<sup>1,2</sup>, Tong Zhu<sup>2*</sup>, Yunkai Chai<sup>2,3</sup>, Xiaoyang Chen<sup>2,4</sup>, Zefeng He<sup>2,3</sup>, Zhe Xu<sup>2</sup>, Xuyang Hu<sup>2</sup>, Xinyu Zhang<sup>2,1</sup>, Zongliang Wu<sup>2</sup>, Zhongzhi Zhang<sup>1</sup>, Yafu Li<sup>2,5</sup>, Yu Cheng<sup>6*</sup></p>
+    <p class="authors">Dehong Zheng<sup>1,2</sup>, Tong Zhu<sup>2*</sup>, Yunkai Chai<sup>2,3</sup>, Xiaoyang Chen<sup>2,4</sup>, Zefeng He<sup>2,3</sup>, Zhe Xu<sup>2</sup>, Xuyang Hu<sup>2</sup>, Xinyu Zhang<sup>2,1</sup>, Zongliang Wu<sup>2</sup>, Zhongzhi Zhang<sup>1</sup>, Yun Luo<sup>2</sup>, Yafu Li<sup>2,5</sup>, Yu Cheng<sup>6*</sup></p>
     <p class="affiliations"><span><sup>1</sup> Fudan University</span><span><sup>2</sup> Shanghai AI Laboratory</span><span><sup>3</sup> Shanghai Jiao Tong University</span><span><sup>4</sup> University of Science and Technology of China</span><span><sup>5</sup> The Chinese University of Hong Kong</span><span><sup>6</sup> Nanyang Technological University</span><span>* Corresponding authors</span></p>
     <div class="entry" aria-label="Research links">
       <a class="primary" href="https://arxiv.org/abs/2611.39694">Paper</a>
@@ -87,6 +87,17 @@
     <p class="footnote">CS9 is the mean over nine zero-shot benchmarks. NIAH6 is the mean over six 4K RULER retrieval tasks. See the <a href="https://arxiv.org/abs/2611.39694v1">paper</a> for training and evaluation conditions.</p>
   </section>
 
+  <section class="chapter" id="long-run">
+    <div class="section-intro"><p class="label">Pretraining</p><div><h2>TALA at the 1.2B scale</h2>
+    <p>The released TALA base checkpoint has 1.25B unique parameters and a 4,096-token training context. The revised paper reports validation NLL of 2.218 and a 5-shot commonsense mean of 62.56% for this model. After short instruction tuning, the model reaches a 68.93% mean across 13 RULER tasks.</p>
+    <p><a href="https://huggingface.co/zdh2026/TALA-1.2B-100B">Download the base checkpoint</a> · <a href="https://arxiv.org/html/2611.39694v2#S4.T3">See Table 3 in the paper</a></p></div></div>
+  </section>
+  <section class="chapter" id="efficiency">
+    <div class="section-intro"><p class="label">Inference</p><div><h2>Incremental decoding with compressed caches</h2>
+    <p>In the Appendix E system benchmark, the smaller full-history TALA model decoded at 16.53 ms per token for a single request and used 0.106 GiB of persistent KV cache. The BF16 benchmark used one A100 80 GB GPU, a 3,968-token prompt and 128 incremental CUDA Graph steps. In the 70 GiB batched sweep, the largest validated batch was 640 and peak decode throughput was 1,378.64 tokens per second.</p>
+    <p><a href="https://github.com/ddshif/TALA/blob/main/docs/reproduce_efficiency.md">Run the inference benchmark</a> · <a href="https://github.com/ddshif/TALA/issues/14#issuecomment-7588979842">Read Table 24 and the verification note</a></p></div></div>
+  </section>
+
   <section class="chapter" id="mechanism">
     <div class="section-intro"><p class="label">Mechanism</p>
       <div><h2>What does the Base capture?</h2>
@@ -120,16 +131,16 @@
       <div class="citation-actions"><a href="./assets/tala.bib" download>Download BibTeX</a><button id="copy" type="button" hidden>Copy BibTeX</button><span id="copy-status" role="status"></span></div>
       <pre tabindex="0"><code id="bibtex">@misc{zheng2026sharedtokenlatents,
   title         = {Breaking the {KV} Cache Bottleneck in Looped Transformers with Shared Token Latents},
-  author        = {Dehong Zheng and Tong Zhu and Yunkai Chai and Xiaoyang Chen and Zefeng He and Zhe Xu and Xuyang Hu and Xinyu Zhang and Zongliang Wu and Zhongzhi Zhang and Yafu Li and Yu Cheng},
+  author        = {Dehong Zheng and Tong Zhu and Yunkai Chai and Xiaoyang Chen and Zefeng He and Zhe Xu and Xuyang Hu and Xinyu Zhang and Zongliang Wu and Zhongzhi Zhang and Yun Luo and Yafu Li and Yu Cheng},
   year          = {2026},
   eprint        = {2611.39694},
   archivePrefix = {arXiv},
   primaryClass  = {cs.CL},
-  url           = {https://arxiv.org/abs/2611.39694}
+  url           = {https://arxiv.org/abs/2611.39694v2}
 }</code></pre></div>
     </div>
   </section>
 </main>
-<footer class="wrap footer"><span>TALA · arXiv:2611.39694v1</span><a href="https://arxiv.org/html/2611.39694v1">Read the full paper</a></footer>
+<footer class="wrap footer"><span>TALA · arXiv:2611.39694v2</span><a href="https://arxiv.org/html/2611.39694v2">Read the full paper</a></footer>
 </body>
 </html>
