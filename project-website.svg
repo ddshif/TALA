@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="40" viewBox="0 0 196 40" role="img" aria-labelledby="title">
+  <title id="title">Project Website</title>
+  <rect x=".5" y=".5" width="195" height="39" rx="19.5" fill="#222726" stroke="#636e674d"/>
+  <g stroke="#c7df89" fill="none" stroke-width="1.45">
+    <circle cx="24" cy="20" r="9"/>
+    <ellipse cx="24" cy="20" rx="4.1" ry="9"/>
+    <path d="M15 20h18"/>
+  </g>
+  <text x="42" y="25" font-family="DejaVu Sans,Arial,sans-serif" font-weight="bold" font-size="13.5" textLength="118" lengthAdjust="spacingAndGlyphs" fill="#fff">Project Website</text>
+  <path d="M168 25l10-10m-9 0h9v9" fill="none" stroke="#eff2ed" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
