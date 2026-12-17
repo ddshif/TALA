@@ -775,6 +775,27 @@ button,select,output,input{font-family:var(--s)}
  .hero .highlights span{margin-top:.11em}
  .hero .highlights small{font-size:.88em}
 }
+/* The hero's five links share one row until the copy stacks on small screens. */
+@media screen{
+ .hero .actions{font-size:clamp(14px,1.21vw,21.5px);gap:.4em;max-width:35em}
+ .hero .actions a{flex:1 0 auto;gap:.26em;padding:.69em .44em}
+ .hero .actions .start{padding-inline:.68em}
+ .hero .actions .youtube svg{width:1.17em;height:1em;flex:none}
+ .hero .actions .youtube:hover{border-color:#bc9898;color:var(--ink);background:white}
+}
+@media screen and (min-width:901px) and (max-width:1030px){
+ .hero .actions .ic{display:none}
+ .hero .actions{font-size:clamp(14px,1.51vw,15.5px)}
+}
+@media screen and (max-width:900px){
+ .hero .actions{font-size:clamp(15px,2.8vw,18px)}
+}
+@media screen and (max-width:529px){
+ .hero .actions{font-size:clamp(15px,4.05vw,17px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5em}
+ .hero .actions a{grid-column:span 2;min-height:42px;padding-inline:.22em}
+ .hero .actions .start,.hero .actions .youtube{grid-column:span 3}
+ .hero .actions .ic{display:block}
+}
 </style></head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
@@ -799,6 +820,7 @@ button,select,output,input{font-family:var(--s)}
    </div>
    <div class="actions">
     <a class="start" href="#reuse">The discovery <span aria-hidden="true">↓</span></a>
+    <a class="youtube" href="https://www.youtube.com/watch?v=V1RcBUc7xEE" target="_blank" rel="noopener noreferrer" aria-label="Watch the TALA video on YouTube"><svg viewBox="0 0 24 20" aria-hidden="true"><rect x=".5" y="2" width="23" height="16" rx="4.5" fill="#ed1732"/><path d="M9.7 6.35v7.3L16 10z" fill="#fff"/></svg>YouTube</a>
     <a href="https://arxiv.org/abs/2611.39694" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#paper"/></svg>Paper</a>
     <a href="https://github.com/ddshif/TALA" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#code"/></svg>Code</a>
     <a href="https://huggingface.co/zdh2026/TALA-1.2B-100B" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#cube"/></svg>Model</a>
