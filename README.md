@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://ddshif.github.io/TALA/"><img src="https://ddshif.github.io/TALA/project-website.svg" alt="Project Website ↗" width="196" height="40"></a>
+  <a href="https://www.youtube.com/watch?v=V1RcBUc7xEE"><img src="https://ddshif.github.io/TALA/youtube-video.svg" alt="YouTube Video ↗" width="196" height="40"></a>
   <br>
   <a href="https://arxiv.org/abs/2611.39694"><img src="https://img.shields.io/badge/arXiv-2611.39694-B31B1B?logo=arxiv&amp;logoColor=white" alt="arXiv 2611.39694"></a>
   <a href="https://huggingface.co/papers/2611.39694"><img src="https://img.shields.io/badge/Hugging%20Face-Papers-FFD65A?logo=huggingface&amp;logoColor=FFD65A" alt="Hugging Face Papers"></a>
