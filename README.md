@@ -1,42 +1,44 @@
-<h3 align="center">TALA</h3>
+<h1 align="center">TALA</h1>
 
-<p align="center"><strong>Token-Anchored Latent Attention</strong></p>
-
-<p align="center"><sub>Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents</sub></p>
+<p align="center"><strong>Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents</strong></p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2611.39694"><img src="docs/media/badges/paper.png" alt="arXiv · Paper" width="80" height="21"></a>
-  <a href="https://ddshif.github.io/TALA/"><img src="docs/media/badges/project.png" alt="Project Page" width="80" height="21"></a>
-  <a href="https://huggingface.co/collections/zdh2026/tala-research-models"><img src="docs/media/badges/models.png" alt="Hugging Face · Models" width="132" height="21"></a>
-  <a href="#quick-start"><img src="docs/media/badges/inference.png" alt="Quick Start · Inference" width="131" height="21"></a>
+  <a href="https://ddshif.github.io/TALA/"><img src="https://ddshif.github.io/TALA/project-website.svg" alt="Project Website ↗" width="196" height="40"></a>
+  <br>
+  <a href="https://arxiv.org/abs/2611.39694"><img src="https://img.shields.io/badge/arXiv-2611.39694-B31B1B?logo=arxiv&amp;logoColor=white" alt="arXiv 2611.39694"></a>
+  <a href="https://huggingface.co/papers/2611.39694"><img src="https://img.shields.io/badge/Hugging%20Face-Papers-FFD65A?logo=huggingface&amp;logoColor=FFD65A" alt="Hugging Face Papers"></a>
+  <a href="https://github.com/ddshif/TALA/stargazers"><img src="https://img.shields.io/github/stars/ddshif/TALA?style=social" alt="GitHub stars"></a>
 </p>
 
-**Could Transformers be repeatedly encoding information that only needs to be represented once?**
+<p align="center">
+  💡 <a href="#architecture">Method</a> ·
+  🤗 <a href="https://huggingface.co/collections/zdh2026/tala-research-models">Models</a> ·
+  🚀 <a href="#quick-start">Quick start</a> ·
+  🛠️ <a href="#python-api">Code</a> ·
+  ⚡ <a href="https://ddshif.github.io/TALA/#results">Benchmarks</a> ·
+  📜 <a href="#citation-and-license">Citation</a>
+</p>
 
-Looped Transformers scale computational depth by reusing model weights. Yet standard attention stores a separate KV history for every layer execution. A 12-layer model run for four recursions therefore keeps 48 KV histories.
+**Token-Anchored Latent Attention (TALA)** stores one shared **Base** from each token’s embedding and a compact **Stage** from its hidden state at each layer and pass. In our 1.2B looped Transformer, this reduces KV storage from 677.6 to 55.6 KiB per token (**12.2× compression**).
 
-Starting from this problem, we discovered that progressively expanding the sharing scope of a KV Base latent **improves validation quality while reducing cache storage**. The best tested design derives a single shared Base directly from the token embedding, before contextual attention, and makes it available to every layer and recursion.
-
-TALA combines this globally shared token representation with compact stage-specific latents. Each physical layer decodes both into keys and values and adds their contributions before one causal softmax. TALA derives the Base from the existing token embedding table.
-
-## arXiv v2
-
-The [revised paper](https://arxiv.org/abs/2611.39694v2) reports TALA at the
-1.2B scale and an A100 study of training and decoding efficiency.
-[Download the TALA 1.2B base model](https://huggingface.co/zdh2026/TALA-1.2B-100B/tree/741592cb8b69c2eaf8a0b3fb8dd71d3625a2cf17) ·
-[Run incremental inference](docs/inference.md) ·
-[Read the Appendix E benchmark instructions](docs/reproduce_efficiency.md)
+> 🌐 [Explore the method](https://ddshif.github.io/TALA/#write) with *river bank* and *local bank*. Same token, **same Base**, **different Stages**.
 
 <a name="paper-highlights"></a>
 
 ## Highlights
 
+<a name="arxiv-v2"></a>
+
+- **1.2B model trained on 100B tokens.** [Paper v2](https://arxiv.org/abs/2611.39694v2) · [Download the checkpoint](https://huggingface.co/zdh2026/TALA-1.2B-100B/tree/741592cb8b69c2eaf8a0b3fb8dd71d3625a2cf17) · [Run inference](docs/inference.md) · [A100 benchmarks](docs/reproduce_efficiency.md)
 - **Share more, learn better.** Full-stack Base sharing lowers validation NLL from 2.982 to 2.941 and reduces KV storage by about 44% compared with layer-private Bases at fixed latent widths in the 12-layer, four-recursion study.
 - **Three TALA variants.** Looped TALA runs four recursions with full history. Non-loop TALA shares the Base across a single pass through the layers. Looped TALA+SWA uses the full first-recursion history and a 64-token local window in later recursions.
 
-**Use and reproduce** · [Quick start](#quick-start) · [Python API](#python-api) · [Formal configurations](#formal-configurations) · [Evaluation](#evaluation) · [Repository scope](#repository-scope) · [Citation and license](#citation-and-license)
+<details>
+<summary>Training and evaluation resources</summary>
 
-[alphaXiv](https://www.alphaxiv.org/abs/2611.39694) · [Hugging Face Papers](https://huggingface.co/papers/2611.39694) · [Reproduction](#reproducing-paper-experiments) · [Cached inference](docs/inference.md) · [L26 pretraining recipes](docs/pretraining.md#l26-pretraining-recipes)
+[Repository scope](#repository-scope) · [Formal configurations](#formal-configurations) · [L26 pretraining recipes](docs/pretraining.md#l26-pretraining-recipes) · [Evaluation](#evaluation) · [Reproduction](#reproducing-paper-experiments) · [alphaXiv](https://www.alphaxiv.org/abs/2611.39694)
+
+</details>
 
 ## A counterintuitive discovery
 
