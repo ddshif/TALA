@@ -12,6 +12,7 @@
 </p>
 
 <p align="center">
+  <a href="https://ddshif.github.io/TALA/what-should-transformers-share.html">Technical blog</a> ·
   💡 <a href="#architecture">Method</a> ·
   🤗 <a href="https://huggingface.co/collections/zdh2026/tala-research-models">Models</a> ·
   🚀 <a href="#quick-start">Quick start</a> ·
@@ -20,7 +21,9 @@
   📜 <a href="#citation-and-license">Citation</a>
 </p>
 
-**Token-Anchored Latent Attention (TALA)** stores one shared **Base** from each token’s embedding and a compact **Stage** from its hidden state at each layer and pass. In our 1.2B looped Transformer, this reduces KV storage from 677.6 to 55.6 KiB per token (**12.2× compression**).
+**Token-Anchored Latent Attention (TALA)** combines cross-layer KV sharing with cross-loop KV compression. Each token contributes one **Base** projected from its embedding. Each layer visit adds a small **Stage** from the current hidden state. Layer-specific projections combine the two, so layers can share a latent while producing distinct keys and values.
+
+In our 1.2B looped Transformer, 26 layers run four times. TALA cuts persistent KV storage from 677.6 to 55.6 KiB per token (**12.2×** vs. vanilla looped attention). The same design works in a [conventional Transformer with a single pass](#non-loop-results).
 
 > 🌐 [Explore the method](https://ddshif.github.io/TALA/#write) with *river bank* and *local bank*. Same token, **same Base**, **different Stages**.
 
@@ -28,10 +31,13 @@
 
 ## Highlights
 
+[Key findings](https://ddshif.github.io/TALA/#findings) · [Non-loop results](#non-loop-results) · [Architecture comparison](#what-does-each-method-share)
+
 <a name="arxiv-v2"></a>
 
 - **1.2B model trained on 100B tokens.** [Paper v2](https://arxiv.org/abs/2611.39694v2) · [Download the checkpoint](https://huggingface.co/zdh2026/TALA-1.2B-100B/tree/741592cb8b69c2eaf8a0b3fb8dd71d3625a2cf17) · [Run inference](docs/inference.md) · [A100 benchmarks](docs/reproduce_efficiency.md)
-- **Share more, learn better.** Full-stack Base sharing lowers validation NLL from 2.982 to 2.941 and reduces KV storage by about 44% compared with layer-private Bases at fixed latent widths in the 12-layer, four-recursion study.
+- **Sharing across depth.** Full-stack Base sharing lowers validation NLL from 2.982 to 2.941 and reduces KV storage by about 44% compared with layer-private Bases at fixed latent widths in the 12-layer, four-recursion study.
+- **Matched cache budgets.** At the 1.2B scale, TALA scores 68.93 vs. 63.22 for looped Multi-head Latent Attention (LT-MLA) on RULER-13 after identical instruction tuning. The 100B-token runs use 3.08 × 10²¹ and 2.86 × 10²¹ training FLOPs, respectively. [Table 3](https://arxiv.org/html/2611.39694v2#S4.T3)
 - **Three TALA variants.** Looped TALA runs four recursions with full history. Non-loop TALA shares the Base across a single pass through the layers. Looped TALA+SWA uses the full first-recursion history and a 64-token local window in later recursions.
 
 <details>
@@ -77,6 +83,30 @@ v_{\ell,j}^{C,(r)}&=W_{\ell,B}^{UV}b_j+W_{\ell,S}^{UV}s_{\ell,j}^{(r)}.
 
 Layer-specific readouts let different layers retrieve distinct features from the same Base. Evolving queries and Stage latents refine retrieval and content at each execution. Projection weights are shared across recursions in the default model, but each execution retains its own Stage history. In the full-history variant, content and positional scores enter one causal softmax. A global–local TALA+SWA variant is also evaluated. See [architecture notes](docs/architecture.md).
 
+### What does each method share?
+
+| Method | What a layer reads |
+| --- | --- |
+| [MLA](https://arxiv.org/abs/2405.04434) | A compressed, contextual KV latent local to that layer. |
+| [CLA](https://arxiv.org/abs/2405.12981) | Keys and values reused across a group of layers. |
+| [CLLA](https://arxiv.org/abs/2410.15252) | A common compressed latent within a group, decoded by each layer. |
+| [YOCO](https://arxiv.org/abs/2405.05254) | The cross-decoder attends to a global cache prepared by the self-decoder. |
+| [TALA](https://arxiv.org/html/2611.39694v2#S3.SS2) | A token-derived latent shared across all layers and recursions, plus one contextual latent per visit. |
+
+<a name="non-loop-results"></a>
+
+### Does TALA work without loops?
+
+Yes. We trained conventional Transformers (about 450M parameters, 10B tokens) with one Base shared across the stack. Each row compares **MLA → TALA** at equal KV capacity. Compression is relative to MHA. Scores are percentages, with changes in percentage points.
+
+| KV compression | Validation NLL ↓ | Commonsense ↑ | RULER-NIAH ↑ |
+| ---: | ---: | ---: | ---: |
+| 7.89× | 2.699 → 2.654 | 45.21 → 46.87 (+1.66) | 56.94 → 71.70 (+14.76) |
+| 15.64× | 2.709 → 2.673 | 44.45 → 46.03 (+1.58) | 60.65 → 71.38 (+10.73) |
+| 32.85× | 2.749 → 2.709 | 42.80 → 44.40 (+1.60) | 36.77 → 52.00 (+15.23) |
+
+[Table 4](https://arxiv.org/html/2611.39694v2#S4.T4) reports the mean over six NIAH retrieval tasks. The looped 1.2B evaluation above uses all 13 RULER tasks. Training FLOPs vary by architecture. The [serving benchmarks](https://arxiv.org/html/2611.39694v2#A5.T24) cover looped models.
+
 ## TALA model variants
 
 The [TALA 1.2B base checkpoint](https://huggingface.co/zdh2026/TALA-1.2B-100B) was pretrained on 100B tokens and uses a 4,096-token context. Its model card provides the weights and loading instructions.
@@ -93,7 +123,7 @@ The [paper](https://arxiv.org/abs/2611.39694v1) reports the scores in Tables 2 a
 
 ## Why does sharing help?
 
-A source token's identity remains stable even as its contextual representations evolve. Our analysis suggests the Base takes on reusable token-specific matching functions, leaving the Stage less reliant on repeating them. At fixed KV capacity in the non-loop experiments, token-prototype matching-score variance in the Stage falls from 0.352 to 0.162 as capacity moves from the Stage to the Base.
+A source token’s identity stays fixed as context changes. [Figure 7](https://arxiv.org/html/2611.39694v2#S4.SS5) measures how well the average key for each token predicts attention scores on held-out documents. Our analysis suggests the Base takes on reusable token-specific matching functions, leaving the Stage less reliant on repeating them. At fixed KV capacity in the non-loop experiments, token-prototype matching-score variance in the Stage falls from 0.352 to 0.162 as capacity moves from the Stage to the Base.
 
 Engram, Per-Layer Embeddings, and Memory Attention also make token-dependent information explicitly accessible. In TALA, the existing token embeddings provide the source for the shared memory.
 
