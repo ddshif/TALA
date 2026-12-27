@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Should Transformers Share Across Layers? · TALA</title>
+<meta name="description" content="A worked example of cross-layer KV sharing. Compare MLA, CLA, CLLA, YOCO and TALA, then reallocate a fixed cache between token identity and context.">
+<link rel="canonical" href="https://ddshif.github.io/TALA/what-should-transformers-share.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What Should Transformers Share Across Layers?">
+<meta property="og:description" content="Keep the KV budget fixed. How much of it should follow a token through the entire network?">
+<meta property="og:url" content="https://ddshif.github.io/TALA/what-should-transformers-share.html">
+<meta property="og:image" content="https://ddshif.github.io/TALA/tala-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"What Should Transformers Share Across Layers?","inLanguage":"en","url":"https://ddshif.github.io/TALA/what-should-transformers-share.html","image":"https://ddshif.github.io/TALA/tala-preview.png","isBasedOn":"https://arxiv.org/abs/2611.39694","author":{"@type":"Organization","name":"TALA research team","url":"https://ddshif.github.io/TALA/#authors"}}
+</script>
+<style>
+:root{--ink:#202524;--muted:#515c57;--rule:#d7ded4;--base:#4a7119;--stage:#9c3651;--link:#2c586a;--sans:system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:#fdfefb;color:var(--ink);font:clamp(18px,1.58vw,22px)/1.59 'Iowan Old Style',Georgia,'Times New Roman',serif}
+a{color:var(--link);text-underline-offset:.16em;text-decoration-thickness:1px;text-decoration-color:#9eb6be}a:hover{color:var(--base);text-decoration-color:currentColor}
+a:focus-visible,button:focus-visible{outline:3px solid var(--link);outline-offset:4px}
+header,footer{width:min(92%,1110px);margin:auto;display:flex;justify-content:space-between;align-items:center;gap:1em;font:500 14px/1.5 var(--sans);padding:23px 0;border-bottom:1px solid var(--rule)}
+header a,footer a{color:var(--ink);text-decoration:none}header div{display:flex;gap:1.35em}.brand{font:bold 25px/1 Georgia,serif;letter-spacing:-.04em}
+main{width:min(90%,960px);margin:auto}h1,h2,p,figure,figcaption{margin:0}
+.hero{padding:clamp(2.2em,6vw,4.1em) 0 1.5em}h1{font-size:clamp(39px,6.2vw,80px);max-width:19ch;line-height:1.02;letter-spacing:-.048em;text-wrap:balance}
+.overline,.tag,caption,.small{font:600 12px/1.5 var(--sans);letter-spacing:.065em;text-transform:uppercase;color:var(--base)}
+.overline{margin-bottom:1.35em} .deck{max-width:53ch;font-size:1.22em;line-height:1.36;color:var(--muted);margin:1.1em 0}
+.hero .by{font:14px/1.5 var(--sans);color:var(--muted)}
+.prose{max-width:710px;margin:0 auto}.prose p{margin:1em 0;text-wrap:pretty}
+h2{font-size:clamp(29px,3.1vw,42px);line-height:1.11;letter-spacing:-.035em;margin:1.45em 0 .48em;text-wrap:balance}
+figure{border-block:1px solid var(--rule);margin:1.6em auto;padding:1.25em 0}
+figcaption,.note{font:400 14px/1.56 var(--sans);color:var(--muted);margin-top:1.25em}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:4%;padding:8px 0}.split>div{min-width:0}
+.split b{color:var(--base)}.split em{font-style:normal;color:var(--stage)}
+.seq,.track{display:flex;gap:4px;align-items:center;width:100%;height:3.25em}
+.seq i,.track i{display:block;flex:1;height:2.3em;background:#d1dee5;border-top:4px solid #567687}
+.seq i:nth-child(odd){height:1.7em}.seq i:nth-child(3n){height:2em}
+.track{flex-wrap:wrap;gap:4px;align-content:center}.track span{width:100%;height:.82em;background:#aac878;border-top:3px solid #51781b}
+.track i{height:1.25em;background:#edbec8;border-top:3px solid #a63450}
+.track i:nth-child(3n){height:.8em}.track i:nth-child(3n+2){height:1.04em}
+.split small{display:block;font:14px/1.45 var(--sans);color:var(--muted)}
+.eq{padding:.6em .85em;margin:1em auto;border-left:3px solid #a3b687;font-size:1.17em;background:#f3f6ed;font-variant-numeric:lining-nums}
+.base{color:var(--base)}.stage{color:var(--stage)}
+table{width:100%;border-collapse:collapse;text-align:left;font:clamp(14px,1.27vw,17px)/1.46 var(--sans);font-variant-numeric:tabular-nums}
+caption{text-align:left;margin-bottom:1em}td,th{padding:.72em .4em;border-bottom:1px solid var(--rule);vertical-align:top}td:first-child,th:first-child{padding-left:0}td:last-child,th:last-child{padding-right:0}
+thead th{color:var(--muted);font-size:.88em}tbody th{font-weight:600}.numbers td,.numbers thead th:not(:first-child){text-align:right}
+.methods{margin:1.4em auto}.methods th{width:15%}.methods td:nth-child(2){width:44%}.our{background:#f1f6e9}.our th{color:#45691c}
+#example{padding:clamp(1em,3vw,1.65em);background:#f2f5ee;border:1px solid #d7e0ce;border-radius:12px}
+#example h3{font-size:1.32em;line-height:1.2;letter-spacing:-.025em;margin:.32em 0 .65em}
+#example .select{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font:14px/1.5 var(--sans)}
+button{font:inherit;cursor:pointer;min-width:3.4em;padding:.45em .75em;background:white;border:1px solid #b3bda8;border-radius:25px;color:#2f4123}
+button[aria-pressed=true]{background:#263523;color:white;border-color:#263523}
+#budget{height:30px;background:#e1a0af;margin:1.25em 0 .58em;display:flex;gap:0;border-radius:4px;overflow:hidden}
+#shared{background:#80a748;flex:none;width:18.181818%}#private{display:flex;flex:1}#private i{flex:1;border-left:2px solid #f2f5ee}
+.keys{display:flex;justify-content:space-between;gap:.65em;font:600 clamp(12px,1.15vw,15px)/1.45 var(--sans)}
+.readout{margin-top:1.4em;padding-top:1em;border-top:1px solid #cdd7c5;display:flex;gap:1.15em;align-items:center}
+#value{font-size:clamp(36px,5vw,58px);line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.readout span{font:clamp(14px,1.2vw,16px)/1.45 var(--sans);color:#394238}
+details{margin-top:1.2em;font:14px/1.5 var(--sans)}summary{cursor:pointer;color:var(--link)}details table{margin-top:.6em}
+footer{margin-top:4.2em;border-top:1px solid var(--rule);border-bottom:0;padding:1.6em 0 3em;flex-wrap:wrap}
+@media(max-width:640px){header{padding:16px 0;font-size:13px}header div{gap:1em}.brand{font-size:20px}.split{grid-template-columns:1fr;gap:1.2em}.split small,figcaption,.note{font-size:13px}.seq,.track{height:2.8em}.methods{font-size:13px;overflow-wrap:break-word}.methods td:nth-child(2){width:41%}td,th{padding:.63em .28em}
+#example .select>span{width:100%}#example button{min-width:0;flex:1;padding:.46em .2em}.numbers{font-size:13px}.readout{gap:.65em}.deck{font-size:1.16em}.keys{flex-wrap:wrap}}
+@media print{.select,header,footer{display:none!important}body{font-size:12pt}figure,table{break-inside:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./">TALA</a><div><a href="./#findings">Results</a><a href="https://arxiv.org/abs/2611.39694">Paper ↗</a><a href="https://github.com/ddshif/TALA">Code ↗</a></div></header>
+<main>
+<article>
+<div class="hero">
+<div class="overline">Technical notes &nbsp; / &nbsp; Attention</div>
+<h1>What Should Transformers Share Across Layers?</h1>
+<p class="deck">Give every token a fixed memory budget. How much should follow it through the entire network, and how much should each layer get to write?</p>
+<p class="by">By the <a href="./#authors">TALA authors</a> &nbsp;·&nbsp; Based on <a href="https://arxiv.org/abs/2611.39694v2">arXiv:2611.39694v2</a></p>
+</div>
+<figure>
+ <div class="split">
+  <div><strong>A separate latent at every visit</strong><div class="seq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>MLA stores a contextual representation each time a layer processes the token.</small></div>
+  <div><strong>One <b>Base</b> and a <em>Stage</em> at every visit</strong><div class="track" aria-hidden="true"><span></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>TALA writes one shared representation up front. Each visit adds its own contextual information.</small></div>
+ </div>
+ <figcaption>One source token, eight layer visits. The marks stand for different stored representations. The experiment below fixes the total number of content entries.</figcaption>
+</figure>
+<div class="prose">
+<p>Imagine reading “the plane landed” and “the carpenter used a plane.” Suppose the tokenizer assigns the same ID to “plane” in both sentences. The two occurrences start from the same embedding. By the time attention has mixed in the preceding words, a query about woodworking has good reason to treat them differently.</p>
+<p>Now follow one of those occurrences through a model. A 26-layer Transformer running four passes visits it 104 times. Each visit can write a fresh key and value for future queries. The token ID stays the same throughout. How many times should the cache pay for information that a layer could recover from the embedding?</p>
+<h2>Two choices determine what layers can share</h2>
+<p>First, decide <em>what</em> to share. Two layers can use the same final keys and values, or they can read a common compressed vector through different projections. Second, decide <em>where</em> that shared information comes from. A hidden state after attention already reflects its prefix. A token embedding depends only on the token ID.</p>
+</div>
+<table class="methods">
+ <caption>How five attention designs handle a source token</caption>
+ <thead><tr><th>Design</th><th>What gets stored</th><th>Who reads it</th></tr></thead>
+ <tbody>
+ <tr><th scope="row"><a href="https://arxiv.org/abs/2405.04434">MLA</a></th><td>A compressed contextual KV latent.</td><td>The layer that wrote it, through its own projections.</td></tr>
+ <tr><th scope="row"><a href="https://arxiv.org/abs/2405.12981">CLA</a></th><td>One set of keys and values per layer group.</td><td>Multiple layers with different queries.</td></tr>
+ <tr><th scope="row"><a href="https://arxiv.org/abs/2410.15252">CLLA</a></th><td>A compressed latent shared within a layer group.</td><td>Each layer in the group decodes it separately.</td></tr>
+ <tr><th scope="row"><a href="https://arxiv.org/abs/2405.05254">YOCO</a></th><td>A global cache produced by a self-decoder.</td><td>Cross-decoder layers via cross-attention.</td></tr>
+ <tr class="our"><th scope="row"><a href="https://arxiv.org/html/2611.39694v2#S3.SS2">TALA</a></th><td>One embedding-derived Base and a compact Stage per visit.</td><td>Each layer reads the shared Base and its current Stage together.</td></tr>
+ </tbody>
+</table>
+<div class="prose">
+<p>These choices affect what later layers can distinguish. In TALA, consider the content key at a single source position. Omitting the positional term, the key has two contributions.</p>
+<div class="eq"><i>k</i><sub>ℓ,r</sub> = <span class="base"><i>U</i><sub>ℓ,B</sub> <i>b</i></span> + <span class="stage"><i>U</i><sub>ℓ,S</sub> <i>s</i><sub>ℓ,r</sub></span></div>
+<p>The <strong class="base">Base</strong> <i>b</i> comes from the embedding. The <strong class="stage">Stage</strong> <i>s</i><sub>ℓ,r</sub> comes from the hidden state at layer ℓ on pass <i>r</i>. Each physical layer has its own readout matrices. Values use a second pair of projections. The two key contributions enter a single attention score for that position.</p>
+<p>For the same query, two occurrences of “plane” have identical Base contributions within one layer. Their Stage contributions can differ. Across layers, even the same Base can lead to different keys because the readout changes.</p>
+<h2>What does one shared entry buy?</h2>
+<p>Let <i>N</i> be the number of layer visits per token. A per-visit content latent of width <i>d</i> costs <i>Nd</i> entries. A Base of width <i>B</i> plus Stages of width <i>S</i> costs <i>B + NS</i>. Holding the content budget fixed gives a simple exchange rate.</p>
+<div class="eq"><i>S</i> = <i>d</i> − <i>B</i> / <i>N</i></div>
+<p>In an 18-layer, single-pass Transformer with a width of 264 per layer, moving 16 entries out of each layer buys a shared width of 288. All layers can read those 288 entries. Storage accounting alone cannot tell us whether the model can use them.</p>
+<h2>Does attention use that capacity?</h2>
+<p>We estimated a prototype key for each token ID by averaging its keys over calibration documents. On held-out documents, we kept the actual queries and asked how well these prototypes predict the content attention scores. A lower R² means the token ID alone explains less of the score variation for those queries.</p>
+</div>
+<figure id="example">
+ <div class="tag">Fixed budget &nbsp;·&nbsp; 18 layers &nbsp;·&nbsp; 10B training tokens</div>
+ <h3>4,752 content entries per token</h3>
+ <div class="select" role="group" aria-label="Choose a measured Base width"><span>Base width</span>
+  <button aria-pressed="false">0</button><button aria-pressed="false">288</button><button aria-pressed="false">576</button><button aria-pressed="true">864</button>
+ </div>
+ <div id="budget" aria-hidden="true"><div id="shared"></div><div id="private"></div></div>
+ <div class="keys"><span class="base" id="btext">1 Base × 864</span><span class="stage" id="stext">18 Stages × 216</span></div>
+ <div class="readout" aria-live="polite" aria-atomic="true"><strong id="value">0.190</strong><span id="label">Stage-key R² from token prototypes<br>95% bootstrap interval [0.187, 0.193]</span></div>
+ <figcaption>Each setting is a trained model. The bar excludes positional entries, which stay fixed. At width zero the probe uses the entire per-layer content key. <a href="https://arxiv.org/html/2611.39694v2#A4.T23">Table 23 ↗</a></figcaption>
+ <details><summary>All four measurements</summary>
+  <table class="numbers"><thead><tr><th>Base</th><th>Per layer</th><th>R²</th><th>95% interval</th></tr></thead>
+  <tbody><tr><td>0</td><td>264</td><td>0.423</td><td>[0.419, 0.427]</td></tr>
+  <tr><td>288</td><td>248</td><td>0.216</td><td>[0.212, 0.219]</td></tr>
+  <tr><td>576</td><td>232</td><td>0.192</td><td>[0.189, 0.195]</td></tr>
+  <tr><td>864</td><td>216</td><td>0.190</td><td>[0.187, 0.193]</td></tr></tbody></table>
+ </details>
+</figure>
+<div class="prose">
+<p>The first allocation does most of the work on this measure. Increasing the Base from 0 to 288 takes R² from 0.423 to 0.216. Tripling that Base to 864 takes it only another 0.026 lower. A designer chasing the lowest R² could spend a lot of shared capacity for a very small change.</p>
+<p>The probe is consistent with the Stage using less capacity to repeat token-dependent matching patterns. It cannot establish that all remaining variation represents useful context. The query still carries context, and the Base and Stage can encode overlapping information. To decide whether an allocation helps, we need a task-level test.</p>
+<h2>Take the loops away</h2>
+<p>Repeated passes provide many chances to reuse a cache. Would the idea survive in a conventional Transformer? We trained single-pass models of about 450M parameters on 10B tokens. At each cache budget we compared TALA with Multi-head Latent Attention (MLA).</p>
+<table class="numbers">
+ <caption>Six-task RULER-NIAH mean (%)</caption>
+ <thead><tr><th>KV compression</th><th>MLA</th><th>TALA</th><th>Δ points</th></tr></thead>
+ <tbody>
+  <tr><th>7.89×</th><td>56.94</td><td>71.70</td><td>+14.76</td></tr>
+  <tr><th>15.64×</th><td>60.65</td><td>71.38</td><td>+10.73</td></tr>
+  <tr><th>32.85×</th><td>36.77</td><td>52.00</td><td>+15.23</td></tr>
+ </tbody>
+</table>
+<div class="note">Compression relative to multi-head attention. Each pair has equal KV capacity. Training FLOPs differ. <a href="https://arxiv.org/html/2611.39694v2#S4.T4">Table 4 ↗</a></div>
+<p>At 32.85× compression, TALA retained a 15.23-point lead over the matched MLA run. Its absolute score still fell from 71.70 at the largest budget to 52.00 at the smallest. The result supports sharing under tight memory constraints. A larger cache can still matter a great deal.</p>
+<p>At 7.89× compression we can make a closer comparison. CLLA-2 already shares a latent across pairs of layers and scores 58.80. TALA scores 71.70. The two differ in sharing span, the source of the shared vector and the per-layer path. This comparison leaves the contribution of each choice open.</p>
+<h2>A smaller cache can still be slower</h2>
+<p>The storage equation counts entries. A GPU also pays for reading them, projecting them and moving intermediate results. In our separate 450M looped benchmark on one A100, TALA used 0.106 GiB of KV cache per request and decoded at 16.53 ms per token. The narrow LT-MLA baseline used 0.105 GiB and took 15.06 ms per token. It also achieved higher peak batched throughput. Against wide LT-MLA, TALA used about a quarter of the cache and decoded faster, at 16.53 versus 18.42 ms per token.</p>
+<p>The right test depends on the bottleneck. For a memory-limited model, hold total cache capacity fixed and vary the shared fraction. For a serving system, measure latency and throughput at the target batch size as well. An allocation that wins on retrieval can lose on tokens per second.</p>
+<p class="note">The inference measurements used BF16, a 3,968-token prompt and 128 decoding steps. <a href="https://arxiv.org/html/2611.39694v2#A5.T24">Table 24 ↗</a></p>
+<h2>What should we test next?</h2>
+<p>The “plane” example suggests a more specific test. Can a single shared representation help with exact token retrieval while preserving the ability to tell two senses of the same token apart? Hold the readout, cache size and training budget fixed. Vary where the shared vector comes from, then compare exact matches with distractors that repeat the right word in the wrong context. That would help separate the value of sharing from the value of anchoring the shared vector to token identity.</p>
+</div>
+</article>
+</main>
+<footer><a href="./#non-loop">← Non-loop results</a><a href="https://arxiv.org/html/2611.39694v2">Full paper ↗</a><a href="https://github.com/ddshif/TALA">Implementation ↗</a></footer>
+<script>
+(() => {
+ const section=document.getElementById('example');
+ const buttons=Array.from(section.querySelectorAll('button'));
+ const runs=Array.from(section.querySelectorAll('tbody tr'),row=>Array.from(row.cells,c=>c.textContent));
+ const field=id=>section.querySelector('#'+id);
+ for(let j=0;j<18;j++)field('private').appendChild(document.createElement('i'));
+ function show(i) {
+  const [b,s,r,ci]=runs[i];
+  buttons.forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));
+  field('shared').style.width=(100*Number(b)/4752)+'%';
+  field('btext').textContent=Number(b)?'1 Base × '+b:'No shared Base';
+  field('stext').textContent=Number(b)?'18 Stages × '+s:'18 local latents × '+s;
+  field('value').textContent=r;
+  field('label').replaceChildren(document.createTextNode((Number(b)?'Stage':'Full')+'-key R² from token prototypes'),document.createElement('br'),document.createTextNode('95% bootstrap interval '+ci));
+ }
+ buttons.forEach((button,i)=>button.addEventListener('click',()=>show(i)));
+ show(3);
+})();
+</script>
+</body>
+</html>
