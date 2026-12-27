@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What Should Transformers Share Across Layers? · TALA</title>
-<meta name="description" content="A worked example of cross-layer KV sharing. Compare MLA, CLA, CLLA, YOCO and TALA, then reallocate a fixed cache between token identity and context.">
+<meta name="description" content="TALA shares one token-derived latent across depth. Six figures and a fixed-cache experiment show how that changes retrieval, validation loss and inference cost.">
 <link rel="canonical" href="https://ddshif.github.io/TALA/what-should-transformers-share.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="What Should Transformers Share Across Layers?">
-<meta property="og:description" content="Keep the KV budget fixed. How much of it should follow a token through the entire network?">
+<meta property="og:description" content="A token passes through 26 layers four times. Which parts of its key and value need to be written 104 times?">
 <meta property="og:url" content="https://ddshif.github.io/TALA/what-should-transformers-share.html">
 <meta property="og:image" content="https://ddshif.github.io/TALA/tala-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"What Should Transformers Share Across Layers?","inLanguage":"en","url":"https://ddshif.github.io/TALA/what-should-transformers-share.html","image":"https://ddshif.github.io/TALA/tala-preview.png","isBasedOn":"https://arxiv.org/abs/2611.39694","author":{"@type":"Organization","name":"TALA research team","url":"https://ddshif.github.io/TALA/#authors"}}
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What Should Transformers Share Across Layers?", "inLanguage": "en", "url": "https://ddshif.github.io/TALA/what-should-transformers-share.html", "image": "https://ddshif.github.io/TALA/tala-preview.png", "isBasedOn": "https://arxiv.org/html/2611.39694v2", "author": {"@type": "Organization", "name": "TALA research team", "url": "https://ddshif.github.io/TALA/#authors"}, "description": "TALA shares one token-derived latent across depth. Six figures and a fixed-cache experiment show how that changes retrieval, validation loss and inference cost.", "dateModified": "2026-12-27", "keywords": "KV cache compression, cross-layer sharing, looped Transformers, multi-head latent attention, token identity"}
 </script>
 <style>
 :root{--ink:#202524;--muted:#515c57;--rule:#d7ded4;--base:#4a7119;--stage:#9c3651;--link:#2c586a;--sans:system-ui,-apple-system,sans-serif}
@@ -62,32 +62,56 @@ footer{margin-top:4.2em;border-top:1px solid var(--rule);border-bottom:0;padding
 @media(max-width:640px){header{padding:16px 0;font-size:13px}header div{gap:1em}.brand{font-size:20px}.split{grid-template-columns:1fr;gap:1.2em}.split small,figcaption,.note{font-size:13px}.seq,.track{height:2.8em}.methods{font-size:13px;overflow-wrap:break-word}.methods td:nth-child(2){width:41%}td,th{padding:.63em .28em}
 #example .select>span{width:100%}#example button{min-width:0;flex:1;padding:.46em .2em}.numbers{font-size:13px}.readout{gap:.65em}.deck{font-size:1.16em}.keys{flex-wrap:wrap}}
 @media print{.select,header,footer{display:none!important}body{font-size:12pt}figure,table{break-inside:avoid}h2{break-after:avoid}}
+
+.prose{max-width:732px} main{max-width:952px} .hero{padding-bottom:.95em}
+.jump{font:500 14px/1.4 var(--sans);display:flex;gap:.8em 1.6em;flex-wrap:wrap;padding:1em 0;border-block:1px solid var(--rule);margin:.35em 0 2em}.jump a{text-decoration:none}
+.jump a:hover{text-decoration:underline}.jump a span{color:var(--base);font-size:.85em;margin-right:.45em}
+.paper{padding-top:1em;margin:1.45em auto}.paper a.zoom{display:block;cursor:zoom-in;background:white}
+.paper img{display:block;width:100%;height:auto;max-width:100%;margin:auto}
+.paper figcaption,.data figcaption{max-width:800px;margin:1em auto 0}.paper figcaption b{color:var(--ink)}
+.data{border-block:0;padding:.2em 0;margin:1.4em auto}.scroll{overflow-x:auto;overscroll-behavior-inline:contain}
+.scroll:focus-visible{outline:2px solid #3f5934;outline-offset:3px}.scroll td,.scroll th{padding:.65em .58em;vertical-align:middle;white-space:nowrap}
+.scroll caption{letter-spacing:.04em;padding-left:.55em}.scroll thead th{background:#edf1ee;color:#39413c}
+.scroll tbody th{background:#fdfefb;position:sticky;left:0}.scroll .our th{background:#f1f6e9}.scroll td{font-variant-numeric:tabular-nums}
+.scroll .numbers{font-size:clamp(14px,1.19vw,16px)}
+.prose h3{font-size:1.18em;line-height:1.25;margin:1.7em 0 .6em}
+.prose .eq{font-size:clamp(17px,1.8vw,22px);line-height:1.65;overflow:auto;white-space:nowrap}
+.eq sub,.eq sup{font-size:.7em}.prose a{overflow-wrap:anywhere}
+.prose pre{background:#f1f4f0;white-space:pre;overflow:auto;padding:1.2em 1em;border:1px solid var(--rule);border-radius:6px;font:clamp(13px,1.17vw,16px)/1.6 ui-monospace,monospace}
+.smallprint{font:14px/1.55 var(--sans);color:var(--muted);margin:2rem auto;max-width:732px}
+#example{margin:1.45em auto}#example .outcomes{display:flex;gap:.6em 1.45em;flex-wrap:wrap;border-top:1px solid #d2dccb;padding-top:1em;margin-top:1.1em;font:15px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+#example .outcomes b{font-size:1.15em}
+@media(max-width:650px){.jump{gap:.85em 1.12em;font-size:13px;margin-bottom:1.35em}.hero .by{font-size:13px} .prose .eq{padding:.68em .55em}.scroll th,.scroll td{padding:.65em .48em}.paper{margin-inline:-2.5vw;padding-inline:0}.paper figcaption{padding-inline:2.5vw}.data figcaption{font-size:13px}.scroll tbody th{box-shadow:1px 0 var(--rule)}.readout span{line-height:1.3}figure.data{margin-bottom:1.25em}details{overflow-x:auto}#example{padding:.85em}}
+@media print{.jump{display:none}.scroll{overflow:visible}figure .scroll .numbers{font-size:9pt} .prose pre {white-space:pre-wrap} .data{break-inside:avoid} }
 </style>
 </head>
 <body>
 <header><a class="brand" href="./">TALA</a><div><a href="./#findings">Results</a><a href="https://arxiv.org/abs/2611.39694">Paper ↗</a><a href="https://github.com/ddshif/TALA">Code ↗</a></div></header>
-<main>
-<article>
+<main><article>
 <div class="hero">
 <div class="overline">Technical notes &nbsp; / &nbsp; Attention</div>
 <h1>What Should Transformers Share Across Layers?</h1>
-<p class="deck">Give every token a fixed memory budget. How much should follow it through the entire network, and how much should each layer get to write?</p>
-<p class="by">By the <a href="./#authors">TALA authors</a> &nbsp;·&nbsp; Based on <a href="https://arxiv.org/abs/2611.39694v2">arXiv:2611.39694v2</a></p>
+<p class="deck">A token passes through 26 layers four times. Which parts of its key and value need to be written 104 times?</p>
+<p class="by">By the <a href="./#authors">TALA authors</a> &nbsp;·&nbsp; <a href="https://arxiv.org/abs/2611.39694v2">arXiv:2611.39694v2</a> &nbsp;·&nbsp; Updated 27 December 2026</p>
 </div>
-<figure>
- <div class="split">
-  <div><strong>A separate latent at every visit</strong><div class="seq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>MLA stores a contextual representation each time a layer processes the token.</small></div>
-  <div><strong>One <b>Base</b> and a <em>Stage</em> at every visit</strong><div class="track" aria-hidden="true"><span></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>TALA writes one shared representation up front. Each visit adds its own contextual information.</small></div>
- </div>
- <figcaption>One source token, eight layer visits. The marks stand for different stored representations. The experiment below fixes the total number of content entries.</figcaption>
-</figure>
-<div class="prose">
-<p>Imagine reading “the plane landed” and “the carpenter used a plane.” Suppose the tokenizer assigns the same ID to “plane” in both sentences. The two occurrences start from the same embedding. By the time attention has mixed in the preceding words, a query about woodworking has good reason to treat them differently.</p>
-<p>Now follow one of those occurrences through a model. A 26-layer Transformer running four passes visits it 104 times. Each visit can write a fresh key and value for future queries. The token ID stays the same throughout. How many times should the cache pay for information that a layer could recover from the embedding?</p>
-<h2>Two choices determine what layers can share</h2>
-<p>First, decide <em>what</em> to share. Two layers can use the same final keys and values, or they can read a common compressed vector through different projections. Second, decide <em>where</em> that shared information comes from. A hidden state after attention already reflects its prefix. A token embedding depends only on the token ID.</p>
-</div>
-<table class="methods">
+<nav class="jump" aria-label="Article sections"><a href="#readout"><span>01</span>Readout</a><a href="#discovery"><span>02</span>Sharing</a><a href="#allocation"><span>03</span>Fixed budget</a><a href="#probe"><span>04</span>Mechanism</a><a href="#single-pass"><span>05</span>Baselines</a><a href="#scaling"><span>06</span>100B tokens</a><a href="#serving"><span>07</span>Serving</a><a href="#test"><span>08</span>Next test</a></nav>
+<div class="prose"><p>A 26-layer Transformer that runs four passes uses the same weights on every pass. It can still write 104 different keys and values for a single token. We wanted to know which of those writes were worth keeping.</p></div>
+<div class="prose"><p>One experiment changed how we thought about that question. We gave a smaller model twelve independent vectors per token to share across passes. Then we took eleven of them away. The model with <strong>one shared vector</strong> used <strong>44% less persistent KV storage</strong> and reached <strong>2.941 validation NLL</strong>, down from <strong>2.982</strong>. The surviving vector came straight from the input embedding, before the token had seen any context.</p></div>
+<div class="prose"><p>There is a catch. Every layer still wrote a small contextual vector of its own. To understand why the combination worked, it helps to look at what each layer can do with the two vectors.</p></div>
+<div class="prose"><h2 id="readout">What can a shared vector tell a query?</h2></div>
+<div class="prose"><p>Consider two occurrences of “plane” in the same document. An aircraft lands in the first paragraph. A carpenter picks up a plane in the second. Suppose the tokenizer assigns the same ID to both occurrences. A later query about woodworking needs to identify the word and select the right occurrence.</p></div>
+<div class="prose"><p>In <strong>Token-Anchored Latent Attention (TALA)</strong> each source position j gets a <strong>Base</strong> from its input embedding. Each visit to physical layer ℓ on pass r also writes a <strong>Stage</strong> from the current hidden state. For one head, suppressing the head index, the content paths are</p></div>
+<div class="prose"><div class="eq"><span class="base">b<sub>j</sub> = D<sub>B</sub> e<sub>j</sub></span> &nbsp; &nbsp; <span class="stage">s<sub>ℓ,r,j</sub> = D<sub>ℓ,S</sub> h<sub>ℓ,r,j</sub></span><br>
+k<sup>C</sup><sub>ℓ,r,j</sub> = <span class="base">U<sup>K</sup><sub>ℓ,B</sub> b<sub>j</sub></span> + <span class="stage">U<sup>K</sup><sub>ℓ,S</sub> s<sub>ℓ,r,j</sub></span><br>
+v<sub>ℓ,r,j</sub> = <span class="base">U<sup>V</sup><sub>ℓ,B</sub> b<sub>j</sub></span> + <span class="stage">U<sup>V</sup><sub>ℓ,S</sub> s<sub>ℓ,r,j</sub></span></div></div>
+<div class="prose"><p>Each layer learns its own readout matrices U. The matrices are reused on subsequent passes. The Base uses an existing embedding and a global down-projection, so it needs no extra vocabulary table. One causal softmax scores each source position using the sum of the two content contributions and the separate positional term. The reader uses the Stage for its own visit. It never sums up the Stages of preceding passes.</p></div>
+<figure class="paper" id="fig-1"><a class="zoom" href="tala-memory.png" aria-label="Enlarge Figure 1"><img width="2012" height="800" src="tala-memory.png" alt="One Base feeds all physical layers and passes. A layer adds its own projected Stage to both key and value." loading="eager" decoding="async"></a>
+<figcaption><b><a href="https://arxiv.org/html/2611.39694v2#S0.F1">Figure 1</a></b> &nbsp; The shared object is a latent. Two layers can decode different keys and values from the very same vector.</figcaption></figure>
+<div class="prose"><h3>A prediction you can derive before training</h3></div>
+<div class="prose"><p>Fix a query q and a layer visit. Compare the unscaled content logits for two positions j and k with the same token ID. Their Base contributions cancel exactly.</p></div>
+<div class="prose"><div class="eq">a<sup>C</sup><sub>ij</sub> − a<sup>C</sup><sub>ik</sub> = q<sub>i</sub><sup>⊤</sup> U<sup>K</sup><sub>ℓ,S</sub> (s<sub>ℓ,r,j</sub> − s<sub>ℓ,r,k</sub>)</div></div>
+<div class="prose"><p>Softmax preserves this difference as a log odds ratio after scaling and adding position. The Base can make both occurrences more attractive relative to other words. For a fixed query, distinguishing the two occurrences in the content score falls entirely to the Stage. This distinction matters when a retrieval benchmark contains repeated names or nearly identical keys. The example illustrates the algebra. The measurements below concern retrieval and language modeling.</p></div>
+<div class="methods-wrap"><table class="methods">
  <caption>How five attention designs handle a source token</caption>
  <thead><tr><th>Design</th><th>What gets stored</th><th>Who reads it</th></tr></thead>
  <tbody>
@@ -97,19 +121,44 @@ footer{margin-top:4.2em;border-top:1px solid var(--rule);border-bottom:0;padding
  <tr><th scope="row"><a href="https://arxiv.org/abs/2405.05254">YOCO</a></th><td>A global cache produced by a self-decoder.</td><td>Cross-decoder layers via cross-attention.</td></tr>
  <tr class="our"><th scope="row"><a href="https://arxiv.org/html/2611.39694v2#S3.SS2">TALA</a></th><td>One embedding-derived Base and a compact Stage per visit.</td><td>Each layer reads the shared Base and its current Stage together.</td></tr>
  </tbody>
-</table>
-<div class="prose">
-<p>These choices affect what later layers can distinguish. In TALA, consider the content key at a single source position. Omitting the positional term, the key has two contributions.</p>
-<div class="eq"><i>k</i><sub>ℓ,r</sub> = <span class="base"><i>U</i><sub>ℓ,B</sub> <i>b</i></span> + <span class="stage"><i>U</i><sub>ℓ,S</sub> <i>s</i><sub>ℓ,r</sub></span></div>
-<p>The <strong class="base">Base</strong> <i>b</i> comes from the embedding. The <strong class="stage">Stage</strong> <i>s</i><sub>ℓ,r</sub> comes from the hidden state at layer ℓ on pass <i>r</i>. Each physical layer has its own readout matrices. Values use a second pair of projections. The two key contributions enter a single attention score for that position.</p>
-<p>For the same query, two occurrences of “plane” have identical Base contributions within one layer. Their Stage contributions can differ. Across layers, even the same Base can lead to different keys because the readout changes.</p>
-<h2>What does one shared entry buy?</h2>
-<p>Let <i>N</i> be the number of layer visits per token. A per-visit content latent of width <i>d</i> costs <i>Nd</i> entries. A Base of width <i>B</i> plus Stages of width <i>S</i> costs <i>B + NS</i>. Holding the content budget fixed gives a simple exchange rate.</p>
-<div class="eq"><i>S</i> = <i>d</i> − <i>B</i> / <i>N</i></div>
-<p>In an 18-layer, single-pass Transformer with a width of 264 per layer, moving 16 entries out of each layer buys a shared width of 288. All layers can read those 288 entries. Storage accounting alone cannot tell us whether the model can use them.</p>
-<h2>Does attention use that capacity?</h2>
-<p>We estimated a prototype key for each token ID by averaging its keys over calibration documents. On held-out documents, we kept the actual queries and asked how well these prototypes predict the content attention scores. A lower R² means the token ID alone explains less of the score variation for those queries.</p>
-</div>
+</table></div>
+<div class="prose"><h2 id="discovery">Where did the split come from?</h2></div>
+<div class="prose"><p>We first let the model choose which earlier writes to read. Two roughly 150M-parameter models were pretrained on 10B tokens with four passes. At a given layer and head, pass r could mix the banks from passes 1 through r. The learned weights were shared over positions, with separate mixtures for keys and values. One model paid a soft penalty for relying on many banks. Both models physically retained all four banks.</p></div>
+<figure class="paper" id="fig-2"><a class="zoom" href="tala-reuse.png" aria-label="Enlarge Figure 2"><img width="2012" height="480" src="tala-reuse.png" alt="Fourth-pass key weights change from 0.17, 0.10, 0.31, 0.42 to 0.41, 0.24, 0.33, 0.02 under a storage penalty." loading="lazy" decoding="async"></a>
+<figcaption><b><a href="https://arxiv.org/html/2611.39694v2#S3.F2">Figure 2</a></b> &nbsp; Read a row from left to right. Each column is a writer. The heatmaps show mean key mixture weights across heads and layers, separate from the attention probabilities over tokens.</figcaption></figure>
+<div class="prose"><p>Look at the last row. Under pressure, the first bank’s mean key weight rises from 0.17 to 0.41. The middle two banks still receive 0.24 and 0.33. The effective bank-count proxy falls from 3.412 to 2.512. An early bank has more potential readers, so this diagnostic alone cannot establish that early representations contain better information. It suggested a specific design to test — give each reader a reusable component and a small private one.</p></div>
+<div class="prose"><h3>Sharing across physical layers</h3></div>
+<div class="prose"><p>Next we trained a separate set of 12-layer models for 3B tokens each, with four passes, Base width 448 and Stage width 112. We grouped G consecutive layers. Each group wrote one Base at its first layer on pass one. Each visit still wrote its own Stage. At G = 12 the sole writer receives the original token embedding.</p></div>
+<figure class="paper" id="fig-3"><a class="zoom" href="tala-span.png" aria-label="Enlarge Figure 3"><img width="2012" height="600" src="tala-span.png" alt="Validation NLL decreases across all five tested spans as the Base portion of persistent cache shrinks." loading="lazy" decoding="async"></a>
+<figcaption><b><a href="https://arxiv.org/html/2611.39694v2#S3.F3">Figure 3</a></b> &nbsp; The left panel measures validation loss. The right panel counts BF16 cache storage across the network. Only the orange Base allocation shrinks.</figcaption></figure>
+<figure class="data" id="span-data"><div class="scroll" role="region" aria-label="Sharing span at fixed latent widths" tabindex="0"><table class="numbers"><caption>Sharing span at fixed latent widths</caption>
+<thead><tr><th scope="col">Layers per group</th><th scope="col">Bases</th><th scope="col">Params (M)</th><th scope="col">Bytes/token</th><th scope="col">NLL ↓</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>12</td><td>157</td><td>22,272</td><td>2.982</td></tr>
+<tr><th scope="row">2</th><td>6</td><td>155</td><td>16,896</td><td>2.954</td></tr>
+<tr><th scope="row">4</th><td>3</td><td>154</td><td>14,208</td><td>2.950</td></tr>
+<tr><th scope="row">6</th><td>2</td><td>154</td><td>13,312</td><td>2.943</td></tr>
+<tr class="our"><th scope="row">12</th><td>1</td><td>153</td><td>12,416</td><td>2.941</td></tr>
+</tbody></table></div><figcaption><a href="https://arxiv.org/html/2611.39694v2#A1.T6">Table 6</a> · Each row uses about 10¹⁹ training FLOPs at the precision reported. The endpoints differ by 9,856 bytes per token.</figcaption></figure>
+<div class="prose"><p>The storage difference is exactly 11 × 448 × 2 bytes. Over 4,096 tokens that is 38.5 MiB per sequence. Extending sharing also changes where the Base is written and slightly reduces parameter count. The sweep identifies a useful configuration. It leaves open how much of the improvement comes from anchoring the Base at the embedding versus sharing it across more layers.</p></div>
+<div class="prose"><h2 id="allocation">What would you buy with 16 dimensions per layer?</h2></div>
+<div class="prose"><p>Let L be the number of physical layers, R the number of passes, B the Base width, S the Stage width and P the positional width per layer. Our full-history implementation shares each layer’s positional state across passes. For a sequence of length T, BF16 storage in bytes is</p></div>
+<div class="prose"><div class="eq">2 T [ <span class="base">(L / G) B</span> + <span class="stage">L R S</span> + L P ]</div></div>
+<div class="prose"><p>With one global Base, L/G = 1. The Stage term still grows with depth and context length. For L = 26, R = 4, B = 1,024, S = 256 and P = 32, the model stores 1,024 + 26,624 + 832 = 28,480 scalars per token. At 4,096 positions this works out to 222.5 MiB per sequence. Although each reader has access to a Base four times as wide as its Stage, the Base takes up just <strong>3.6% of these bytes</strong>.</p></div>
+<div class="prose"><p>Now take the loops away. In an 18-layer network, a width-264 latent at every layer costs 4,752 content entries. Removing 16 entries from each layer frees 288 entries for one shared Base. That trade buys every layer access to 288 shared coordinates at a cost of 16 local ones. Those shared coordinates all come from the same embedding, which limits what they can express.</p></div>
+<div class="prose"><p>We tested four allocations at the same 10,656 bytes per token, including position. We trained each model for 10B tokens on FineWeb-Edu with a 4,096-token context. Here CS9 is the mean over nine zero-shot commonsense benchmarks. NIAH6 averages six needle-in-a-haystack retrieval tasks at 4,096 tokens. Both are percentages.</p></div>
+<figure class="data" id="allocations"><div class="scroll" role="region" aria-label="Same cache, four ways to spend it" tabindex="0"><table class="numbers"><caption>Same cache, four ways to spend it</caption>
+<thead><tr><th scope="col">Base / Stage</th><th scope="col">Params (M)</th><th scope="col">FLOPs (10¹⁸)</th><th scope="col">NLL ↓</th><th scope="col">CS9 ↑</th><th scope="col">NIAH6 ↑</th></tr></thead><tbody>
+<tr><th scope="row">0 / 264</th><td>421.4</td><td>27.896</td><td>2.699</td><td>45.21</td><td>56.94</td></tr>
+<tr><th scope="row">288 / 248</th><td>432.7</td><td>28.572</td><td>2.666</td><td>45.97</td><td>62.52</td></tr>
+<tr class="our"><th scope="row">576 / 232</th><td>444.0</td><td>29.249</td><td>2.657</td><td>46.55</td><td>76.97</td></tr>
+<tr class="our"><th scope="row">864 / 216</th><td>455.2</td><td>29.926</td><td>2.654</td><td>46.87</td><td>71.70</td></tr>
+</tbody></table></div><figcaption><a href="https://arxiv.org/html/2611.39694v2#A3.T16">Table 16</a> · The zero-Base row is independent MLA. The 864 / 216 row is default TALA. All four use 18 layers and one pass.</figcaption></figure>
+<div class="prose"><p>One more transfer of 16 dimensions per layer, from 576 / 232 to 864 / 216, lowers validation NLL by 0.003 while retrieval falls by 5.27 points. If we were choosing a model for retrieval from these four runs, we would pick 576 / 232. For language modeling we would pick 864 / 216. These are observed rankings from the reported runs. The experiment does not estimate how often that ranking would repeat across training seeds.</p></div>
+<div class="prose"><h2 id="probe">What does the Stage stop repeating?</h2></div>
+<div class="prose"><p>A useful test of the proposed division of labor is to ask how well the source token ID predicts what a key will do. A key matters through its dot product with a query, so we keep the actual queries. We estimate a prototype key for each token ID by averaging over occurrences in calibration documents. On held-out documents we replace each source key with its prototype, leaving the query alone.</p></div>
+<div class="prose"><p>For every query we center the original and predicted content scores over valid source positions. Write those centered scores as a and â. Position is excluded. We pool the squared errors and score energies over eligible query–source pairs.</p></div>
+<div class="prose"><div class="eq">R²<sub>tok</sub> = 1 − Σ (a − â)² / Σ a²</div></div>
+<div class="prose"><p>When this score is high, knowing a source token’s identity is enough to predict much of the variation in matching for those queries. At width zero we probe the entire MLA content key. With a Base present, we probe just the Stage key. Probing the Base itself would give a perfect fit by construction.</p></div>
 <figure id="example">
  <div class="tag">Fixed budget &nbsp;·&nbsp; 18 layers &nbsp;·&nbsp; 10B training tokens</div>
  <h3>4,752 content entries per token</h3>
@@ -119,7 +168,8 @@ footer{margin-top:4.2em;border-top:1px solid var(--rule);border-bottom:0;padding
  <div id="budget" aria-hidden="true"><div id="shared"></div><div id="private"></div></div>
  <div class="keys"><span class="base" id="btext">1 Base × 864</span><span class="stage" id="stext">18 Stages × 216</span></div>
  <div class="readout" aria-live="polite" aria-atomic="true"><strong id="value">0.190</strong><span id="label">Stage-key R² from token prototypes<br>95% bootstrap interval [0.187, 0.193]</span></div>
- <figcaption>Each setting is a trained model. The bar excludes positional entries, which stay fixed. At width zero the probe uses the entire per-layer content key. <a href="https://arxiv.org/html/2611.39694v2#A4.T23">Table 23 ↗</a></figcaption>
+ <div class="outcomes" aria-live="polite"><span>NLL <b id="loss">2.654</b></span><span>CS9 <b id="cs">46.87%</b></span><span>NIAH6 <b id="ret">71.70%</b></span></div>
+ <figcaption>Select a Base width to compare measured checkpoints. Task results come from <a href="https://arxiv.org/html/2611.39694v2#A3.T16">Table 16</a>. The bar excludes positional entries, which stay fixed. At width zero the probe uses the entire per-layer content key. <a href="https://arxiv.org/html/2611.39694v2#A4.T23">Table 23 ↗</a></figcaption>
  <details><summary>All four measurements</summary>
   <table class="numbers"><thead><tr><th>Base</th><th>Per layer</th><th>R²</th><th>95% interval</th></tr></thead>
   <tbody><tr><td>0</td><td>264</td><td>0.423</td><td>[0.419, 0.427]</td></tr>
@@ -128,30 +178,83 @@ footer{margin-top:4.2em;border-top:1px solid var(--rule);border-bottom:0;padding
   <tr><td>864</td><td>216</td><td>0.190</td><td>[0.187, 0.193]</td></tr></tbody></table>
  </details>
 </figure>
-<div class="prose">
-<p>The first allocation does most of the work on this measure. Increasing the Base from 0 to 288 takes R² from 0.423 to 0.216. Tripling that Base to 864 takes it only another 0.026 lower. A designer chasing the lowest R² could spend a lot of shared capacity for a very small change.</p>
-<p>The probe is consistent with the Stage using less capacity to repeat token-dependent matching patterns. It cannot establish that all remaining variation represents useful context. The query still carries context, and the Base and Stage can encode overlapping information. To decide whether an allocation helps, we need a task-level test.</p>
-<h2>Take the loops away</h2>
-<p>Repeated passes provide many chances to reuse a cache. Would the idea survive in a conventional Transformer? We trained single-pass models of about 450M parameters on 10B tokens. At each cache budget we compared TALA with Multi-head Latent Attention (MLA).</p>
-<table class="numbers">
- <caption>Six-task RULER-NIAH mean (%)</caption>
- <thead><tr><th>KV compression</th><th>MLA</th><th>TALA</th><th>Δ points</th></tr></thead>
- <tbody>
-  <tr><th>7.89×</th><td>56.94</td><td>71.70</td><td>+14.76</td></tr>
-  <tr><th>15.64×</th><td>60.65</td><td>71.38</td><td>+10.73</td></tr>
-  <tr><th>32.85×</th><td>36.77</td><td>52.00</td><td>+15.23</td></tr>
- </tbody>
-</table>
-<div class="note">Compression relative to multi-head attention. Each pair has equal KV capacity. Training FLOPs differ. <a href="https://arxiv.org/html/2611.39694v2#S4.T4">Table 4 ↗</a></div>
-<p>At 32.85× compression, TALA retained a 15.23-point lead over the matched MLA run. Its absolute score still fell from 71.70 at the largest budget to 52.00 at the smallest. The result supports sharing under tight memory constraints. A larger cache can still matter a great deal.</p>
-<p>At 7.89× compression we can make a closer comparison. CLLA-2 already shares a latent across pairs of layers and scores 58.80. TALA scores 71.70. The two differ in sharing span, the source of the shared vector and the per-layer path. This comparison leaves the contribution of each choice open.</p>
-<h2>A smaller cache can still be slower</h2>
-<p>The storage equation counts entries. A GPU also pays for reading them, projecting them and moving intermediate results. In our separate 450M looped benchmark on one A100, TALA used 0.106 GiB of KV cache per request and decoded at 16.53 ms per token. The narrow LT-MLA baseline used 0.105 GiB and took 15.06 ms per token. It also achieved higher peak batched throughput. Against wide LT-MLA, TALA used about a quarter of the cache and decoded faster, at 16.53 versus 18.42 ms per token.</p>
-<p>The right test depends on the bottleneck. For a memory-limited model, hold total cache capacity fixed and vary the shared fraction. For a serving system, measure latency and throughput at the target batch size as well. An allocation that wins on retrieval can lose on tokens per second.</p>
-<p class="note">The inference measurements used BF16, a 3,968-token prompt and 128 decoding steps. <a href="https://arxiv.org/html/2611.39694v2#A5.T24">Table 24 ↗</a></p>
-<h2>What should we test next?</h2>
-<p>The “plane” example suggests a more specific test. Can a single shared representation help with exact token retrieval while preserving the ability to tell two senses of the same token apart? Hold the readout, cache size and training budget fixed. Vary where the shared vector comes from, then compare exact matches with distractors that repeat the right word in the wrong context. That would help separate the value of sharing from the value of anchoring the shared vector to token identity.</p>
-</div>
+<figure class="paper" id="fig-7"><a class="zoom" href="tala-matching.png" aria-label="Enlarge Figure 7"><img width="2012" height="1016" src="tala-matching.png" alt="Layer and recursion diagnostics, including the decline in Stage token-predictable score variance from 0.352 to 0.162." loading="lazy" decoding="async"></a>
+<figcaption><b><a href="https://arxiv.org/html/2611.39694v2#S4.F7">Figure 7</a></b> &nbsp; Panels a and b analyze looped models. Panels c and d isolate the single-pass allocation experiment. Compare the darker bars in panel d to check whether the predictable component shrinks in absolute terms.</figcaption></figure>
+<figure class="data" id="probe-data"><div class="scroll" role="region" aria-label="Token identity and content matching" tabindex="0"><table class="numbers"><caption>Token identity and content matching</caption>
+<thead><tr><th scope="col">Base / Stage</th><th scope="col">R²</th><th scope="col">95% interval</th><th scope="col">Prototype var.</th><th scope="col">Residual var.</th><th scope="col">Shuffled R²</th></tr></thead><tbody>
+<tr><th scope="row">0 / 264</th><td>0.423</td><td>[0.419, 0.427]</td><td>0.352</td><td>0.468</td><td>−0.403</td></tr>
+<tr><th scope="row">288 / 248</th><td>0.216</td><td>[0.212, 0.219]</td><td>0.195</td><td>0.634</td><td>−0.235</td></tr>
+<tr><th scope="row">576 / 232</th><td>0.192</td><td>[0.189, 0.195]</td><td>0.175</td><td>0.649</td><td>−0.204</td></tr>
+<tr class="our"><th scope="row">864 / 216</th><td>0.190</td><td>[0.187, 0.193]</td><td>0.162</td><td>0.602</td><td>−0.211</td></tr>
+</tbody></table></div><figcaption><a href="https://arxiv.org/html/2611.39694v2#A4.T23">Table 23</a> · Document bootstrap on frozen checkpoints. The shuffled control permutes token identities within frequency groups. Prototype and residual scores can be correlated, so their variances need not add to the total.</figcaption></figure>
+<div class="prose"><p>We used 215 calibration and 843 test documents. Requiring at least 32 calibration occurrences left 685 eligible token IDs. We scored 1,955 fixed queries with up to 256 valid sources each. The aggregate draws on 492 documents. The intervals measure sampling uncertainty over documents for a given checkpoint. They do not capture training-seed variability.</p></div>
+<div class="prose"><p>The first 288 shared dimensions account for most of the drop in R². A lower R² could arise simply because unrelated variation grew. Here the absolute variance of prototype scores also falls, from 0.352 to 0.162. Frequency-matched shuffled identities do worse than predicting the centered mean. Taken together, those observations support the idea that the Stage repeats less token-specific matching.</p></div>
+<div class="prose"><p>There is a useful limit to this interpretation. R² barely moves between the last two settings, yet retrieval changes by more than five points. The probe measures a property of key matching. It cannot tell us whether the residual signal is useful, how much the value path contributes, or which configuration to deploy.</p></div>
+<div class="prose"><h2 id="single-pass">How much of the result survives without loops?</h2></div>
+<div class="prose"><p>A per-layer MLA baseline might lose because it cannot share a representation at all. Cross-Layer Latent Attention with groups of two (CLLA-2) is a more demanding comparison. We also included a dense attention reference and two smaller cache budgets.</p></div>
+<figure class="data" id="nonloop-data"><div class="scroll" role="region" aria-label="Single-pass Transformers trained on 10B tokens" tabindex="0"><table class="numbers"><caption>Single-pass Transformers trained on 10B tokens</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">KV reduction</th><th scope="col">FLOPs (10¹⁹)</th><th scope="col">NLL ↓</th><th scope="col">CS9 ↑</th><th scope="col">NIAH6 ↑</th></tr></thead><tbody>
+<tr><th scope="row">MHA</th><td>1.00×</td><td>2.98</td><td>2.672</td><td>45.26</td><td>58.97</td></tr>
+<tr><th scope="row">MLA</th><td>7.89×</td><td>2.79</td><td>2.699</td><td>45.21</td><td>56.94</td></tr>
+<tr><th scope="row">CLLA-2</th><td>7.89×</td><td>2.86</td><td>2.678</td><td>45.47</td><td>58.80</td></tr>
+<tr class="our"><th scope="row">TALA</th><td>7.89×</td><td>2.99</td><td>2.654</td><td>46.87</td><td>71.70</td></tr>
+<tr><th scope="row">MLA</th><td>15.64×</td><td>2.73</td><td>2.709</td><td>44.45</td><td>60.65</td></tr>
+<tr class="our"><th scope="row">TALA</th><td>15.64×</td><td>2.83</td><td>2.673</td><td>46.03</td><td>71.38</td></tr>
+<tr><th scope="row">MLA</th><td>32.85×</td><td>2.71</td><td>2.749</td><td>42.80</td><td>36.77</td></tr>
+<tr class="our"><th scope="row">TALA</th><td>32.85×</td><td>2.74</td><td>2.709</td><td>44.40</td><td>52.00</td></tr>
+</tbody></table></div><figcaption>Selected rows from <a href="https://arxiv.org/html/2611.39694v2#S4.T4">Table 4</a> · Each compression ratio uses MHA as the reference. Within a tier, cache capacity is matched. Training compute and parameter counts vary.</figcaption></figure>
+<div class="prose"><p>At 7.89×, TALA gains 14.76 retrieval points over MLA and 12.90 over CLLA-2. Relative to MLA, the TALA run used about 7% more training FLOPs. Relative to dense MHA, the training costs are very close. CLLA-2 changes the span, writer and availability of a private contextual path, so the comparison cannot isolate token anchoring alone.</p></div>
+<div class="prose"><p>At 32.85×, TALA still leads same-cache MLA by 15.23 retrieval points. It also loses 19.70 points relative to its own 7.89× configuration. With four times the tight cache, a wider MLA scores 54.06 and reaches 2.694 NLL, ahead of the tight TALA on both measures (<a href="https://arxiv.org/html/2611.39694v2#A3.T16">Table 16</a>). The cache constraint changes the outcome.</p></div>
+<figure class="paper" id="fig-10"><a class="zoom" href="tala-single.png" aria-label="Enlarge Figure 10"><img width="2012" height="1952" src="tala-single.png" alt="Six training plots for single-pass models, grouped by independent attention, grouped queries, sharing, tight caches and token tables." loading="lazy" decoding="async"></a>
+<figcaption><b><a href="https://arxiv.org/html/2611.39694v2#A3.F10">Figure 10</a></b> &nbsp; Single-pass training NLL against cumulative FLOPs. The arrows compare selected training-loss targets. Use the table above for final held-out quality.</figcaption></figure>
+<div class="prose"><h3>A second test for the value path</h3></div>
+<div class="prose"><p>We also split the global Base into separate key and value latents. Holding total Base width at 864, Stage width at 216 and training compute at 28.851 × 10¹⁸ FLOPs, changing the key/value allocation from 432/432 to 288/576 raised NIAH6 from 65.48 to 72.41. NLL barely moved (2.659 to 2.658) and CS9 fell from 46.46 to 46.23. The <a href="https://arxiv.org/html/2611.39694v2#A3.T16">split-Base ablation</a> gives a concrete reason to measure the value path alongside key diagnostics.</p></div>
+<div class="prose"><h2 id="scaling">What does “46.7% fewer FLOPs” measure?</h2></div>
+<div class="prose"><p>We returned to looped models and trained a pair with 26 physical layers, four passes and a hidden width of 1,664. Both followed a warmup–stable–decay schedule on FineWeb-Edu. The smaller model has 1.16B parameters and a width-240 MLA latent. TALA has 1.25B parameters and Base / Stage widths of 1,024 / 256. Their KV costs are within 1%.</p></div>
+<figure class="paper" id="fig-9"><a class="zoom" href="tala-training.png" aria-label="Enlarge Figure 9"><img width="2012" height="788" src="tala-training.png" alt="Two 100B-token loss curves plotted against tokens and FLOPs. TALA first reaches smoothed training NLL 2.41 earlier." loading="lazy" decoding="async"></a>
+<figcaption><b><a href="https://arxiv.org/html/2611.39694v2#A2.F9">Figure 9</a></b> &nbsp; The horizontal arrow compares the first crossings of 2.41 during the stable phase. The dots marking decay onset occur at different cumulative compute budgets.</figcaption></figure>
+<div class="prose"><p>For a <strong>fixed training-loss target</strong>, we linearly interpolated the first crossing of 2.41 on each smoothed training curve. TALA reached it at about 40.6B tokens and LT-MLA at 82.0B. Accounting for each run’s FLOPs per token gives the reported 46.7% reduction. Using the rounded figures, 1 − (40.6 × 3.08) / (82.0 × 2.86) ≈ 46.7%. The number depends on the target and the smoothing protocol.</p></div>
+<div class="prose"><p>For a <strong>fixed 100B tokens</strong>, TALA used about 7.7% more training FLOPs. The final validation loss was 0.027 lower on the same held-out FineWeb-Edu sequences, totaling approximately 100M tokens. The nearly tied zero-shot results and the larger few-shot differences are worth reading separately.</p></div>
+<figure class="data" id="scale-data"><div class="scroll" role="region" aria-label="Final checkpoints at 100B pretraining tokens" tabindex="0"><table class="numbers"><caption>Final checkpoints at 100B pretraining tokens</caption>
+<thead><tr><th scope="col">Metric</th><th scope="col">LT-MLA</th><th scope="col">TALA</th></tr></thead><tbody>
+<tr><th scope="row">KV (KiB/token)</th><td>55.25</td><td>55.63</td></tr>
+<tr><th scope="row">Training FLOPs</th><td>2.86 × 10²¹</td><td>3.08 × 10²¹</td></tr>
+<tr class="our"><th scope="row">Validation NLL ↓</th><td>2.245</td><td>2.218</td></tr>
+<tr><th scope="row">CS9 · 0-shot (%)</th><td>59.45</td><td>59.49</td></tr>
+<tr><th scope="row">CS9 · 1-shot (%)</th><td>60.32</td><td>61.82</td></tr>
+<tr><th scope="row">CS9 · 5-shot (%)</th><td>60.98</td><td>62.56</td></tr>
+<tr class="our"><th scope="row">RULER-13 · after SFT (%)</th><td>63.22</td><td>68.93</td></tr>
+</tbody></table></div><figcaption><a href="https://arxiv.org/html/2611.39694v2#S4.T3">Table 3</a> and <a href="https://arxiv.org/html/2611.39694v2#A2.T13">Table 13</a> · CS9 uses pretrained checkpoints. RULER-13 uses the corresponding instruction-tuned checkpoints.</figcaption></figure>
+<div class="prose"><p>Before the full RULER evaluation, both models received the same short-conversation UltraChat tuning for 100M processed positions, with supervision only on assistant responses. We evaluated 500 paired instances per task with greedy decoding at 4,096 tokens. The 5.71-point gap describes that post-tuning protocol. The earlier NIAH6 comparison used six tasks on different models. Scores from the two tables answer different questions.</p></div>
+<div class="prose"><h2 id="serving">How much does a saved byte buy on an A100?</h2></div>
+<div class="prose"><p>A latent can be cheap to store and expensive to read. Reconstructing content from a wide shared Base still involves computation. To see how much this matters, we benchmarked a separate set of roughly 450M-scale looped models in BF16 on one 80 GB A100, with a 3,968-token prompt and 128 decode steps.</p></div>
+<figure class="data" id="latency-data"><div class="scroll" role="region" aria-label="Measured inference on one A100" tabindex="0"><table class="numbers"><caption>Measured inference on one A100</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">KV (GiB)</th><th scope="col">Prefill (ms)</th><th scope="col">ms/token ↓</th><th scope="col">Max batch</th><th scope="col">Peak tok/s ↑</th></tr></thead><tbody>
+<tr><th scope="row">Vanilla LT</th><td>1.898</td><td>182.00</td><td>27.07</td><td>35</td><td>452.72</td></tr>
+<tr><th scope="row">LT-MLA</th><td>0.105</td><td>149.11</td><td>15.06</td><td>624</td><td>4,941.23</td></tr>
+<tr><th scope="row">LT-MLA wide</th><td>0.422</td><td>171.63</td><td>18.42</td><td>152</td><td>1,075.55</td></tr>
+<tr class="our"><th scope="row">TALA</th><td>0.106</td><td>168.49</td><td>16.53</td><td>640</td><td>1,378.64</td></tr>
+</tbody></table></div><figcaption>Selected rows from <a href="https://arxiv.org/html/2611.39694v2#A5.T24">Table 24</a> · Eager prefill and CUDA Graph decoding. KV includes allocated padding and metadata. Latencies are single-request measurements. Batched throughput excludes prefill. Peak throughput and largest validated batch were found independently under a 70 GiB budget.</figcaption></figure>
+<div class="prose"><p>Against wide LT-MLA, TALA uses about one quarter of the allocated cache and reduces single-request decode latency by 10.3%. Against narrow LT-MLA, cache use is very close and TALA takes 1.47 ms longer per token. The narrow model also reaches about 3.6 times the peak batched throughput. Fitting more simultaneous sequences does not guarantee processing more tokens per second.</p></div>
+<div class="prose"><h2 id="test">A test that could change our interpretation</h2></div>
+<div class="prose"><p>Return to the two occurrences of “plane.” In a retrieval task, vary the number of distractors that repeat the correct token in the wrong context. Compare that curve with a control using equally frequent, distinct tokens. Cross this manipulation with two Base writers, one using the embedding and one using a contextual hidden state. Keep the sharing span, total cache, readout widths and training FLOPs fixed and repeat across seeds.</p></div>
+<div class="prose"><p>At evaluation, separately measure the content-logit margin between identical-ID positions and between distinct IDs. The cancellation argument predicts no direct Base contribution to the first margin at fixed query. If the shared Base mostly helps identify candidate words, its benefit should shrink as more distractors share the same ID. If gains persist, the next place to look is how training changes queries, Stage representations and values. We have yet to test this prediction.</p></div>
+<div class="prose"><h3>Reproduce the memory calculation</h3></div>
+<div class="prose"><pre><code>def kv_bytes(layers, passes, group, base, stage, pos, tokens=1):
+    assert group &gt; 0 and layers % group == 0
+    shared = (layers // group) * base
+    local = layers * passes * stage
+    return 2 * tokens * (shared + local + layers * pos)
+
+assert kv_bytes(12, 4, 1, 448, 112, 32) == 22272
+assert kv_bytes(12, 4, 12, 448, 112, 32) == 12416
+for b, s in [(0, 264), (288, 248), (576, 232), (864, 216)]:
+    assert kv_bytes(18, 1, 18, b, s, 32) == 10656
+print(kv_bytes(26, 4, 26, 1024, 256, 32, 4096) / 2**20)</code></pre></div>
+<div class="prose"><p>The last line prints 222.5 MiB. This calculation covers persistent BF16 states in the full-history design. It excludes weights, temporary buffers, padding and allocator overhead.</p></div>
+<div class="prose"><p><a href="https://ddshif.github.io/TALA/tala-experiments.csv">Download the tabulated measurements</a> · <a href="https://arxiv.org/html/2611.39694v2">Read the paper</a> · <a href="https://github.com/ddshif/TALA/blob/main/docs/pretraining.md">Inspect the training configurations</a> · <a href="https://huggingface.co/collections/zdh2026/tala-research-models">Get the checkpoints</a></p></div>
+<p class="smallprint">The figures are reproduced from Zheng et al., <em>Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents</em>, arXiv:2611.39694v2. The tables select and rearrange published measurements. This article was prepared with AI assistance using the authors’ paper and data.</p>
+<p class="smallprint"><a href="https://x.com/intent/tweet?text=One%20shared%20vector%20per%20token%2C%20written%20before%20layer%201.%20In%20our%2012-layer%2C%204-pass%20ablation%2C%20going%20from%2012%20Bases%20to%20one%20cut%20KV%20storage%20by%2044%25%20and%20lowered%20validation%20NLL%20from%202.982%20to%202.941.%0A%0AWhat%20still%20needs%20to%20be%20written%20at%20every%20layer%3F&amp;url=https%3A%2F%2Fddshif.github.io%2FTALA%2Fwhat-should-transformers-share.html" rel="noopener noreferrer" target="_blank">Share on X ↗</a> &nbsp; · &nbsp; <a href="#readout">Back to the equations ↑</a></p>
 </article>
 </main>
 <footer><a href="./#non-loop">← Non-loop results</a><a href="https://arxiv.org/html/2611.39694v2">Full paper ↗</a><a href="https://github.com/ddshif/TALA">Implementation ↗</a></footer>
@@ -169,6 +272,10 @@ footer{margin-top:4.2em;border-top:1px solid var(--rule);border-bottom:0;padding
   field('btext').textContent=Number(b)?'1 Base × '+b:'No shared Base';
   field('stext').textContent=Number(b)?'18 Stages × '+s:'18 local latents × '+s;
   field('value').textContent=r;
+  const data=document.querySelectorAll('#allocations tbody tr')[i].cells;
+  field('loss').textContent=data[3].textContent;
+  field('cs').textContent=data[4].textContent+'%';
+  field('ret').textContent=data[5].textContent+'%';
   field('label').replaceChildren(document.createTextNode((Number(b)?'Stage':'Full')+'-key R² from token prototypes'),document.createElement('br'),document.createTextNode('95% bootstrap interval '+ci));
  }
  buttons.forEach((button,i)=>button.addEventListener('click',()=>show(i)));

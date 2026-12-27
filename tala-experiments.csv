@@ -1,0 +1,135 @@
+﻿experiment,setting,metric,value,source
+span-data,1,Bases,12,https://arxiv.org/html/2611.39694v2#A1.T6
+span-data,1,Params (M),157,https://arxiv.org/html/2611.39694v2#A1.T6
+span-data,1,Bytes/token,22272,https://arxiv.org/html/2611.39694v2#A1.T6
+span-data,1,NLL ↓,2.982,https://arxiv.org/html/2611.39694v2#A1.T6
+span-data,2,Bases,6,https://arxiv.org/html/2611.39694v2#A1.T6
+span-data,2,Params (M),155,https://arxiv.org/html/2611.39694v2#A1.T6
+span-data,2,Bytes/token,16896,https://arxiv.org/html/2611.39694v2#A1.T6
+span-data,2,NLL ↓,2.954,https://arxiv.org/html/2611.39694v2#A1.T6
+span-data,4,Bases,3,https://arxiv.org/html/2611.39694v2#A1.T6
+span-data,4,Params (M),154,https://arxiv.org/html/2611.39694v2#A1.T6
+span-data,4,Bytes/token,14208,https://arxiv.org/html/2611.39694v2#A1.T6
+span-data,4,NLL ↓,2.950,https://arxiv.org/html/2611.39694v2#A1.T6
+span-data,6,Bases,2,https://arxiv.org/html/2611.39694v2#A1.T6
+span-data,6,Params (M),154,https://arxiv.org/html/2611.39694v2#A1.T6
+span-data,6,Bytes/token,13312,https://arxiv.org/html/2611.39694v2#A1.T6
+span-data,6,NLL ↓,2.943,https://arxiv.org/html/2611.39694v2#A1.T6
+span-data,12,Bases,1,https://arxiv.org/html/2611.39694v2#A1.T6
+span-data,12,Params (M),153,https://arxiv.org/html/2611.39694v2#A1.T6
+span-data,12,Bytes/token,12416,https://arxiv.org/html/2611.39694v2#A1.T6
+span-data,12,NLL ↓,2.941,https://arxiv.org/html/2611.39694v2#A1.T6
+allocations,0 / 264,Params (M),421.4,https://arxiv.org/html/2611.39694v2#A3.T16
+allocations,0 / 264,FLOPs (10¹⁸),27.896,https://arxiv.org/html/2611.39694v2#A3.T16
+allocations,0 / 264,NLL ↓,2.699,https://arxiv.org/html/2611.39694v2#A3.T16
+allocations,0 / 264,CS9 ↑,45.21,https://arxiv.org/html/2611.39694v2#A3.T16
+allocations,0 / 264,NIAH6 ↑,56.94,https://arxiv.org/html/2611.39694v2#A3.T16
+allocations,288 / 248,Params (M),432.7,https://arxiv.org/html/2611.39694v2#A3.T16
+allocations,288 / 248,FLOPs (10¹⁸),28.572,https://arxiv.org/html/2611.39694v2#A3.T16
+allocations,288 / 248,NLL ↓,2.666,https://arxiv.org/html/2611.39694v2#A3.T16
+allocations,288 / 248,CS9 ↑,45.97,https://arxiv.org/html/2611.39694v2#A3.T16
+allocations,288 / 248,NIAH6 ↑,62.52,https://arxiv.org/html/2611.39694v2#A3.T16
+allocations,576 / 232,Params (M),444.0,https://arxiv.org/html/2611.39694v2#A3.T16
+allocations,576 / 232,FLOPs (10¹⁸),29.249,https://arxiv.org/html/2611.39694v2#A3.T16
+allocations,576 / 232,NLL ↓,2.657,https://arxiv.org/html/2611.39694v2#A3.T16
+allocations,576 / 232,CS9 ↑,46.55,https://arxiv.org/html/2611.39694v2#A3.T16
+allocations,576 / 232,NIAH6 ↑,76.97,https://arxiv.org/html/2611.39694v2#A3.T16
+allocations,864 / 216,Params (M),455.2,https://arxiv.org/html/2611.39694v2#A3.T16
+allocations,864 / 216,FLOPs (10¹⁸),29.926,https://arxiv.org/html/2611.39694v2#A3.T16
+allocations,864 / 216,NLL ↓,2.654,https://arxiv.org/html/2611.39694v2#A3.T16
+allocations,864 / 216,CS9 ↑,46.87,https://arxiv.org/html/2611.39694v2#A3.T16
+allocations,864 / 216,NIAH6 ↑,71.70,https://arxiv.org/html/2611.39694v2#A3.T16
+probe-data,0 / 264,R²,0.423,https://arxiv.org/html/2611.39694v2#A4.T23
+probe-data,0 / 264,95% interval,"[0.419, 0.427]",https://arxiv.org/html/2611.39694v2#A4.T23
+probe-data,0 / 264,Prototype var.,0.352,https://arxiv.org/html/2611.39694v2#A4.T23
+probe-data,0 / 264,Residual var.,0.468,https://arxiv.org/html/2611.39694v2#A4.T23
+probe-data,0 / 264,Shuffled R²,-0.403,https://arxiv.org/html/2611.39694v2#A4.T23
+probe-data,288 / 248,R²,0.216,https://arxiv.org/html/2611.39694v2#A4.T23
+probe-data,288 / 248,95% interval,"[0.212, 0.219]",https://arxiv.org/html/2611.39694v2#A4.T23
+probe-data,288 / 248,Prototype var.,0.195,https://arxiv.org/html/2611.39694v2#A4.T23
+probe-data,288 / 248,Residual var.,0.634,https://arxiv.org/html/2611.39694v2#A4.T23
+probe-data,288 / 248,Shuffled R²,-0.235,https://arxiv.org/html/2611.39694v2#A4.T23
+probe-data,576 / 232,R²,0.192,https://arxiv.org/html/2611.39694v2#A4.T23
+probe-data,576 / 232,95% interval,"[0.189, 0.195]",https://arxiv.org/html/2611.39694v2#A4.T23
+probe-data,576 / 232,Prototype var.,0.175,https://arxiv.org/html/2611.39694v2#A4.T23
+probe-data,576 / 232,Residual var.,0.649,https://arxiv.org/html/2611.39694v2#A4.T23
+probe-data,576 / 232,Shuffled R²,-0.204,https://arxiv.org/html/2611.39694v2#A4.T23
+probe-data,864 / 216,R²,0.190,https://arxiv.org/html/2611.39694v2#A4.T23
+probe-data,864 / 216,95% interval,"[0.187, 0.193]",https://arxiv.org/html/2611.39694v2#A4.T23
+probe-data,864 / 216,Prototype var.,0.162,https://arxiv.org/html/2611.39694v2#A4.T23
+probe-data,864 / 216,Residual var.,0.602,https://arxiv.org/html/2611.39694v2#A4.T23
+probe-data,864 / 216,Shuffled R²,-0.211,https://arxiv.org/html/2611.39694v2#A4.T23
+nonloop-data,MHA 1.00×,KV reduction,1.00×,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,MHA 1.00×,FLOPs (10¹⁹),2.98,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,MHA 1.00×,NLL ↓,2.672,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,MHA 1.00×,CS9 ↑,45.26,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,MHA 1.00×,NIAH6 ↑,58.97,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,MLA 7.89×,KV reduction,7.89×,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,MLA 7.89×,FLOPs (10¹⁹),2.79,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,MLA 7.89×,NLL ↓,2.699,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,MLA 7.89×,CS9 ↑,45.21,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,MLA 7.89×,NIAH6 ↑,56.94,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,CLLA-2 7.89×,KV reduction,7.89×,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,CLLA-2 7.89×,FLOPs (10¹⁹),2.86,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,CLLA-2 7.89×,NLL ↓,2.678,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,CLLA-2 7.89×,CS9 ↑,45.47,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,CLLA-2 7.89×,NIAH6 ↑,58.80,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,TALA 7.89×,KV reduction,7.89×,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,TALA 7.89×,FLOPs (10¹⁹),2.99,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,TALA 7.89×,NLL ↓,2.654,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,TALA 7.89×,CS9 ↑,46.87,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,TALA 7.89×,NIAH6 ↑,71.70,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,MLA 15.64×,KV reduction,15.64×,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,MLA 15.64×,FLOPs (10¹⁹),2.73,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,MLA 15.64×,NLL ↓,2.709,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,MLA 15.64×,CS9 ↑,44.45,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,MLA 15.64×,NIAH6 ↑,60.65,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,TALA 15.64×,KV reduction,15.64×,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,TALA 15.64×,FLOPs (10¹⁹),2.83,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,TALA 15.64×,NLL ↓,2.673,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,TALA 15.64×,CS9 ↑,46.03,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,TALA 15.64×,NIAH6 ↑,71.38,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,MLA 32.85×,KV reduction,32.85×,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,MLA 32.85×,FLOPs (10¹⁹),2.71,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,MLA 32.85×,NLL ↓,2.749,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,MLA 32.85×,CS9 ↑,42.80,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,MLA 32.85×,NIAH6 ↑,36.77,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,TALA 32.85×,KV reduction,32.85×,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,TALA 32.85×,FLOPs (10¹⁹),2.74,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,TALA 32.85×,NLL ↓,2.709,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,TALA 32.85×,CS9 ↑,44.40,https://arxiv.org/html/2611.39694v2#S4.T4
+nonloop-data,TALA 32.85×,NIAH6 ↑,52.00,https://arxiv.org/html/2611.39694v2#S4.T4
+scale-data,KV (KiB/token),LT-MLA,55.25,https://arxiv.org/html/2611.39694v2#A2.T13
+scale-data,KV (KiB/token),TALA,55.63,https://arxiv.org/html/2611.39694v2#A2.T13
+scale-data,Training FLOPs,LT-MLA,2.86 × 10²¹,https://arxiv.org/html/2611.39694v2#A2.T13
+scale-data,Training FLOPs,TALA,3.08 × 10²¹,https://arxiv.org/html/2611.39694v2#A2.T13
+scale-data,Validation NLL ↓,LT-MLA,2.245,https://arxiv.org/html/2611.39694v2#S4.T3
+scale-data,Validation NLL ↓,TALA,2.218,https://arxiv.org/html/2611.39694v2#S4.T3
+scale-data,CS9 · 0-shot (%),LT-MLA,59.45,https://arxiv.org/html/2611.39694v2#S4.T3
+scale-data,CS9 · 0-shot (%),TALA,59.49,https://arxiv.org/html/2611.39694v2#S4.T3
+scale-data,CS9 · 1-shot (%),LT-MLA,60.32,https://arxiv.org/html/2611.39694v2#S4.T3
+scale-data,CS9 · 1-shot (%),TALA,61.82,https://arxiv.org/html/2611.39694v2#S4.T3
+scale-data,CS9 · 5-shot (%),LT-MLA,60.98,https://arxiv.org/html/2611.39694v2#S4.T3
+scale-data,CS9 · 5-shot (%),TALA,62.56,https://arxiv.org/html/2611.39694v2#S4.T3
+scale-data,RULER-13 · after SFT (%),LT-MLA,63.22,https://arxiv.org/html/2611.39694v2#S4.T3
+scale-data,RULER-13 · after SFT (%),TALA,68.93,https://arxiv.org/html/2611.39694v2#S4.T3
+latency-data,Vanilla LT,KV (GiB),1.898,https://arxiv.org/html/2611.39694v2#A5.T24
+latency-data,Vanilla LT,Prefill (ms),182.00,https://arxiv.org/html/2611.39694v2#A5.T24
+latency-data,Vanilla LT,ms/token ↓,27.07,https://arxiv.org/html/2611.39694v2#A5.T24
+latency-data,Vanilla LT,Max batch,35,https://arxiv.org/html/2611.39694v2#A5.T24
+latency-data,Vanilla LT,Peak tok/s ↑,452.72,https://arxiv.org/html/2611.39694v2#A5.T24
+latency-data,LT-MLA,KV (GiB),0.105,https://arxiv.org/html/2611.39694v2#A5.T24
+latency-data,LT-MLA,Prefill (ms),149.11,https://arxiv.org/html/2611.39694v2#A5.T24
+latency-data,LT-MLA,ms/token ↓,15.06,https://arxiv.org/html/2611.39694v2#A5.T24
+latency-data,LT-MLA,Max batch,624,https://arxiv.org/html/2611.39694v2#A5.T24
+latency-data,LT-MLA,Peak tok/s ↑,4941.23,https://arxiv.org/html/2611.39694v2#A5.T24
+latency-data,LT-MLA wide,KV (GiB),0.422,https://arxiv.org/html/2611.39694v2#A5.T24
+latency-data,LT-MLA wide,Prefill (ms),171.63,https://arxiv.org/html/2611.39694v2#A5.T24
+latency-data,LT-MLA wide,ms/token ↓,18.42,https://arxiv.org/html/2611.39694v2#A5.T24
+latency-data,LT-MLA wide,Max batch,152,https://arxiv.org/html/2611.39694v2#A5.T24
+latency-data,LT-MLA wide,Peak tok/s ↑,1075.55,https://arxiv.org/html/2611.39694v2#A5.T24
+latency-data,TALA,KV (GiB),0.106,https://arxiv.org/html/2611.39694v2#A5.T24
+latency-data,TALA,Prefill (ms),168.49,https://arxiv.org/html/2611.39694v2#A5.T24
+latency-data,TALA,ms/token ↓,16.53,https://arxiv.org/html/2611.39694v2#A5.T24
+latency-data,TALA,Max batch,640,https://arxiv.org/html/2611.39694v2#A5.T24
+latency-data,TALA,Peak tok/s ↑,1378.64,https://arxiv.org/html/2611.39694v2#A5.T24
