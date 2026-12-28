@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://ddshif.github.io/TALA/what-should-transformers-share.html">Technical blog</a> ·
+  <a href="https://dev.to/ddshif/what-should-transformers-share-across-layers-j21">Technical blog</a> ·
   💡 <a href="#architecture">Method</a> ·
   🤗 <a href="https://huggingface.co/collections/zdh2026/tala-research-models">Models</a> ·
   🚀 <a href="#quick-start">Quick start</a> ·
