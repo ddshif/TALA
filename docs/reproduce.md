@@ -2,6 +2,8 @@
 
 [94 public checkpoints](https://huggingface.co/zdh2026/TALA-All-94-Checkpoints) · [Table and figure index](https://huggingface.co/zdh2026/TALA-All-94-Checkpoints/blob/main/INDEX.md) · [Exact settings](https://huggingface.co/zdh2026/TALA-All-94-Checkpoints/blob/main/SETTINGS.md) · [Paper v2](https://arxiv.org/abs/2611.39694v2)
 
+**[Run TALA in Colab](https://colab.research.google.com/github/ddshif/TALA/blob/main/examples/tala_cpu.ipynb)** · [Read the notebook](https://github.com/ddshif/TALA/blob/main/examples/tala_cpu.ipynb) · [Download the 606 MB model](https://huggingface.co/zdh2026/TALA-All-94-Checkpoints/tree/497d4a8708f0bd603d3b213d9176c0b153b1a14c/ablations/recursion-3b/r02_tala_b384_s096/step-00005722)
+
 Use the same model ID for downloading, generation, scoring and training. If you already have a model directory, follow [step 2](#2-download-or-use-existing-files) and skip the download.
 
 | Goal | Minimum resources | Check for |
@@ -43,11 +45,11 @@ Use `tala-models list --json` for IDs, revisions, aliases and files. All 94 are 
 
 ## 2. Download or use existing files
 
-The first recipe downloads a 144M-parameter LT-MLA control from Figure 6a, about 577 MB. You can change the cache volume before fetching. The download is public.
+The example uses the [152M TALA model](https://huggingface.co/zdh2026/TALA-All-94-Checkpoints/tree/497d4a8708f0bd603d3b213d9176c0b153b1a14c/ablations/recursion-3b/r02_tala_b384_s096/step-00005722) from Figure 6a. Its 12 layers run twice with Base width 384 and Stage width 96. The [144M LT-MLA control](https://huggingface.co/zdh2026/TALA-All-94-Checkpoints/tree/0a914528936f5bbeb00b86fea0787b3ba16cb40e/ablations/recursion-3b/r02_lt_mla_q096/step-00005722) has latent width 96. Both saw about 3B training tokens and use 6 KiB of logical BF16 KV per token. Their downloads are 606 MB and 577 MB respectively. No login is required.
 
 ```bash
 export TALA_HOME="$HOME/.cache/tala"
-ID=r02_lt_mla_q096
+ID=r02_tala_b384_s096
 tala-models fetch "$ID"
 MODEL=$(tala-models path "$ID")
 tala-models check "$ID" --source "$MODEL" --offline
@@ -56,6 +58,18 @@ tala-models check "$ID" --source "$MODEL" --offline
 The first command after setting the ID prints a space estimate. Only `path` downloads files. It prints the verified path to stdout for use in a shell. Look for `"passed": true` and the first greedy IDs `[17, 42, 17, 42]`. The 94-model archive is about 149 GB. You only need the selected folder.
 
 **Already downloaded from Hugging Face?** Set `MODEL=/absolute/path/to/step-...` and `ID` to its matching catalog ID. Use the directory directly containing `model.safetensors`, `release_manifest.json` and `resolved_config.json`, even for a standalone model. Run the last command above. Copy all three together when moving machines. For a Git LFS pointer or digest mismatch, get fresh files with `tala-models path "$ID"`. No downloaded Python files are imported.
+
+### Run the full CPU example
+
+Run the following from the repository root. The script checks the model, scores five held-out next-token targets and replays the second AdamW step from a saved optimizer state.
+
+```bash
+python examples/tala_cpu.py --model "$ID" --source "$MODEL" --offline
+```
+
+Expect `"passed": true` with equal `uninterrupted_sha256` and `resumed_sha256` values. Compare hashes within one run. Different CPU libraries can change floating-point results. The default example uses about 1.9 GB of temporary space beyond the download. Set `TMPDIR` to a larger volume if necessary. Training outputs are removed automatically. The original files remain available. To keep a model, use the training commands in step 5.
+
+For a matched control, run `python examples/tala_cpu.py --model r02_lt_mla_q096`. Both generate `[17, 42, 17, 42]` on the first prompt. For `[11, 47, 222]`, TALA gives `[11, 47, 11, 47]` and LT-MLA gives `[11, 290, 262, 584]`. Verify the three file hashes even if the IDs match. Use the same `dataset_sha256` and target count when comparing results. Five targets test the pipeline only.
 
 ## 3. Run inference
 
@@ -70,7 +84,7 @@ Token IDs work completely offline. Text mode uses GPT-2 tokenizer assets that ma
 import torch
 from tala.release import load_pretrained, generate_reference
 
-model = load_pretrained("r02_lt_mla_q096", offline=True)  # or a local directory
+model = load_pretrained("r02_tala_b384_s096", offline=True)  # or a local directory
 ids = torch.tensor([42, 17, 42])
 print(generate_reference(model, ids, max_new_tokens=4).tolist())
 ```

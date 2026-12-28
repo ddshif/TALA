@@ -16,6 +16,7 @@
   <a href="https://dev.to/ddshif/what-should-transformers-share-across-layers-j21">Technical blog</a> ·
   💡 <a href="#architecture">Method</a> ·
   🤗 <a href="https://huggingface.co/zdh2026/TALA-All-94-Checkpoints">94 checkpoints</a> ·
+  <a href="https://colab.research.google.com/github/ddshif/TALA/blob/main/examples/tala_cpu.ipynb">Run TALA in Colab</a> ·
   <a href="docs/reproduce.md">Reproduce</a> ·
   🚀 <a href="#quick-start">Quick start</a> ·
   🛠️ <a href="#python-api">Code</a> ·
@@ -37,15 +38,25 @@ In our 1.2B looped Transformer, 26 layers run four times. TALA cuts persistent K
 
 ### Run a real model on CPU
 
-From this checkout with Python 3.12, use the Figure 6a control for a small first download (577 MB). No Hugging Face login is required.
+**[Open in Colab](https://colab.research.google.com/github/ddshif/TALA/blob/main/examples/tala_cpu.ipynb)** · [View the notebook](examples/tala_cpu.ipynb) · [Download just this model](https://huggingface.co/zdh2026/TALA-All-94-Checkpoints/tree/497d4a8708f0bd603d3b213d9176c0b153b1a14c/ablations/recursion-3b/r02_tala_b384_s096/step-00005722)
+
+Start with **TALA from Figure 6a**. It has 152M parameters, 12 layers, two loops and about 3B training tokens. The example downloads one **606 MB** checkpoint without a Hugging Face login. From this checkout with Python 3.12, run
 
 ```bash
 python -m pip install -e '.[release]'
-MODEL=$(tala-models path r02_lt_mla_q096)
+python examples/tala_cpu.py
+```
+
+The [script](examples/tala_cpu.py) checks both prompts, scores a held-out sentence and compares two uninterrupted training steps with a restart from step 1. Look for `"resume_matches": true` and `"passed": true`. It removes about 1.9 GB of temporary training files and keeps the original model in the cache.
+
+**Already downloaded it?** Set `MODEL` to the folder with the three release files and skip the first line below. Otherwise that line finds the model in your cache or downloads it once.
+
+```bash
+MODEL=$(tala-models path r02_tala_b384_s096)
 tala-complete "$MODEL" --offline --ids 42 17 42 --max-new-tokens 4
 ```
 
-Expect `[17, 42, 17, 42]`. If you have already downloaded the three model files, set `MODEL` to their directory and skip the download.
+Expect `[17, 42, 17, 42]`. Run the full offline example with `python examples/tala_cpu.py --source "$MODEL" --offline`. For the [577 MB LT-MLA control](https://huggingface.co/zdh2026/TALA-All-94-Checkpoints/tree/0a914528936f5bbeb00b86fea0787b3ba16cb40e/ablations/recursion-3b/r02_lt_mla_q096/step-00005722), use `--model r02_lt_mla_q096` with its own files.
 
 | I want to… | Run |
 | --- | --- |

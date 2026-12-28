@@ -146,3 +146,31 @@ def test_reject_wrong_architecture(source):
     config = load_pretrained(source).config
     with pytest.raises(ValueError, match="configuration differs"):
         warm_start(source, dataclasses.replace(config, context_length=128), "reference", "cpu")
+
+
+def test_cpu_quickstart_local_replay_and_mismatch(source, monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(BASE))
+    from examples import tala_cpu
+
+    meta = json.loads((source / "release_manifest.json").read_text())
+    row = dict(hub.resolve(tala_cpu.DEFAULT), parameters=meta["unique_parameters"],
+               layers=2, recursions=4, expected_batch=None, expected_ids=None,
+               verified_backend="absorbed",
+               files=[_entry(source / name) for name in sorted(hub.CORE)])
+    monkeypatch.setattr(hub, "resolve", lambda name: row)
+    monkeypatch.setattr(hub, "fetch", lambda *a, **kw: pytest.fail("unexpected download"))
+    monkeypatch.setattr(tala_cpu, "TRAIN", [([1, 2, 3], 1), ([3, 4, 5], 1)])
+    monkeypatch.setattr(tala_cpu, "HELD_OUT", [([2, 6, 3, 1], 1)])
+    monkeypatch.setattr(tala_cpu.tempfile, "tempdir", str(tmp_path))
+    report = tala_cpu.run(source=source, offline=True)
+    assert report["targets"] == 3 and report["step"] == 2
+    assert report["passed"] and report["resume_matches"]
+    assert report["resumed_sha256"] == report["uninterrupted_sha256"]
+    assert report["weight_sha256"] != report["resumed_sha256"]
+    assert not list(tmp_path.glob("tala-demo-*"))
+
+    # A different bundle may give the same four tokens. Identity must fail first.
+    row["files"] = [dict(f, sha256="0" * 64) if f["path"] == "model.safetensors" else f
+                    for f in row["files"]]
+    with pytest.raises(ValueError, match="SHA-256 mismatch for model.safetensors"):
+        tala_cpu.run(source=source, offline=True)
