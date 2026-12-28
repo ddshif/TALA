@@ -10,13 +10,14 @@ python -m pip install -e '.[release,dev]'
 OMP_NUM_THREADS=2 python -m pytest -q tests/test_release.py
 ```
 
-To install the pinned v1 source directly, use its HTTPS archive:
+For the original loader and inference benchmark, use this pinned source archive.
+Install the current checkout for [the registry and offline tools](checkpoints.md).
 
 ```bash
-python -m pip install 'tala[release] @ https://codeload.github.com/ddshif/TALA/tar.gz/8ccec13f0fc5fc9d7ef46418dd0a58c7c170d83a'
+python -m pip install 'tala[release] @ https://codeload.github.com/ddshif/TALA/tar.gz/c21d902430ae15808b721544eadce13285ce4851'
 ```
 
-A v1 bundle contains `resolved_config.json`, `model.safetensors` and
+A native bundle contains `resolved_config.json`, `model.safetensors` and
 `release_manifest.json`. The manifest gives file sizes and SHA-256 digests,
 model dimensions, unique parameter count and saved floating-point dtype. The
 loader rebuilds the model from the resolved config and checks the original

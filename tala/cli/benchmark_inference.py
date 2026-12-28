@@ -9,7 +9,7 @@ import numpy as np
 import torch
 
 from tala.inference import Inference,enable_fp32_residual
-from tala.inference_benchmark import measure_request
+from tala.inference_benchmark import check_graph, check_repeats, measure_request
 from tala.inference_grouping import COMPACT_GROUP_STRATEGIES
 from tala.inference_memory_policy import MemoryPolicy
 from tala.release import load_pretrained
@@ -34,6 +34,9 @@ def main():
                           help="choose singleton, contiguous four-request, or prefix-overlap grouping")
     p.add_argument("--steps",type=int,default=128)
     p.add_argument("--repeats",type=int,default=3)
+    p.add_argument("--paper-single", action="store_true",
+                   help="one or two isolated B=1 Table 24 measurements with a parity check")
+    p.add_argument("--check-graph", action="store_true", help="compare eager and captured BF16 before timing")
     p.add_argument("--decode-workspace-mib", type=int,
                    help="set an explicit workspace cap for throughput-budgeted inference")
     p.add_argument("--system-extrapolation",action="store_true")
@@ -42,8 +45,12 @@ def main():
     ids=np.load(args.tokens,allow_pickle=False)
     if ids.ndim!=2 or not ids.size or ids.dtype.kind not in "iu" or not 0<args.steps<ids.shape[1]:
         p.error("expected a nonempty 2D integer array with positive prompt and decode lengths")
-    if args.repeats<3:
-        p.error("use at least three independent timing repeats")
+    try:
+        check_repeats(ids.shape, args.steps, args.mode, args.repeats, args.paper_single)
+    except ValueError as exc:
+        p.error(str(exc))
+    if args.check_graph and args.mode != "graph":
+        p.error("--check-graph requires --mode graph")
     if not torch.cuda.is_available():
         p.error("this benchmark requires a CUDA device")
     policy = MemoryPolicy(strict_requested_backend=True)
@@ -76,6 +83,10 @@ def main():
                       compact_group_strategy=args.compact_group_strategy,
                       prefill_batch_chunk_size=args.prefill_request_chunk,
                       memory_policy=policy)
+    preflight = None
+    if args.check_graph or args.paper_single:
+        preflight = check_graph(decoder, device_ids, args.steps)
+        torch.cuda.empty_cache()
     _,cache=decoder.prefill(device_ids[:,:-args.steps],capacity=ids.shape[1])
     start=ids.shape[1]-args.steps
     for i in range(start,start+min(args.steps,16)):
@@ -88,6 +99,7 @@ def main():
         rows.append(measure_request(decoder,device_ids,steps=args.steps,timing_mode=args.mode))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(dict(
+        graph_check=preflight, cuda=torch.version.cuda, warmup_steps=min(args.steps, 16),
         trained_context=trained_context,context=ids.shape[1],batch=ids.shape[0],backend=args.backend,
         timing_mode=args.mode,gpu=torch.cuda.get_device_name(),torch=str(torch.__version__),
         fp32_logits=model._fp32_logits,static_projection_bytes=decoder.static_projection_bytes,

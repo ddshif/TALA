@@ -14,7 +14,8 @@ save_file = pytest.importorskip("safetensors.torch").save_file
 
 @pytest.mark.parametrize(
     ("variant", "paper_version"),
-    [("tala", 1), ("tala", 2), ("lt_mla", 1), ("nonloop_tala", 1), ("nonloop_mla", 1)],
+    [("tala", 1), ("tala", 2), ("lt_mla", 1), ("nonloop_tala", 1), ("nonloop_mla", 1),
+     ("shared_table_mla", 2), ("direct_embedding_mla", 2)],
 )
 def test_release_roundtrip(tmp_path, variant, paper_version):
     common = {
@@ -30,13 +31,20 @@ def test_release_roundtrip(tmp_path, variant, paper_version):
     else:
         architecture = ({"mode": "gall_mla", "base_rank": 16, "stage_rank": 8}
                         if variant == "nonloop_tala" else {"mode": "mla", "rank": 16})
+        if variant == "shared_table_mla":
+            architecture = {"mode": variant, "base_rank": 16, "stage_rank": 8}
+            torch.save({"table": torch.randn(73, 16)}, tmp_path / "TALA_LEARNED_TABLE_INITIALIZATION.pt")
+        if variant == "direct_embedding_mla":
+            architecture = {"mode": variant, "stage_rank": 8}
+            torch.save({f"layers.{i}.attention.token_{kind}.weight": torch.randn(32, 32) * 0.01
+                        for i in range(2) for kind in ("k", "v")}, tmp_path / "MLA_DIRECTKV_INITIALIZATION.pt")
         raw = {"model": {
             "vocab_size": 73, "layers": 2, "hidden_size": 32, "heads": 2,
             "head_dim": 16, "positional_dim": 8, "ffn_hidden_size": 64,
             "context_length": 16, "rms_norm_eps": 1e-6, "initializer_std": 0.02,
             "dropout": 0.0,
         }, "architecture": architecture}
-    config, looped = load_model_config(raw, backend="reference")
+    config, looped = load_model_config(raw, backend="reference", initialization_artifact_root=tmp_path)
     original = build_training_model(config, looped).eval()
     config_file = tmp_path / "resolved_config.json"
     config_file.write_text(json.dumps(raw), encoding="utf-8")
@@ -60,6 +68,9 @@ def test_release_roundtrip(tmp_path, variant, paper_version):
         (tmp_path / "release_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
 
     write_manifest()
+    # A release must restore learned states without any training-only initializer.
+    for initializer in tmp_path.glob("*_INITIALIZATION.pt"):
+        initializer.unlink()
     loaded = load_pretrained(tmp_path)
     assert not loaded.training
     for name, tensor in loaded.state_dict().items():

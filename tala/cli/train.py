@@ -17,7 +17,7 @@ if "LOCAL_RANK" in os.environ:
     os.environ["TORCHINDUCTOR_CACHE_DIR"] = f"/tmp/{_cache_key}/inductor"
     os.environ["TRITON_CACHE_DIR"] = f"/tmp/{_cache_key}/triton"
 
-from ..training.runtime import dry_run, train
+from ..training.runtime import dry_run, load_model_config, train, warm_start
 
 
 def _expand(value: str) -> Path:
@@ -35,13 +35,19 @@ def main() -> None:
     parser.add_argument("--micro-batch-size", type=int)
     parser.add_argument("--save-every", type=int, default=100)
     parser.add_argument("--log-every", type=int, default=10)
-    parser.add_argument("--resume", type=Path)
+    start = parser.add_mutually_exclusive_group()
+    start.add_argument("--resume", type=Path, help="restore a trusted full training state")
+    start.add_argument("--init-from", type=Path, help="verified model bundle directory, fresh optimizer and data cursor")
     parser.add_argument("--initialization-artifact-root", type=Path)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--cpu-reference", action="store_true", help="single-process FP32 software tests")
     args = parser.parse_args()
 
     raw = json.loads(args.config.read_text(encoding="utf-8"))
     if args.dry_run:
+        if args.init_from:
+            model_config, _ = load_model_config(raw, backend=args.backend)
+            warm_start(args.init_from, model_config, args.backend, device=None)
         result = dry_run(
             raw,
             backend=args.backend,
@@ -63,9 +69,11 @@ def main() -> None:
         max_steps=args.max_steps,
         global_batch_size=args.global_batch_size,
         micro_batch_size=args.micro_batch_size,
+        cpu_reference=args.cpu_reference,
         save_every=args.save_every,
         log_every=args.log_every,
         resume=args.resume.resolve() if args.resume else None,
+        init_from=args.init_from.resolve() if args.init_from else None,
         initialization_artifact_root=(args.initialization_artifact_root.resolve() if args.initialization_artifact_root else None),
     )
 

@@ -51,8 +51,7 @@ Both evaluation entry points also accept `--release /path/to/model-bundle`
 in place of `--config` and `--checkpoint`. Install the
 [model I/O extra](model_io.md) for this verified safetensors path. The task
 runner can use `--device cpu --backend reference` for a local smoke test.
-Packed-document validation uses the existing CUDA runner and requires the
-prepared data manifest.
+Packed-document validation supports the CPU reference and CUDA paths with a prepared data manifest. See the [two-model runner](reproduce.md#6-rerun-a-paper-comparison).
 
 The adapter uses the same strict left-padded log-likelihood alignment as the
 formal evaluator. Its portable generation path performs full-prefix forward

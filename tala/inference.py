@@ -326,14 +326,21 @@ class Inference:
         self.model = model
         self.config = model.config
         mode = getattr(self.config, "mode", None)
-        nonloop = {"gall_mla": "nonloop_tala", "mla": "nonloop_mla"}
+        from .inference_nonloop import MODES
+        nonloop = {"gall_mla": "nonloop_tala", "mla": "nonloop_mla", "mla_by_layer": "nonloop_mla"}
+        if mode in MODES:
+            nonloop[mode] = "nonloop_reference"
         self.architecture = getattr(self.config, "architecture", nonloop.get(mode))
+        if (self.architecture == "nonloop_reference") != (backend == "reference_kv"):
+            raise ValueError("R=1 controls and ablations require the reference_kv backend")
+        if backend == "reference_kv" and flash_prefill:
+            raise ValueError("reference_kv does not implement Flash prefill")
         self.recursions = getattr(self.config, "recursions", 1)
         sliding = self.architecture in {"tala_swa", "lpt_mla_swa"}
-        if self.architecture not in {"tala", "lt_mla", "lpt_mla", "vanilla_lt",
+        if self.architecture not in {"tala", "lt_mla", "lpt_mla", "vanilla_lt", "nonloop_reference",
                                      "nonloop_tala", "nonloop_mla", "tala_swa", "lpt_mla_swa"}:
             raise ValueError(f"unsupported incremental architecture: {self.architecture}")
-        if backend not in {"expanded", "reconstruct", "absorbed", "absorbed_prepacked", "flash_expanded",
+        if backend not in {"reference_kv", "expanded", "reconstruct", "absorbed", "absorbed_prepacked", "flash_expanded",
                            "efficient_expanded", "triton_absorbed", "triton_fused",
                            "triton_compensated", "triton_batch_split", "token_indexed", "token_hybrid",
                            "flash_latent", "swa_absorbed", "swa_reconstruct", "swa_triton",
@@ -480,6 +487,9 @@ class Inference:
         if self.architecture in {"tala_swa", "lpt_mla_swa"}:
             from .inference_swa import reader
             return reader(self, attention, hidden, cos, sin, cache, current, layer, recursion, prefill)
+        if self.architecture == "nonloop_reference":
+            from .inference_nonloop import reader
+            return reader(attention, hidden, cos, sin, cache, current, layer, prefill)
         if self.architecture in {"nonloop_tala", "nonloop_mla"}:
             return self._nonloop_reader(attention, hidden, cos, sin, cache, current, layer, prefill)
         q = attention._query(hidden, cos, sin)
@@ -741,6 +751,8 @@ class Inference:
             return cache.direct_decoder._execute(ids, cache)
         if ids.ndim != 2 or ids.dtype != torch.long or min(ids.shape) <= 0 or ids.device != self.model.embedding.weight.device:
             raise ValueError("expected nonempty int64 [batch, length] on model device")
+        if ids.device.type == "cpu" and (ids.min() < 0 or ids.max() >= self.config.vocab_size):
+            raise ValueError("token ID outside model vocabulary")
         if not prefill and cache.request_order is not None:
             ids = ids.index_select(0, cache.request_order)
         cache.batch = ids.shape[0]
@@ -797,6 +809,9 @@ class Inference:
                         current["compact_parallel_tables"] = packed
                     else:
                         current["compact_step_tables"] = compact_step_tables(table, cache.token_base, **common)
+        elif self.architecture == "nonloop_reference":
+            from .inference_nonloop import prepare
+            current = prepare(self.model, hidden, ids, cache)
         elif self.architecture == "nonloop_tala":
             base = self.model.base_writer.write(hidden)
             if token_indexed:
@@ -826,6 +841,11 @@ class Inference:
                         tile.add_(block.mlp(block.mlp_in_norm(tile)))
                 else:
                     hidden = hidden + block.mlp(block.mlp_in_norm(hidden))
+                if (getattr(self.config, "mode", None) == "yoco_swa"
+                        and index + 1 == self.config.self_layers):
+                    kv = self.model._global_yoco_kv(hidden, cos, sin)
+                    current["global"] = tuple(cache.append(("global", k), x)
+                                              for k, x in zip(("k", "v"), kv))
             if recursion < self.recursions:
                 hidden = entry + self.model.update_norm(hidden - entry)
         last_hidden = hidden[:, -1]

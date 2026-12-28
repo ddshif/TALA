@@ -8,24 +8,54 @@
   <br>
   <a href="https://arxiv.org/abs/2611.39694"><img src="https://img.shields.io/badge/arXiv-2611.39694-B31B1B?logo=arxiv&amp;logoColor=white" alt="arXiv 2611.39694"></a>
   <a href="https://huggingface.co/papers/2611.39694"><img src="https://img.shields.io/badge/Hugging%20Face-Papers-FFD65A?logo=huggingface&amp;logoColor=FFD65A" alt="Hugging Face Papers"></a>
+  <a href="https://huggingface.co/zdh2026/TALA-All-94-Checkpoints"><img src="https://img.shields.io/badge/Checkpoints-94-ffb000?logo=huggingface&amp;logoColor=FFD65A" alt="94 public checkpoints"></a>
   <a href="https://github.com/ddshif/TALA/stargazers"><img src="https://img.shields.io/github/stars/ddshif/TALA?style=social" alt="GitHub stars"></a>
 </p>
 
 <p align="center">
   <a href="https://dev.to/ddshif/what-should-transformers-share-across-layers-j21">Technical blog</a> ·
   💡 <a href="#architecture">Method</a> ·
-  🤗 <a href="https://huggingface.co/collections/zdh2026/tala-research-models">Models</a> ·
+  🤗 <a href="https://huggingface.co/zdh2026/TALA-All-94-Checkpoints">94 checkpoints</a> ·
+  <a href="docs/reproduce.md">Reproduce</a> ·
   🚀 <a href="#quick-start">Quick start</a> ·
   🛠️ <a href="#python-api">Code</a> ·
   ⚡ <a href="https://ddshif.github.io/TALA/#results">Benchmarks</a> ·
   📜 <a href="#citation-and-license">Citation</a>
 </p>
 
+## [94 public checkpoints](https://huggingface.co/zdh2026/TALA-All-94-Checkpoints) · from 3B to 100B training tokens
+
+**[Find a paper result](https://huggingface.co/zdh2026/TALA-All-94-Checkpoints/blob/main/INDEX.md) · [Compare settings](https://huggingface.co/zdh2026/TALA-All-94-Checkpoints/blob/main/SETTINGS.md) · [Run inference, evaluate or continue training](docs/reproduce.md)**
+
+Download the **1.2B TALA and LT-MLA pair trained on 100B tokens**, their UltraChat SFT checkpoints, 10 looped models at 20B, 36 single-pass models, 20 ablations and 24 gate snapshots. The [index](https://huggingface.co/zdh2026/TALA-All-94-Checkpoints) covers six standalone repositories and 88 archive folders. The scaling sweep is excluded. Unverified B500 weights are omitted.
+
 **Token-Anchored Latent Attention (TALA)** combines cross-layer KV sharing with cross-loop KV compression. Each token contributes one **Base** projected from its embedding. Each layer visit adds a small **Stage** from the current hidden state. Layer-specific projections combine the two, so layers can share a latent while producing distinct keys and values.
 
 In our 1.2B looped Transformer, 26 layers run four times. TALA cuts persistent KV storage from 677.6 to 55.6 KiB per token (**12.2×** vs. vanilla looped attention). The same design works in a [conventional Transformer with a single pass](#non-loop-results).
 
 > 🌐 [Explore the method](https://ddshif.github.io/TALA/#write) with *river bank* and *local bank*. Same token, **same Base**, **different Stages**.
+
+### Run a real model on CPU
+
+From this checkout with Python 3.12, use the Figure 6a control for a small first download (577 MB). No Hugging Face login is required.
+
+```bash
+python -m pip install -e '.[release]'
+MODEL=$(tala-models path r02_lt_mla_q096)
+tala-complete "$MODEL" --offline --ids 42 17 42 --max-new-tokens 4
+```
+
+Expect `[17, 42, 17, 42]`. If you have already downloaded the three model files, set `MODEL` to their directory and skip the download.
+
+| I want to… | Run |
+| --- | --- |
+| Generate text | `tala-complete "$MODEL" --prompt "A river flows" --max-new-tokens 16` |
+| Compare TALA and LT-MLA on my own text | `tala-run score tala --compare lt-mla --text sample.txt` |
+| Continue training and save a new model | `tala-run train "$MODEL" --text sample.txt --steps 2 --scope norms --output runs/demo` |
+| Plan Table 3 after SFT | `tala-paper ruler13` |
+| Check Table 24 on CPU | `tala-models compare table24 --output results/pair` |
+
+[Six steps from download to paper evaluation](docs/reproduce.md) · [Python API](docs/checkpoints.md#use-the-decoder-with-your-embeddings) · [GPU measurements](docs/reproduce_efficiency.md)
 
 <a name="paper-highlights"></a>
 
@@ -111,7 +141,7 @@ Yes. We trained conventional Transformers (about 450M parameters, 10B tokens) wi
 
 The [TALA 1.2B base checkpoint](https://huggingface.co/zdh2026/TALA-1.2B-100B) was pretrained on 100B tokens and uses a 4,096-token context. Its model card provides the weights and loading instructions.
 
-The three 450M checkpoints listed below also use a 4,096-token context. CS9 and NIAH6 are mean percentages over nine zero-shot language benchmarks and six 4K RULER retrieval tasks, respectively.
+The three 450M TALA checkpoints listed below also use a 4,096-token context. CS9 and NIAH6 are mean percentages over nine zero-shot language benchmarks and six 4K RULER retrieval tasks, respectively.
 
 | Model | Recursions | Attention | Validation NLL ↓ | CS9 ↑ | NIAH6 ↑ |
 |---|---:|---|---:|---:|---:|
@@ -120,6 +150,9 @@ The three 450M checkpoints listed below also use a 4,096-token context. CS9 and 
 | [Looped TALA+SWA](https://huggingface.co/zdh2026/TALA-SWA-450M-20B) | 4 | Global history and 64-token local window | 2.505 | 51.91 | 78.01 |
 
 The [paper](https://arxiv.org/abs/2611.39694v1) reports the scores in Tables 2 and 15 and describes the evaluation protocols.
+
+The matching 20B controls are [LT-MLA](https://huggingface.co/zdh2026/LT-MLA-450M-20B)
+and [non-loop MLA](https://huggingface.co/zdh2026/MLA-NonLoop-450M-20B).
 
 ## Why does sharing help?
 
@@ -159,17 +192,17 @@ compiles `torch.nn.attention.flex_attention` on the first step.
 
 ### Run a pretrained model
 
-Install `python -m pip install -e '.[release]'` and download the
-[TALA 1.2B base model bundle](https://huggingface.co/zdh2026/TALA-1.2B-100B/tree/741592cb8b69c2eaf8a0b3fb8dd71d3625a2cf17)
-into a local directory.
-
 ```bash
-tala-complete /path/to/model-bundle --inference-backend absorbed \
-  --prompt 'A river flows through' --max-new-tokens 4
+python -m pip install '.[release]'
+tala-models list
+tala-complete tala --ids 42 17 42 --max-new-tokens 4
 ```
 
-See [Incremental inference](docs/inference.md) for the sliding-window model,
-the Python API, and CUDA backends.
+For the [1.2B base checkpoint](https://huggingface.co/zdh2026/TALA-1.2B-100B/tree/741592cb8b69c2eaf8a0b3fb8dd71d3625a2cf17),
+use `tala-complete tala-1.2b --prompt 'A river flows through' --max-new-tokens 4`.
+The [checkpoint guide](docs/checkpoints.md) covers fixed revisions, aliases,
+offline restoration and evaluation. See [incremental inference](docs/inference.md)
+for the sliding-window model, Python API and CUDA backends.
 
 ### Run a tiny training example
 

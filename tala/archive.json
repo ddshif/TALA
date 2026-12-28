@@ -1,0 +1,4879 @@
+[
+  {
+    "id": "c06_lt_mla_q224",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/compression-3b/c06_lt_mla_q224/step-00005722",
+    "revision": "8c2a843f8117995c4231306de8821c82f09e9628",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 590965376,
+        "sha256": "444b4711fcb30037168874a43b1f602a127f9a6478465ada859ca562dc7b8b2b"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "a2f6566a71f8d3657b5c952d191d4152e4708de3741b5ab10efca173a42c23c0"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 402,
+        "sha256": "e868953a168d3038ca1bb17f79ddcc481e21283c9090cf1059d6116cf3871357"
+      }
+    ],
+    "expected_ids": [
+      17,
+      42,
+      17,
+      42
+    ],
+    "expected_batch": [
+      [
+        17,
+        42,
+        17,
+        42
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "8dd9e3239edc264a6ffc5da8ce8dfe50f6f9135cf60f1349e0c184d3992b84c1",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "c06_tala_b912_s228",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/compression-3b/c06_tala_b912_s228/step-00005722",
+    "revision": "8c2a843f8117995c4231306de8821c82f09e9628",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 661456096,
+        "sha256": "c80e556b4a632b512ddd49ca392084a7f931559c715a926606edf5cdbf893bd1"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "e2019747286e88a747ed804cdc6ae8e40b5f900fcbfaa7deb15c6e75cc21fa37"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 518,
+        "sha256": "b802da58f8ec1a8ff37589150081e221e1a0c0fef60a5e46a8e867365bdff1cd"
+      }
+    ],
+    "expected_ids": [
+      17,
+      25,
+      383,
+      8362
+    ],
+    "expected_batch": [
+      [
+        17,
+        25,
+        383,
+        8362
+      ],
+      [
+        11,
+        290,
+        350,
+        12
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "a463d333f54af6cef0b6db2b74fc9519b5409de5dc0d16589b0cffc6ee11ffea",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "c18_lt_mla_q052",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/compression-3b/c18_lt_mla_q052/step-00005722",
+    "revision": "12e73aa8f9452a253feeea2573bd2cfeeebde5ba",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 571935248,
+        "sha256": "b36d71656d241b0308147e45b2826b5a5f55c5bc22715abc29a0ea3e3cf1ca64"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "5fbf14d3050b5e8d32e3378ec6deec989dd031585d5304d77497e5d2926d4c92"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 401,
+        "sha256": "040af990dbdce488452c2a9d7ede703162d48701bc82fd19f0c01ffa932dc425"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      11
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        11
+      ],
+      [
+        81,
+        11,
+        47,
+        77
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "962ef071b054032466d1be1f967515e853a73c04b18b1fab253700c62d92c9e6",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "c18_tala_b288_s072",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/compression-3b/c18_tala_b288_s072/step-00005722",
+    "revision": "868cb96ce1a99e556b97e156c5423dc96b9110d1",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 596270512,
+        "sha256": "9e48f267f3eae3bcf3f893f8cf569665c745aa7b953811cf0a65572c38bca011"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "46104a9c29de7bece0bb744bddb0bfc754f060f8471620a5db189bab314f2bc6"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 514,
+        "sha256": "885379911b10f3f742d7708ddd19c63903f1192a337e5a81b5803c85ee26876b"
+      }
+    ],
+    "expected_ids": [
+      17,
+      25,
+      383,
+      509
+    ],
+    "expected_batch": [
+      [
+        17,
+        25,
+        383,
+        509
+      ],
+      [
+        11,
+        290,
+        584,
+        16439
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "80b3306b257592965997f454014aec92140585661b07063b78a1f2a798cb7560",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "c24_lt_mla_q032",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/compression-3b/c24_lt_mla_q032/step-00005722",
+    "revision": "7c9f4f472c3639c72a87b3f2812ce8ab03e708b9",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 569722448,
+        "sha256": "dd4851d378b5bab00c4e111cf694227401cccefee87f7a7a3165ac1093c90018"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "6c7c0fc2d3bb8ab902af7dc3d4994a083697d3ec947100bdab79ae1c3f59f876"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 401,
+        "sha256": "27183815322f96ae222ba35563366d9d27338d0fdfd70f3ef415542ddd4f06b7"
+      }
+    ],
+    "expected_ids": [
+      17,
+      42,
+      17,
+      42
+    ],
+    "expected_batch": [
+      [
+        17,
+        42,
+        17,
+        42
+      ],
+      [
+        11,
+        47,
+        17,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "9d2cbc56e1531cb23191856eb33c2aac02acdbcc0a2cb31b779163bddd6146e4",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "c24_tala_b208_s052",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/compression-3b/c24_tala_b208_s052/step-00005722",
+    "revision": "7c9f4f472c3639c72a87b3f2812ce8ab03e708b9",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 587913392,
+        "sha256": "e687484ae3d2000804a8fa441664deb49fe2cd0c8a8919e2c64c5e8b4764fd48"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "90b99c18480a8b4b4c6704abb1cb4725ca07c06036a5b4558b2cf6a1303fbb9b"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 514,
+        "sha256": "b4008ae6394faf1b1f2a694dfe24fe557a04a8d14c36a6dd4ebf3305c5997527"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      2099,
+      286
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        2099,
+        286
+      ],
+      [
+        290,
+        350,
+        13,
+        198
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "8bc7f1765585440fd77de74617cb97715df129062ca2127f59b00ff663341398",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "c30_lt_mla_q020",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/compression-3b/c30_lt_mla_q020/step-00005722",
+    "revision": "6850ffe0199d37b13d2cc0cf913628b95a84e35d",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 568394768,
+        "sha256": "64e4e7304eeaebc87f417a2c75eebf3e90762a7ae6bf2a4ae22fc71ca96e6c9b"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "aaed0076344be7bcee79be85adb1e820e920f4ed66dfc659eec2bc8c919fc08a"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 401,
+        "sha256": "b693cdc6c75e1a4cb97447f103008fcb6e56d9198f6bce753b3d738a15eb8b16"
+      }
+    ],
+    "expected_ids": [
+      16,
+      318,
+      257,
+      649
+    ],
+    "expected_batch": [
+      [
+        16,
+        318,
+        257,
+        649
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "730a59f0cfeeac4a954cbd09256b1a5ce649f21f93edd8bbbb3eae102c97e551",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "c30_tala_b160_s040",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/compression-3b/c30_tala_b160_s040/step-00005722",
+    "revision": "657753964f54411052369036f3d424f639a7d05e",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 582899120,
+        "sha256": "2d1a332c4573274631d09b9277d776fc247913f7f0081b8015c89b09ed5b0c68"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "9cebed99098f256a829e8fdd4e4362ce611700fbecf17fbc301c68e4d0af1c64"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 514,
+        "sha256": "9365d3e11276ebfc55da4081af3048ae0d20c5c87b7ca7bd7ae80baf0207ba53"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      3037
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        3037
+      ],
+      [
+        11,
+        290,
+        350,
+        12
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "7180c64cb92bf25cca2c7cbb976cf08b049e0a182ea495de2eb7dfb7eae6d6bd",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "c36_lt_mla_q012",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/compression-3b/c36_lt_mla_q012/step-00005722",
+    "revision": "1101404ac52ec5966b442fa41ebccbb3dad0d36e",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 567509648,
+        "sha256": "9a8576a12f72b9fd6d4736734b6d826d184d07e1b829fa66e3a0ad9d03d12126"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "6ef488eee810bbc2a32c713ad590feac81a3a3f31ded7cb753ff15f4e2683b93"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 401,
+        "sha256": "9ef833ee4fe0729baa4d80557fab6cf641844930c7c070d46388f2d2a961f949"
+      }
+    ],
+    "expected_ids": [
+      17,
+      13,
+      16,
+      13
+    ],
+    "expected_batch": [
+      [
+        17,
+        13,
+        16,
+        13
+      ],
+      [
+        11,
+        47,
+        11,
+        47
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "8e492b6771b047cb397038dd8c1d09cb80abc257d20f77c57eb668f5fe394e33",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "c36_tala_b128_s032",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/compression-3b/c36_tala_b128_s032/step-00005722",
+    "revision": "ca6db928a932eff7865bab2572bc9fbc882dd185",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 579556272,
+        "sha256": "9bf6f1bfdb0e27913c84e0889687244d9c9ecb8132410f3aee0b9e9233adec48"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "461493a30a8bc26218b8be87b7371aefd957e7873152c42144f2b88657b1652b"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 514,
+        "sha256": "fe08efd351a9621aa320c449b49e089c33d26e3bda5bc266f6660856fe26d899"
+      }
+    ],
+    "expected_ids": [
+      17,
+      318,
+      257,
+      649
+    ],
+    "expected_batch": [
+      [
+        17,
+        318,
+        257,
+        649
+      ],
+      [
+        11,
+        350,
+        13,
+        357
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "56fd8e620e2ba91592073c4f954a08ad5cf57a631f1d721b0ff4ebf2cca797fb",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "r02_lt_mla_q096",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/recursion-3b/r02_lt_mla_q096/step-00005722",
+    "revision": "0a914528936f5bbeb00b86fea0787b3ba16cb40e",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 576803408,
+        "sha256": "318dc44e72b9ab6122f420c7cd59d145e47757f1e80033fcdab6c45fe0c0361e"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "a2554264223351b41a0025ca22fd8110b3f6e918d3caf4416ef3ec12805543fb"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 401,
+        "sha256": "7a1521a2aea366814c01e30b055452472263bee37c782d23ec5b3e58cf4ebfc3"
+      }
+    ],
+    "expected_ids": [
+      17,
+      42,
+      17,
+      42
+    ],
+    "expected_batch": [
+      [
+        17,
+        42,
+        17,
+        42
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "b73cc77a4c38a83209127c939c65a2a544f48970b74c42eaf896567e064661a7",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "r02_tala_b384_s096",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/recursion-3b/r02_tala_b384_s096/step-00005722",
+    "revision": "497d4a8708f0bd603d3b213d9176c0b153b1a14c",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 606299056,
+        "sha256": "557f89f0eee364260b8c89fad023b1f01b8fbd73f2a0af5e85863d50798f5baf"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "6b5ad1ed6ddd96d0d075400677a5e447ef7c360b25850e3e192e5d089b60e6eb"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 498,
+        "sha256": "39b30c0187f06492f6c79a6688c57920e4131232f6d2b2cec54ca327c9b7da9e"
+      }
+    ],
+    "expected_ids": [
+      17,
+      42,
+      17,
+      42
+    ],
+    "expected_batch": [
+      [
+        17,
+        42,
+        17,
+        42
+      ],
+      [
+        11,
+        47,
+        11,
+        47
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "e2042b0d16d954d1d68e8c5bae9aaa7ef238f2fef7beaa40c9a0fe31447063d2",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "r04_lt_mla_q096",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/recursion-3b/r04_lt_mla_q096/step-00005722",
+    "revision": "f30525c855b8d58ce6fef06ad83e545c3d0234b0",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 576803408,
+        "sha256": "998cc6dbb48090a7c65fa127f96285d4587cca460f551ee5216bba3f1d14e6d6"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "5acf7c1b03c38113714d5d8464352ccf587b4b8dab5f8023db9847667f626c8c"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 401,
+        "sha256": "cb7d1b0cde1d0ffe6dcb6d7282ae398bee2e677f21f733b4bbaf39c9c6a5ac04"
+      }
+    ],
+    "expected_ids": [
+      17,
+      25,
+      383,
+      7443
+    ],
+    "expected_batch": [
+      [
+        17,
+        25,
+        383,
+        7443
+      ],
+      [
+        84,
+        11,
+        290,
+        262
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "2ee49873a38f893eea2194be914c686f813bf4b07ac73bf14c25fd79212754ce",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "r04_tala_b448_s112",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/recursion-3b/r04_tala_b448_s112/step-00005722",
+    "revision": "497d4a8708f0bd603d3b213d9176c0b153b1a14c",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 612984800,
+        "sha256": "1e91c717251d14288486c10b5b33b16a53a8e446c095e36a9acab7a087a7a8f9"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "cddaca80f885fd0265a0476697fede59db46280255c50da7818381d3d543163b"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 518,
+        "sha256": "55e6edb841a9d39c04d1a7f68bfd5e0493bffbf301860dbcabd07139714255d5"
+      }
+    ],
+    "expected_ids": [
+      17,
+      42,
+      17,
+      42
+    ],
+    "expected_batch": [
+      [
+        17,
+        42,
+        17,
+        42
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "da0f9a06a3386c59a4933055fe79783a2ed60eb766c22868f97ea771b33da204",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "r08_lt_mla_q096",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/recursion-3b/r08_lt_mla_q096/step-00005722",
+    "revision": "448bf369aadaf5149e0c1e34476b7302056add19",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 576803408,
+        "sha256": "6d47c4e0f639349573e12950e9a518aff0ecbb1ec359d4e7ef4bf9d15e85078e"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "bbed5a93cfbc529a27cc4bb6d990a4963ab697a2f8e77ea07aeea0765546f0a4"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 401,
+        "sha256": "dbdf3ec1c0818bf50cf3992f4b0872d22ce21fd7c0394ae010208f8e464e6fd6"
+      }
+    ],
+    "expected_ids": [
+      17,
+      42,
+      17,
+      42
+    ],
+    "expected_batch": [
+      [
+        17,
+        42,
+        17,
+        42
+      ],
+      [
+        11,
+        350,
+        17,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "2d0037821e56af4dd9d0f4a1add32a33186f1f86ea298d5b962d390c5864d4fd",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "r08_tala_b480_s120",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/recursion-3b/r08_tala_b480_s120/step-00005722",
+    "revision": "497d4a8708f0bd603d3b213d9176c0b153b1a14c",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 616327648,
+        "sha256": "3e4b10e0b670484342ca6d83132830421488d028c5b23dbda4933a5850821033"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "a8421bae86d4573336cccfa8c275f4f1b3f0e969439596f72a6fed5c914f38e1"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 554,
+        "sha256": "6483e4cfed886c7001b6f6754a07b46002b5d29fb0214d800773d63d3ae3d2c5"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      835
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        835
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "c116d5f1ca1db4e961f57fc58c5f0ea62d0ee986128de638280ac8731c07439e",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "g01_tala_b448_s112",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/sharing-3b/g01_tala_b448_s112/step-00005722",
+    "revision": "4ca6ee6d887c1c7b7dc1e66520f92e627ca242b4",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 628145752,
+        "sha256": "81530edc97df203a1d47d86ef4a11e16eaf7b63b2295b578497128336ca414a6"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "0b5c8b7c52a6154682dcc63e004a266c8fe6578838ad5e6b27c3e3601e01164e"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 517,
+        "sha256": "e2ac01bf444523922fec87ce9a96255d93fe17e68159a4ac8f2aaf2dcae1019d"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      290
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        290
+      ],
+      [
+        13,
+        198,
+        12,
+        383
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "a6d87a6f36447245c5e28b5f1cae0bfdc92904db184238fbc1b7de034d810115",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "g02_tala_b448_s112",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/sharing-3b/g02_tala_b448_s112/step-00005722",
+    "revision": "4ca6ee6d887c1c7b7dc1e66520f92e627ca242b4",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 619876144,
+        "sha256": "991a2b1aa16df261eb30fa85078cf710001d6a3bbc8ac86e594404e6a48a3e3c"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "a727afa6e124c3db8c819a359be463da082bc40a2e3b6f35ca473a342017292f"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 517,
+        "sha256": "7edfc060f149ef2dce941a614e4ef79a45afadd0eda6d52abbb2499acc84d885"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      3037
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        3037
+      ],
+      [
+        11,
+        47,
+        65,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "f2e336e1d1e0e5fbebfe80538150e962ec270888cf22a1893c5bcb567b48febd",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "g04_tala_b448_s112",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/sharing-3b/g04_tala_b448_s112/step-00005722",
+    "revision": "4ca6ee6d887c1c7b7dc1e66520f92e627ca242b4",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 615741336,
+        "sha256": "e8d55f188a8197bc53fdd3b004bbb6c499f3d5c28d2e5b55c7fde11ec5adc65d"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "40a3eeff40d87a7c049a4a95a85fb799cc5f8107c1da3155aa0cf87783e2c6c9"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 517,
+        "sha256": "3554544c66a91399719bf577a60bf959df935a1d2626ae34dcbc91ec96530364"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      835
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        835
+      ],
+      [
+        39,
+        11,
+        290,
+        262
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "373dd063eb57d9bc871893bf8df27dab48c55e2b6de43162033d814131fe233b",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "g06_tala_b448_s112",
+    "recipe_step": 5722,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "ablations/sharing-3b/g06_tala_b448_s112/step-00005722",
+    "revision": "4ca6ee6d887c1c7b7dc1e66520f92e627ca242b4",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 614363072,
+        "sha256": "ac6477a0398fa24b33ad371957f4b2da7b1ebf850f8a806a9fe8294c9da6df33"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 538,
+        "sha256": "360c28928d2bd81a864e7f85fe6b5ebffd5f25307f739c164da7aff93b78e23f"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 517,
+        "sha256": "90301fb8a24dcae2159c30d52ac5d33b4ba66e3ae6b26fcbaff228282734492d"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      3303,
+      329
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        3303,
+        329
+      ],
+      [
+        11,
+        47,
+        65,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "38274c9afcf0cab086cc80ff4893e3650a743b22d7ed455ffc55aa90ed5bdfa4",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_no_pressure_step01272",
+    "recipe_step": 1272,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_no_pressure/step-00001272",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "955c5e1227d9d34e06dc6b60344c182ca24d6baf7a1cf68da8b16b17783cb101"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 723,
+        "sha256": "338076401cf7bf97a8fc1a2699fe6bef0190830f211155389d2d7d2c3f2fd527"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "3bf4a325f74b505c7540562de96c878a080d0ca9a6d759edb97caa55765fe522"
+      }
+    ],
+    "expected_ids": [
+      17,
+      13,
+      16,
+      13
+    ],
+    "expected_batch": [
+      [
+        17,
+        13,
+        16,
+        13
+      ],
+      [
+        11,
+        290,
+        262,
+        995
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "0adeafdfdeb72f7b571439f61913ecd6a604fa603ab6878f1d60695aa35b4fb8",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_no_pressure_step02544",
+    "recipe_step": 2544,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_no_pressure/step-00002544",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "1ba2aec53a8c17cef6bc4c87d24caa7f297b80613a649f7d0b205a830a379ad0"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 723,
+        "sha256": "17700538c07103a2cdac9a314c191b2e09619556e85223daa3b478562e1032d2"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "3bf4a325f74b505c7540562de96c878a080d0ca9a6d759edb97caa55765fe522"
+      }
+    ],
+    "expected_ids": [
+      17,
+      13,
+      16,
+      13
+    ],
+    "expected_batch": [
+      [
+        17,
+        13,
+        16,
+        13
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "52ab47e3f509d35b2bfc961af71f138d5676e1e3134c4acfccce4da191a7165e",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_no_pressure_step05087",
+    "recipe_step": 5087,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_no_pressure/step-00005087",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "e17448a70d6b5657b402952f5c52ee7eaa2ad324609af02288fd8d07010db1bc"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 723,
+        "sha256": "ecde84a2e1247574780ea9b399079ee370842a1e6886d248410ccba6f47eb894"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "3bf4a325f74b505c7540562de96c878a080d0ca9a6d759edb97caa55765fe522"
+      }
+    ],
+    "expected_ids": [
+      17,
+      318,
+      257,
+      649
+    ],
+    "expected_batch": [
+      [
+        17,
+        318,
+        257,
+        649
+      ],
+      [
+        11,
+        290,
+        262,
+        471
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "6038bce0c86027e36603a86f0c760955e66b1fd83a1981f576f3ebc2c987d4ec",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_no_pressure_step10173",
+    "recipe_step": 10173,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_no_pressure/step-00010173",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "4b375a48aee5ff034c02d97dfdbb4bbe99996dca5a59d63298595d7d175b5720"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 724,
+        "sha256": "2e95f0791601b729ec9216f3650c61f9107332f266b7755675e51ede4a16faca"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "3bf4a325f74b505c7540562de96c878a080d0ca9a6d759edb97caa55765fe522"
+      }
+    ],
+    "expected_ids": [
+      17,
+      318,
+      257,
+      1479
+    ],
+    "expected_batch": [
+      [
+        17,
+        318,
+        257,
+        1479
+      ],
+      [
+        11,
+        290,
+        350,
+        12
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "f1198bde4f22173a3f49772f545eef3e2e5b131b867cb64d1f7f2f489b4c0bbe",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_no_pressure_step15259",
+    "recipe_step": 15259,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_no_pressure/step-00015259",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "69735c81a9635043ee0a581a138af7738476d457c591d5c271668a6459c1ec1a"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 724,
+        "sha256": "0c853b2ef66216ddee49809651961dbd5a646206a6f7024458664ca693204563"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "3bf4a325f74b505c7540562de96c878a080d0ca9a6d759edb97caa55765fe522"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      11
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        11
+      ],
+      [
+        11,
+        290,
+        262,
+        471
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "fc93e851410cf5525d4dc23189290156c859b291b4b70913f9079d83983b857f",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_no_pressure_step20346",
+    "recipe_step": 20346,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_no_pressure/step-00020346",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "8bb0cd1f5fef9d0cf4243f3e4cb10f59d0da7c7e84b12d6780bb4c994d3de234"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 724,
+        "sha256": "5b057309f0d4f41e6e2687fef5a2190ac382104fac0481bd8c9899ffc7480849"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "3bf4a325f74b505c7540562de96c878a080d0ca9a6d759edb97caa55765fe522"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      845,
+      2968
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        845,
+        2968
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "45bd7ca034fcbab75425fcf8a4f84463077a0c38fcb9ea62fcedec785c62f440",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_no_pressure_step20352",
+    "recipe_step": 20352,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_no_pressure/step-00020352",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "b528bbaf73b0a7aa859795361848d616a68b36f1f069ac2190b8976e282b3218"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 724,
+        "sha256": "47174b826752d8ce45af1c3673c06f69ebb27a2bb3a961f644547600f447622c"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "3bf4a325f74b505c7540562de96c878a080d0ca9a6d759edb97caa55765fe522"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      2968,
+      983
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        2968,
+        983
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "0787adbb2206ba3c51f9fd3dbb8fca59c09a6035fcb427afc49c197e68b6839f",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_no_pressure_step22456",
+    "recipe_step": 22456,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_no_pressure/step-00022456",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "690492806fdcd015f3b6939211fc7d685829e5bfce5fe9eb8ec3cecd34d24f64"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 724,
+        "sha256": "d8035f43ad606697b8adb08a989df6a1a5d6b2556274e0b7b30999dc985924c2"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "3bf4a325f74b505c7540562de96c878a080d0ca9a6d759edb97caa55765fe522"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      1479,
+      2691
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        1479,
+        2691
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "8eb44b966fa01941eabac6eca21917c007bde95ea2018124615728d791f28361",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_no_pressure_step22889",
+    "recipe_step": 22889,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_no_pressure/step-00022889",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "447cfef26816c7c82ab32efe0964e1c372bc14249617818c7d071657c29cc8d4"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 724,
+        "sha256": "074671063f5dce0bad93a9a3d9bfcacdc302105c096c92da96ea439251cfd71d"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "3bf4a325f74b505c7540562de96c878a080d0ca9a6d759edb97caa55765fe522"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      1479,
+      11
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        1479,
+        11
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "7f72e7d66c478ea4c09d1d5189b14ecddea35fdbf3e7b378c0dd6ef854a9a7a0",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_no_pressure_step22896",
+    "recipe_step": 22896,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_no_pressure/step-00022896",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "512ff9ffa529dd53b5268b4923a7b3f5a27c1625941e42e4ed86955e3fa1bd2f"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 724,
+        "sha256": "c60826caf27a54a3425372166d436e8297e08609cb9f4fe4727c55db1b11effc"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "3bf4a325f74b505c7540562de96c878a080d0ca9a6d759edb97caa55765fe522"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      1479,
+      2691
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        1479,
+        2691
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "7e3892cc6dfc3cd2ff47c132af602c5a38b52b7c1b0a943274e33797828e90e3",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_no_pressure_step24293",
+    "recipe_step": 24293,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_no_pressure/step-00024293",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "7bfd22f7bf61c3c1704fcad0318da1e95c11a0eff0db568588392c8e94cd3cac"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 724,
+        "sha256": "eb4408a74824f549ff8855a92ba8705a404f13a90e8f07782560442bc78c49a2"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "3bf4a325f74b505c7540562de96c878a080d0ca9a6d759edb97caa55765fe522"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      11
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        11
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "49d98326a66a882eb04485977ac4803489a8f098acfbea102f40eddad001318b",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_no_pressure",
+    "recipe_step": 25432,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_no_pressure/step-00025432",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "2b0fe18f510a9d2d39f0567953094c2d5061018dd11771c75ae4226cae181d71"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 724,
+        "sha256": "343b1f402006b4581dc731774527667fa06d2ca4a4b24da2fe56038370bc215e"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "3bf4a325f74b505c7540562de96c878a080d0ca9a6d759edb97caa55765fe522"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      11
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        11
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "1e3dd8cadd602fa8e60732e5e88f01afc5c4ccf61a614a94ef4a325592876ff4",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_soft_budget_step01272",
+    "recipe_step": 1272,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_soft_budget/step-00001272",
+    "revision": "dadbb6cf457f3c43313dde55710de23615b17267",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "950db9e0617f5eef43b1378b19fa8fa39cb9d5c44ef5d806743aed4254b108f4"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 723,
+        "sha256": "33eb22fe636e524457b73cfacd953372535134e8f3517fc38b7e5024c12768b9"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "a4a70a6d9a7b103ec00503f76790dae04cefda1e0b561ce120c48fd3c8a8a4cf"
+      }
+    ],
+    "expected_ids": [
+      272,
+      31201,
+      318,
+      257
+    ],
+    "expected_batch": [
+      [
+        272,
+        31201,
+        318,
+        257
+      ],
+      [
+        11,
+        290,
+        350,
+        13
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "11d0304147bc19e2c3d378314098df44786a38cdaf19827e11dfc4c6ec97780b",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_soft_budget_step02544",
+    "recipe_step": 2544,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_soft_budget/step-00002544",
+    "revision": "dadbb6cf457f3c43313dde55710de23615b17267",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "99a07c7e874d9d362013f37643f60a85d7ae2a3e2a794cdfe51183be6258ba26"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 723,
+        "sha256": "eb45963e30db6351fa6b879103bcaf31c69a90097dc2d3ea01b43114c2c881d7"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "a4a70a6d9a7b103ec00503f76790dae04cefda1e0b561ce120c48fd3c8a8a4cf"
+      }
+    ],
+    "expected_ids": [
+      42,
+      42,
+      5540,
+      70
+    ],
+    "expected_batch": [
+      [
+        42,
+        42,
+        5540,
+        70
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "90ef29540de45fa9590b119db1624b78aecbbefd3f29089fcbb3c087b61cc720",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_soft_budget_step05087",
+    "recipe_step": 5087,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_soft_budget/step-00005087",
+    "revision": "35abbc6e7e86e82f8257b634be1367e3b1483895",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "a2bb0585b00286295408e4c11070cf574440fd098803ee7a89e55be6b17df7f0"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 723,
+        "sha256": "5c2d87374d91c731c3a6adc49a3a94879d8211812418257b1c0a9595954cdb8f"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "a4a70a6d9a7b103ec00503f76790dae04cefda1e0b561ce120c48fd3c8a8a4cf"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      3037
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        3037
+      ],
+      [
+        11,
+        290,
+        350,
+        45
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "d43e18e82cf5159227f9df655972ed541d741594993b52ee46519bf9f0805c74",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_soft_budget_step10173",
+    "recipe_step": 10173,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_soft_budget/step-00010173",
+    "revision": "da3bdf5120ffdbaaac8def04cfe67ed3857c5586",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "9edfa3d74e591373e93f9c35e5153bbb6ade1432954010854ad70eaedd5d858e"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 724,
+        "sha256": "5958c3dc3c11fe89e51a5d01dfa7552e6f69f81f1d9e8cb9843ee97374fe480f"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "a4a70a6d9a7b103ec00503f76790dae04cefda1e0b561ce120c48fd3c8a8a4cf"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      3037
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        3037
+      ],
+      [
+        11,
+        290,
+        350,
+        12
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "e56d448880936e79f35b66bad431b16cd045eaecb4f18b3163898f17a54feebb",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_soft_budget_step15259",
+    "recipe_step": 15259,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_soft_budget/step-00015259",
+    "revision": "3e8c0918b2fecc648a20b83d79db15be88d8fe69",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "8abd2592e47baf98149042c2e79f84d5135c7c151f63159fa7e496c20cdc1941"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 724,
+        "sha256": "11f470679f6cecb85176c604457f0e45aa9d434387d83b33290bf9183d237a9b"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "a4a70a6d9a7b103ec00503f76790dae04cefda1e0b561ce120c48fd3c8a8a4cf"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      845,
+      2968
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        845,
+        2968
+      ],
+      [
+        11,
+        290,
+        262,
+        2351
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "8d7e0267141a5dcd7eb0be4fb87ecfe3dba630a8fb3dc13c68fda6b45c095a7b",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_soft_budget_step20346",
+    "recipe_step": 20346,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_soft_budget/step-00020346",
+    "revision": "f9dce248571ff744f6eba8aaf9bae9a2f88b9805",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "da7fffb0764794a04abbc589b70cca2635ed2cec538e4d605fa785a91bcbabbe"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 724,
+        "sha256": "36a67ccad36fb2c025ac63a0cf3ed5d0beca01fef2cc3fa2a74e63c64ef6d79e"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "a4a70a6d9a7b103ec00503f76790dae04cefda1e0b561ce120c48fd3c8a8a4cf"
+      }
+    ],
+    "expected_ids": [
+      25,
+      383,
+      717,
+      2239
+    ],
+    "expected_batch": [
+      [
+        25,
+        383,
+        717,
+        2239
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "2c48574dda36aa11017ed90d7a6f0905ca85845684ade685af338e9d7875f2ba",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_soft_budget_step20352",
+    "recipe_step": 20352,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_soft_budget/step-00020352",
+    "revision": "760311a3c7a911d9c9da268a7f8ddac73412bdf6",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "8607f1222c023309cd8a5397da848366ee19efe1e7fa3d728db8a2fee4b2a75c"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 724,
+        "sha256": "5f3097b8df4720c223421a3ee9135b0aa5fce12355bd5571fb2145e9c8a97103"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "a4a70a6d9a7b103ec00503f76790dae04cefda1e0b561ce120c48fd3c8a8a4cf"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      3037
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        3037
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "97172f2becf0083a4a299ae07dc8be502d80b30a47f5cbc7f2694182c0a23058",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_soft_budget_step22276",
+    "recipe_step": 22276,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_soft_budget/step-00022276",
+    "revision": "7b3d233072018587d8e45d2312147dd36a2aeb62",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "f9d8b64eb3932187a623629dce78fafa0f2d3bcfa3860e9ccb6120f6d6004807"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 724,
+        "sha256": "d72eb5296c41dafea8bfa1e7c11ddd399112d31fda923f5b003e690e72ca3df1"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "a4a70a6d9a7b103ec00503f76790dae04cefda1e0b561ce120c48fd3c8a8a4cf"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      3037
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        3037
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "fa71cbe9df5bed054242b19ce0b0ee2f4a8fbe3b2754b3ddeafbacc2f0e8a8c7",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_soft_budget_step22889",
+    "recipe_step": 22889,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_soft_budget/step-00022889",
+    "revision": "dadbb6cf457f3c43313dde55710de23615b17267",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "8c07d8e5c59c459ccad3bbd004b4d2ed6136ecd670c0da09a06c27aef37faacb"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 724,
+        "sha256": "433f7fe7c6c23dc23ca88d6f6571f286216b5304c194ff9dd00fe681d413ee81"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "a4a70a6d9a7b103ec00503f76790dae04cefda1e0b561ce120c48fd3c8a8a4cf"
+      }
+    ],
+    "expected_ids": [
+      17,
+      42,
+      17,
+      42
+    ],
+    "expected_batch": [
+      [
+        17,
+        42,
+        17,
+        42
+      ],
+      [
+        11,
+        47,
+        11,
+        47
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "9bdc02faef1bc62e580abc99732b6f4d4fb0d44a508a16fc6975d0642722402c",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_soft_budget_step22896",
+    "recipe_step": 22896,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_soft_budget/step-00022896",
+    "revision": "a7dff91bcbfeb15f2aa2295760fb2ce6764db480",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "eb25c032a925c09cf4b1ab1ec0eb486a6e8ff85619d4b009b3948bce356e2d5a"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 724,
+        "sha256": "1bd5ff849461aedfc525457cfd40952cc7a9a6eafcb9d1aee5659b1a23a32b42"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "a4a70a6d9a7b103ec00503f76790dae04cefda1e0b561ce120c48fd3c8a8a4cf"
+      }
+    ],
+    "expected_ids": [
+      17,
+      42,
+      17,
+      42
+    ],
+    "expected_batch": [
+      [
+        17,
+        42,
+        17,
+        42
+      ],
+      [
+        11,
+        47,
+        11,
+        47
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "a13de2bb01f575a27d1214117c702881f1bda659fcc2daff2027eb90f596fd6a",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_soft_budget_step24103",
+    "recipe_step": 24103,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_soft_budget/step-00024103",
+    "revision": "50bf884551e634ac2a4e711f8e4d852d1d556550",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "495f5a5b544f6b9e7093973609d0292d24d39b771f174a7a7eb75de42280760e"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 724,
+        "sha256": "1b57756c9c207099ebc9eee7d21953fc0d1a4bda64439baba0b1a4f237c309e9"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "a4a70a6d9a7b103ec00503f76790dae04cefda1e0b561ce120c48fd3c8a8a4cf"
+      }
+    ],
+    "expected_ids": [
+      25,
+      383,
+      968,
+      1971
+    ],
+    "expected_batch": [
+      [
+        25,
+        383,
+        968,
+        1971
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "aa8505e878f645ff8244467475be3d104070ad5567128d27b977790dd195f9eb",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "b150_soft_budget",
+    "recipe_step": 25432,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "diagnostics/gates-10b/b150_soft_budget/step-00025432",
+    "revision": "a7dff91bcbfeb15f2aa2295760fb2ce6764db480",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 607484176,
+        "sha256": "65e462934c0d6698e03e543ca9987951657710df5edd24e437908e2a8b551fc0"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 724,
+        "sha256": "d3e9cec2c54888314643efb1cfd667a3bf490fd3ea5f1b8622f08b2cb1b2b8f1"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 335,
+        "sha256": "a4a70a6d9a7b103ec00503f76790dae04cefda1e0b561ce120c48fd3c8a8a4cf"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      3037
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        3037
+      ],
+      [
+        11,
+        290,
+        350,
+        45
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "5e6cc7125f537c3d4bb72aa3d888128d62ba63b3c7fdf7fb4dff021e3f2c9af4",
+    "adapter": "adapters/softbank.py",
+    "adapter_sha256": "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "lt_mla_l26_100b",
+    "recipe_step": 190735,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "looped/100b/lt_mla_l26_100b/step-00190735",
+    "revision": "a1fc3295674a04542f78eeef895fa98a6a07efaf",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 4640562480,
+        "sha256": "e10b556b351e1ba09e9f219c5f7ce64f292cc2fafa357028a513fa07176b50e6"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 540,
+        "sha256": "93a0046ef6fcac5d6f9f2c98e050763876b1d4931352f78a409395b2b44c1b89"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 403,
+        "sha256": "7e0f5c78a2a49ca78c192a94c761a67eb146896c753f129f06d8cd7d797ad307"
+      }
+    ],
+    "expected_ids": [
+      17,
+      42,
+      17,
+      42
+    ],
+    "expected_batch": [
+      [
+        17,
+        42,
+        17,
+        42
+      ],
+      [
+        222,
+        46582,
+        46582,
+        46582
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "26d5bc7bbebcac516bac109419cb6fce179198ae25beb29ce8eef62e67843550",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "lpt_mla_l18_20b",
+    "recipe_step": 38147,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "looped/20b/full/lpt_mla_l18_20b/step-00038147",
+    "revision": "acb55930613f5c1d5d691905c7e05d3152f65240",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1803126728,
+        "sha256": "02e08e5236f286f552dfee513e580bbb8443ce13354f267817f4cc975a760954"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "11aae8afe937c5f05f07252f51849c00533104138d332611d59fddfb151f8b68"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 404,
+        "sha256": "b6a04fc695f91631ddaaa1d190d3535ce3cb4f13bf5961ddbeb66ad672fc1730"
+      }
+    ],
+    "expected_ids": [
+      17,
+      42,
+      17,
+      42
+    ],
+    "expected_batch": [
+      [
+        17,
+        42,
+        17,
+        42
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "b7ca18b9f362dc69e78e5c72a9aa94930ad62838ef45107d894b6c9643af9220",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "lt_mla_wide_l18_20b",
+    "recipe_step": 38147,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "looped/20b/full/lt_mla_wide_l18_20b/step-00038147",
+    "revision": "f6bbcdd75f52b2f5555bed0a8b2b01c2ae74545c",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1803127088,
+        "sha256": "2b400b1a5eeddb84f5c7e6cdfb8cd4353bbf24af5ab20cb916564644e2dc5d11"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "0b750797e176140e8210fec7ce343bb0466ef6f5253baadab09b1c985be7c621"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 403,
+        "sha256": "5034dcb20cf58eeaf4579e1e7566a21db94c4a3467f93ecb4feb9498b58940b6"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      2099
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        2099
+      ],
+      [
+        11,
+        290,
+        350,
+        45
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "180397ca4043dcd68b80dbb2e281ee5a2b39cab1cec2981e3783f4f229ee6e22",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "vanilla_lt_l18_20b",
+    "recipe_step": 38147,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "looped/20b/full/vanilla_lt_l18_20b/step-00038147",
+    "revision": "6400711f6772db69be460c3f423aabe9afc01e94",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1811032368,
+        "sha256": "21260f6def5ebd9028a0def70873d5b49d3c21b0167f7f2abab3337b7647aee8"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "71a1882b7113c8fe7af8de732cfcdbf5ec75eb19b44565976aae8f590eae7212"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 408,
+        "sha256": "a9a2085fbd5600d3fdc4dcea904d3a04c78b7f87e1097a872631612acf5f96b5"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      5270
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        5270
+      ],
+      [
+        11,
+        47,
+        17,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "3c53c64e7a5f6b332b0a68da831a4654955e324ecf344969dc50ab1968e2e710",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "lt_mla_untied_l18_20b",
+    "recipe_step": 38147,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "looped/20b/untied/lt_mla_untied_l18_20b/step-00038147",
+    "revision": "ca6db928a932eff7865bab2572bc9fbc882dd185",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1779216008,
+        "sha256": "d1813b911e89e23fdf59ff4ab26f3b8746181f170adf1de9496ee7e7c96e08a9"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "007fce130ca0ee219bc9dea3e10cbf4f3527663d05edf4943cd78a408b2ec449"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 404,
+        "sha256": "749c2d0cbac6f75925c142a25adf7afef9e392428f975e7fcbaa656d0624250d"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      1628
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        1628
+      ],
+      [
+        11,
+        47,
+        11,
+        47
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "6e3691fb2a0a0434fe630a07f939bcab544d34fe7dade216a19730501c0bc64c",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "tala_nonuniform_untied_l18_20b",
+    "recipe_step": 38147,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "looped/20b/untied/tala_nonuniform_untied_l18_20b/step-00038147",
+    "revision": "e5bd8d96ff6b24ce6849e9802bc36370e4d20bfc",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1911859216,
+        "sha256": "b7d86da2287eac3184835b461ab71f01070a4348c7fe4c28473cf170747a2aa1"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "69a70a57974fe43927b58a65134ba8f7a1a61052b9b52cf158b0afeb2744171f"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 518,
+        "sha256": "83125119a28518bc4224dc81a57c8dbed23f1397242faca1bcf02d58294b06da"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      2099
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        2099
+      ],
+      [
+        11,
+        47,
+        11,
+        47
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "07f512513de25f53c7729f0d30f0e4e6341aee6b4e347a03772de1276c4a4906",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "tala_untied_l18_20b",
+    "recipe_step": 38147,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "looped/20b/untied/tala_untied_l18_20b/step-00038147",
+    "revision": "ca6db928a932eff7865bab2572bc9fbc882dd185",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1915222680,
+        "sha256": "21fbafed3203ab84089bd82282cf21af883864b02d7df97f7c3bf6a0bb040d66"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "f623bb9cdf2c87f8c84a46656965e09cbfa38ad3452d5bea9eed71cf0fb82ff3"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 520,
+        "sha256": "3f277178e0a92468c81c99872c76d6f91fd01051235ed0ba0b3b1fcd4a8c6ee0"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      1479,
+      11
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        1479,
+        11
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "7a6fff08fe3c833a64fa09eea0025fa6b83a9ab04e8ccffc979e90b2f2d604c1",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "lpt_mla_swa_l18_20b",
+    "recipe_step": 38147,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "looped/20b/window/lpt_mla_swa_l18_20b/step-00038147",
+    "revision": "7d701eb174e79db5819aac03802338f05c684eb0",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1777240712,
+        "sha256": "046edd76a0916ffb64fdd884d89a4938d9c182a6d8df2694d07c58aeeb15c1d5"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "962fc1e754792654fc402d7eff734386d438762d689b06496b5c9d61548cec82"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 406,
+        "sha256": "929472149085042d81880abf102544bc3b9a45daef77592686d079f85ef403aa"
+      }
+    ],
+    "expected_ids": [
+      17,
+      42,
+      17,
+      42
+    ],
+    "expected_batch": [
+      [
+        17,
+        42,
+        17,
+        42
+      ],
+      [
+        11,
+        290,
+        350,
+        2149
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "swa_reconstruct",
+    "tensor_digest": "e866a79f4843be42fd654dc84a70c1217f0b7b8ce0a3732545443db8020fa616",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "01_mha",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/01_mha/step-00019074",
+    "revision": "ee0fdf35f425f57b573ea06f6add70453ad98ae3",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1811027848,
+        "sha256": "50e29afeda384d96a431fe9f6e66c8c90e65b7c4c2b31dadde25a3844cb269dd"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "8a00eefdf5187631361d57d63b9a80965f9444fb0302e5d491cd56e8dfe26205"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 394,
+        "sha256": "141403890a627caee2aaf92390324e16fc046c21eb79935224c5ae831a43048a"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      1479,
+      11
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        1479,
+        11
+      ],
+      [
+        11,
+        47,
+        3185,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "1f0eb30c4104327482300a8ee89e59c908ca4952f06363f9ef400a5b4324d717",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "02_gqa_3",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/02_gqa_3/step-00019074",
+    "revision": "a774fadce11f5cc5fc827431b5ce7832f2a1b610",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1651775096,
+        "sha256": "0250e0ebf6c896a0b94d0dbc43d05bc5e7bc15cd6a0d0236f9fc5a02473d272a"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "80ddd1111ab94af8c1fc7d6cd7ef5b2ea3cc9aeb00e632535ca999a9b61c933f"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 409,
+        "sha256": "0fb6b8abe34252ffc27a55619311b821a6e4401c9d8e2bdba5b7356cb672b4eb"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      640,
+      12
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        640,
+        12
+      ],
+      [
+        11,
+        47,
+        11,
+        47
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "26ac1462e1f885984a9783c0620a778508a782f5e078a50b3e99ca80145afb34",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "03_gqa_6",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/03_gqa_6/step-00019074",
+    "revision": "a774fadce11f5cc5fc827431b5ce7832f2a1b610",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1683625592,
+        "sha256": "8c1d4da1aabc7c82b5d1d887ffe20e34948a1ba5443797eb51a638a0b0bdfaba"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "4187559e909a940c857c971eb8489a6b14388abd9824a7683c5cd3836d50a3b8"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 409,
+        "sha256": "bbc8ad8a1292aa06dfb78b148a2847fd63569b2ecdb78ffa1e27be2176210206"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      2099
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        2099
+      ],
+      [
+        12,
+        16,
+        11,
+        290
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "1bd21964aa65bf9f4c36bfaee358302656d1541b963ede247830f785dbf22a53",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "04_mla_s",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/04_mla_s/step-00019074",
+    "revision": "43729f1f68dcd54cf4734fa0a265049679bc4d58",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1685639032,
+        "sha256": "c5fff9013f441acc830879c0f36bc55eb20456106b5e92c1a5cffef747cb921b"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "12f019ba5ebd0507377af46ff8f5e48b3418ec2e68a335c7d4a7dfb0892b1c2b"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 407,
+        "sha256": "122d786553f2737aef4aac4abdfb8ba24e1a96b5d01b9654e2012f2636d45b33"
+      }
+    ],
+    "expected_ids": [
+      11,
+      262,
+      995,
+      447
+    ],
+    "expected_batch": [
+      [
+        11,
+        262,
+        995,
+        447
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "cf0611cc2e239b2f6198aebdb9b1801ea4095423f62ef461b290c30d9378c2a0",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "05_mla_l",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/05_mla_l/step-00019074",
+    "revision": "43729f1f68dcd54cf4734fa0a265049679bc4d58",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1906665888,
+        "sha256": "6e21f497ef3702f3af42bcf5f4f4248d6c6eaa3e2cec27199914eb027ecbc852"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "7130e2596935ce71f226bd2a258829ebf64b83244586fb0e02ecb3f549775c7a"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 408,
+        "sha256": "d945f418bb4c3caab8cdc5f4b4e5228d4c452130d4714a2ac7f9b82bc6bc6891"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      1628
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        1628
+      ],
+      [
+        11,
+        47,
+        17,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "afe1095e50a195c77920a0de94fbedc3bc10dd4558121f61d284d055d2892b8a",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "06_cla_2",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/06_cla_2/step-00019074",
+    "revision": "c65e13609316b9d96b21aa5dd69e02a1aec3a1f4",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1715474288,
+        "sha256": "68aed09714fb1318fc5b5a9401a123ee9dc6d2e83e6365f29d845e7c65f96515"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "a5c74b75f97f1034417b3613333f84010aee268e4867cdb8ba8e203831d321d6"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 395,
+        "sha256": "167471f9575c6d542375dc52b750ac88f646c3db196e424467dce3fd4ed034ab"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      1628,
+      286
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        1628,
+        286
+      ],
+      [
+        11,
+        290,
+        262,
+        584
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "39fcfa5145282f37f1ead272689813dd5bd1e691862544a8ad3292591d65ca87",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "07_clla_2",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/07_clla_2/step-00019074",
+    "revision": "c65e13609316b9d96b21aa5dd69e02a1aec3a1f4",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1729431856,
+        "sha256": "65b1b88272b3e4826328e8ebc2e8f4afd92b442f0ddd4740394132d68672f9b3"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "9d289a3b585940423eb0103c2a9d39c0f501fb8217a9cb6ecbc6810d0aa89883"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 416,
+        "sha256": "5152086e5287da561ab8dda2a08f726b70f5c90bd3894ef381be554384db31b5"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      845,
+      2968
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        845,
+        2968
+      ],
+      [
+        11,
+        47,
+        53,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "230bbea3875216435b7e071d262a6880feb5b00ed7c3b49cd06765db7ad39bd6",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "08_yoco_swa",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/08_yoco_swa/step-00019074",
+    "revision": "01a2e008329083870765198d09b3f5f38487049c",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1675663752,
+        "sha256": "1115bd012696828453263effd9ea7f05632133945d1adc4fbf8134c52b1d0225"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "7767a42747c22f16b6a0975f937422c35b34a8fcdb0463c02924a70029ef57b4"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 463,
+        "sha256": "9b01c56e039fee4b8936af901422433e428a951cd80740a982f6634c2f8591ad"
+      }
+    ],
+    "expected_ids": [
+      17,
+      318,
+      257,
+      649
+    ],
+    "expected_batch": [
+      [
+        17,
+        318,
+        257,
+        649
+      ],
+      [
+        11,
+        47,
+        79,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "37f141d5a38d6a7878abb033995641853c3118efcdf6db2661d75d59dd4f343b",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "09_tala",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/09_tala/step-00019074",
+    "revision": "01a2e008329083870765198d09b3f5f38487049c",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1821008288,
+        "sha256": "51a53ba903f20bd4fb557b3b8aa682493a93dcafde6e36fd91c0085646f07434"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "764c6ae3f3afb44474201cf8d4e1f4585f10423ba8b4ba35264561ddeeacba0d"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 439,
+        "sha256": "150b44e31c1bca5e2aaf8dd65ef4cfb9f5778f82ec5d4b6a68f44c1126197ef4"
+      }
+    ],
+    "expected_ids": [
+      11,
+      262,
+      509,
+      17
+    ],
+    "expected_batch": [
+      [
+        11,
+        262,
+        509,
+        17
+      ],
+      [
+        11,
+        47,
+        1404,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "878e7b3c7b68d3e97ceae513429db6a9b1be4d24bccef56c54bcad9809700824",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "10_tala_reallocated",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/10_tala_reallocated/step-00019074",
+    "revision": "4feff4d99e59f133024cdb7882be7f19aea98281",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1833541608,
+        "sha256": "a2ba22c7a4faae843bfdb8c4ac3545e2ce2ead81d37783e6b602b6e6a31bd3fb"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "08120e750abd853bee1f005fecae756583413fb35e57f8cbd2b78ef6451212fe"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 491,
+        "sha256": "af0a069eaea987753d7fa04bbb32864133e9387643e8c2333cbd3a30c93621cc"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      11
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        11
+      ],
+      [
+        11,
+        47,
+        13,
+        357
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "261abb7e4392e268e0719b96d08fd46738cd07a6887cc75a0e483f3caf5d8984",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "11_tala_16x",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/11_tala_16x/step-00019074",
+    "revision": "2f883be5dfb927cc05f272a0bc8ac3183ddae396",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1709299712,
+        "sha256": "442c41d30d1e2225c2f2bbcc16140d64014993aa29523b9c0da225742bb7251e"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "d13b1817dd8aab56e78ce3a4ff7dee7b03a243a52b0c652789876443830fedb7"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 442,
+        "sha256": "e840436a80b17153ab9596d71c43cac964eafb3e87eb57dd6f1c4022e9b5e8fa"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      1479,
+      11
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        1479,
+        11
+      ],
+      [
+        11,
+        47,
+        11,
+        47
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "09a2254ba82da751ac4e20205dcd4220f9897e3a52b7ba9ee71e562e90255d56",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "12_mla_16x",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/12_mla_16x/step-00019074",
+    "revision": "63d1bf80d08a2600031b3adebb68897eb8ed55c2",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1649133112,
+        "sha256": "c1bbce2b9b62f44a41f1e43f55990bcd41b16d3ac76f70d128b6da4f3207d30d"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "f6e17edeb0b41b71013ae030383fc2999ea3fe7b23bbd037defa4efe7b0da7ff"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 626,
+        "sha256": "c5baece48deb9e3dd6c44004b0831b3d2e58a7393c71d3ad91efdcd72328e9f0"
+      }
+    ],
+    "expected_ids": [
+      17,
+      318,
+      257,
+      649
+    ],
+    "expected_batch": [
+      [
+        17,
+        318,
+        257,
+        649
+      ],
+      [
+        11,
+        47,
+        22,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "2a75119971ef5bff0d6fa6b63dc21d1e88de8476895fbeeb2ec6174b4913367f",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "13_mla_4x_cache_16x_tier",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/13_mla_4x_cache_16x_tier/step-00019074",
+    "revision": "a4c485c82e977edb474e7f02490ea169f8789997",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1760642112,
+        "sha256": "0a95828be6e56b8d55115441d2d786d4a03988970a11cb26cda0f9e6f1d35781"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "692dd50184d93b4c9c0d992289de2e725ca4a153a99677fe1e565c10a0ad4a21"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 640,
+        "sha256": "4735e5ae737d4dd4e664ed0fd9ef5db3f797c232454dcb1b03064fc32fe16459"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      1611
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        1611
+      ],
+      [
+        51,
+        11,
+        290,
+        262
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "1178b0d51092be82598a5360d35caefde838070c1fa6a7d19a8922f93bf9ec7d",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "14_tala_32x",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/14_tala_32x/step-00019074",
+    "revision": "058b57e410b85e5a1e9b064e998b72d64ac36035",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1649721848,
+        "sha256": "00a4d49b381a9f74b9966f02f4a9c6dcf81f746439b5a91d0cbf652c29e2a043"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "1f5393d1ae6502b88d7bd5c8af894f54158c21af8a6a080b211d478573508c6f"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 442,
+        "sha256": "46b471de9f925ce4d6ac29ccb48aac0526d10cb3c77441df4cc716cda392331b"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      11
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        11
+      ],
+      [
+        11,
+        290,
+        350,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "3707680bc9f8959c0565da945317fa24b48fbb82dfe30482d8fea5854d3c3cfa",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "15_mla_32x",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/15_mla_32x/step-00019074",
+    "revision": "20b6a94a03164b90c86e8921058d884cada23c0e",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1629663216,
+        "sha256": "be320ad31b1d4bab34e7845de86f80a4a3da8f367c675035c8e17de4783a408f"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "0b57afeda22a0abb59fa172410a1b4c4f95bb3aa44ff6d66619c4acaf845249b"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 608,
+        "sha256": "ccb79ba1e6640c081709cdeed94684d4b53adcda63ebd0f430a864d3c11a2f28"
+      }
+    ],
+    "expected_ids": [
+      17,
+      318,
+      257,
+      649
+    ],
+    "expected_batch": [
+      [
+        17,
+        318,
+        257,
+        649
+      ],
+      [
+        11,
+        47,
+        11,
+        47
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "c1e97fb732b9d60d2ed8fc5d2920e8ce15967172e715b6c3d3974699969fa39d",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "16_mla_4x_cache_32x_tier",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/16_mla_4x_cache_32x_tier/step-00019074",
+    "revision": "af4d27f8262ecb63694efb43b86fc987d3536081",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1682762808,
+        "sha256": "038d8112343b82fe1f8944b7b93a4896a7591abcbeba478a3549b06344d9666f"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "7dd1c245f37c01ec396085a78f531fe5fd8563c40d4429348f5272406bb692d5"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 640,
+        "sha256": "189debb6691cb7fa2c696c661ba24fefe4eb965bfbdcc96c932a35f95b38e6df"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      2099
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        2099
+      ],
+      [
+        11,
+        290,
+        350,
+        4061
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "cd8e1c091dddcda933e51f7becad79665b82fbd0b788bde9fbb3f4fe60aee83c",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "17_tala_b288_s248",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/17_tala_b288_s248/step-00019074",
+    "revision": "04bfa64e5313a97d9dbfdec654dd95d1edf43e7a",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1730765192,
+        "sha256": "b46300e1645ceda0ab4bcf38b3afe6f992a84f39674db9480f8518394b902114"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "2204b8ae407f20a0602e50f75969cc417412eb6feb58d951f86c145526e39baa"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 449,
+        "sha256": "8b00b5e0d8c757a3f5512c3145ecfed9e522bfc16b0d6bca3b286b67f21936ef"
+      }
+    ],
+    "expected_ids": [
+      17,
+      318,
+      257,
+      649
+    ],
+    "expected_batch": [
+      [
+        17,
+        318,
+        257,
+        649
+      ],
+      [
+        47,
+        11,
+        290,
+        350
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "02d30767376b081d04cd1306fa944bc0783991d9136aa56aee691962af1c83c2",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "18_tala_b576_s232",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/18_tala_b576_s232/step-00019074",
+    "revision": "6f988bdcbe4cc865a2c692b7800297e63db09573",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1775886752,
+        "sha256": "5e9d110d9948891050a954a4a43179ecc8124b01d4485ca2309a43df1991839b"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "ac95a34641a08d400aa3a785b89782433cbcb47173c54d8cef1c52e795ef3261"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 449,
+        "sha256": "5d696c80a15f62234971879f8250f32805af78ee4b19a0f527ffa08e79aa99c2"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      2099
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        2099
+      ],
+      [
+        11,
+        47,
+        11,
+        47
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "b0e83a68c37499109785c35d1ddcb8ea577883fb18d8dc1af34d93ee9d06cdbd",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "19_mematten",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/19_mematten/step-00019074",
+    "revision": "f30525c855b8d58ce6fef06ad83e545c3d0234b0",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 5883999520,
+        "sha256": "774d46ce83d42768be33baf059ea757bfeb7adc8175397732dd9408b89620e9d"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 540,
+        "sha256": "ffc1381151e044a168b43ed820aa6936ffbc91dcbae3b8857b519f41c4cacf02"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 406,
+        "sha256": "65f867ea20abb8ad7f888397065dff6c22cc88384c44892523aa966c40f7270e"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      3381,
+      326
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        3381,
+        326
+      ],
+      [
+        11,
+        47,
+        1847,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "73ec570a9a0ab42dff543903d641c8a7b4b3f7a18eff2f49d28790e6c4f7f039",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "20_mha_kv_tables",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/20_mha_kv_tables/step-00019074",
+    "revision": "e5bd8d96ff6b24ce6849e9802bc36370e4d20bfc",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 10148078632,
+        "sha256": "b4c618c7e84de87acb68cdc1ada375d59a776a1f89e654ad716ac08d57900164"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 541,
+        "sha256": "27b0abb97a7f8489324aa7f06cf2eb93fa3cde8e57b67c08da8d526c9514b3ef"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 407,
+        "sha256": "f9c9c5bc8fd3fd7cddb0b57839a25b622db6b3cec9b49f0463eae5d0ed8f7f1a"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      3381,
+      326
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        3381,
+        326
+      ],
+      [
+        11,
+        47,
+        56,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "9e78e6b774802b9b99eb34737758f94152ad359ee08ce4958997759eac340688",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "21_mha_vtable",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/21_mha_vtable/step-00019074",
+    "revision": "ca6db928a932eff7865bab2572bc9fbc882dd185",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 5979553280,
+        "sha256": "ef748a5dfd558e94c3beeb356bb8640111f4f2e070d6cb9137bbea2930464adb"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 540,
+        "sha256": "7240463d6434e54daacd36889a4b0f529e9c735f2ebc626416880bcb9b357b64"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 403,
+        "sha256": "7eacea91bf07435250096fd4863a8d13ef0182c619050cfb77868309857960fd"
+      }
+    ],
+    "expected_ids": [
+      17,
+      318,
+      257,
+      1479
+    ],
+    "expected_batch": [
+      [
+        17,
+        318,
+        257,
+        1479
+      ],
+      [
+        11,
+        47,
+        11,
+        47
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "754f40fa0e9a88f9329ca2e41c0c4b6a1189ddded173be31e1f232baca368807",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "22_mha_ktable",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/22_mha_ktable/step-00019074",
+    "revision": "50bf884551e634ac2a4e711f8e4d852d1d556550",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 5979553280,
+        "sha256": "010690fb1d802d9a75ba3293cdd9f1a1882f094662aefe8fb8950edbdd8abeb7"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 540,
+        "sha256": "810796e0b3387dc7b812a1a211156465a257f3e6691dc8d9aa936adf39787042"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 403,
+        "sha256": "e81ea37a793f7927fd1ba6e6dc7ae9f97c71fcda052b798e772108a0b2713a33"
+      }
+    ],
+    "expected_ids": [
+      17,
+      318,
+      257,
+      1479
+    ],
+    "expected_batch": [
+      [
+        17,
+        318,
+        257,
+        1479
+      ],
+      [
+        11,
+        47,
+        3185,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "711d16ea54bf8f6a589c2b7b9b966f0e4cfffb9f2361c819791fb94b469791f6",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "23_tala_learned_table",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/23_tala_learned_table/step-00019074",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1990715192,
+        "sha256": "81df5eaee6db99ef05ceafc9b3c82f33da76804cf13b0a4b7aa64e7e1f026153"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "92f5d47006fa3577356c9585d1e364dcbaedbf1748c1f573a47a142cf7fc6152"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 461,
+        "sha256": "3039b06d4ef80fb41e33052d99aff53784c11570c01a4ec12a489a28691a5b23"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      835
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        835
+      ],
+      [
+        11,
+        47,
+        2885,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "bf06473760c5734a84652929f3f9084d0ee07868c8eec8ce877bfc862f3b92f1",
+    "adapter": "adapters/meta_nonloop.py",
+    "adapter_sha256": "2594333ad70a58aad457b9e383fc341c42d80d2bb7e9e6ec726294c56b923c4e",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "24_mha_directkv",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/24_mha_directkv/step-00019074",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 2002134824,
+        "sha256": "79e1faa8c7d9f348c645222ad5c6ce3cfcd91f221e6954a4f5638d52de868fba"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "2b1693461534863bce6f2e9ee90988c86f466578c76670f4d661f2d34c1102f0"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 410,
+        "sha256": "4e09725ff13d3eb6a2f297e1ded4582af93977a346688560186ff2530da489dc"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      11
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        11
+      ],
+      [
+        11,
+        47,
+        48,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "fbf283187dee376c77e567223415a054b66ba8b1aac93cba8eb733d393ced16f",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "25_mla_directkv",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/25_mla_directkv/step-00019074",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1864798760,
+        "sha256": "6eda919fefa9d0381c2bb192bf2c1fc39516ae34140c6e70ca06be807a279d13"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "430156921ed9be0645b6f2c9b4ac375be8e5ed6e296b28293bc5d7bdfb6357d2"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 437,
+        "sha256": "07ea199f1cbcfbaf34d6dd9b3622598d81ad978ebf6b39557776e62970416166"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      845,
+      2968
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        845,
+        2968
+      ],
+      [
+        11,
+        47,
+        11,
+        47
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "fe6da6bd63e6b586940d8e2ce0ffeeea60c079c14e1b5b649de24a514f57e30f",
+    "adapter": "adapters/meta_nonloop.py",
+    "adapter_sha256": "2594333ad70a58aad457b9e383fc341c42d80d2bb7e9e6ec726294c56b923c4e",
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "26_mha_base",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/26_mha_base/step-00019074",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1958344352,
+        "sha256": "7ed143a62d2f6da0ec1069e1a93feed2a4661cd2c2337cbf08b01b93ff29191f"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "ac5a29dc3b354fbead4b35b81323c882f505143e91fdfd49a14a9774124a3a1b"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 431,
+        "sha256": "508098c1f0ecdc35b5af2561e930e3189d4bb08a481b0d8aa65dcb4945304d9f"
+      }
+    ],
+    "expected_ids": [
+      17,
+      11,
+      262,
+      1218
+    ],
+    "expected_batch": [
+      [
+        17,
+        11,
+        262,
+        1218
+      ],
+      [
+        11,
+        290,
+        350,
+        56
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "cc9f7c12089d9a141de16b94e774eda0aa92e6b09317ceac2f8cd1b58a6bec25",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "27_tala_split_base_1to1",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/27_tala_split_base_1to1/step-00019074",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1749345072,
+        "sha256": "c57ade0ba9d2b6237823fa7f0619e0dd08261941283a7eceb24003dd2ebd9353"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "ed0920f34a317369037a2a3cd7f3619aba360ede522e6c07c51c14c79123d2a4"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 487,
+        "sha256": "56157efaa0220ca6523261f5a49edc3189097698f0741c40160e4109770eeb02"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      16028,
+      286
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        16028,
+        286
+      ],
+      [
+        11,
+        47,
+        1565,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "554cd2e33eaa8424236761e358723e5aa43f00090cebc06118c9d2c470227a78",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "28_tala_split_base_1to2",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/28_tala_split_base_1to2/step-00019074",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1749345072,
+        "sha256": "cd075d75b0c4d9f6d455434a8377bfdef1d52dc7e79ac9c86ac3446ae0ae5b46"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "820a8b7ade76522716d115274ad7c95e81ed7435414adf28944045d18e23757f"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 487,
+        "sha256": "4225f929701b50cd491b3e78c3f86b1ed683547ba060b6d1e0240039def9a398"
+      }
+    ],
+    "expected_ids": [
+      17,
+      25,
+      383,
+      717
+    ],
+    "expected_batch": [
+      [
+        17,
+        25,
+        383,
+        717
+      ],
+      [
+        11,
+        290,
+        350,
+        12
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "2f3d7e15f16c08a08a11c54817b3ff2b58b35baeb9f1cf4adb025e721b8e127a",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "29_tala_bigram",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/29_tala_bigram/step-00019074",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1824989752,
+        "sha256": "987e21ad650c35b071d286f7f0adc8d22eee93d44cf8f4f4390bea3288a48f46"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "8dda8ca0f337742721101b231a868118ef5df2b15e182a9114a69e1036a2457c"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 487,
+        "sha256": "2d546d336634dac99eb61f577fe2ff907c22eb7bd9d6084fc4bb7b963a01ab7d"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      1479,
+      11
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        1479,
+        11
+      ],
+      [
+        11,
+        290,
+        350,
+        13
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "08fc2e41e1c64463cd37aae8539e4662a8b4a97846a89df4f067f305ee8f210a",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "30_tala_conv",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/30_tala_conv/step-00019074",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1821022256,
+        "sha256": "c9bfeefb9fe7beb587d922360b759b8fab15bab30c83dbc8c6f9747cba8e2c96"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "dc61c678c5d168c6561874d900ac090c537e8ab9a3afe294fc840bc784d10b54"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 487,
+        "sha256": "faa73b362cbf7e5bfd1987fdb7ce85c199013ba4f071103e860d87d18e069397"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      2099,
+      286
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        2099,
+        286
+      ],
+      [
+        11,
+        290,
+        350,
+        222
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "eba8cbb391b299183b4b5d4c2e8d64e3e55fa5e3c411fbbc8877ca557110f15f",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "31_tala_gated_base",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/31_tala_gated_base/step-00019074",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1824989744,
+        "sha256": "57c759107df6181bb569bba3db680c17e3e03a4beb7327e15808809d511d9868"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "40d986ed83e32bfe3fd777be96f53177d46fe4b932eed9c439f2cc36c3ca4524"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 490,
+        "sha256": "ec81923d9852579d22af8abd1be83e04f11bb870ea3c1a5fdb8f26a830b300e1"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      2829,
+      11
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        2829,
+        11
+      ],
+      [
+        11,
+        47,
+        11,
+        47
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "3e6b3219962a31d286005aa8d3fc8b401c3725ee6aadf2811daa20bdfae65718",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "32_tala_hash",
+    "recipe_step": 19074,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/10b/32_tala_hash/step-00019074",
+    "revision": "e6d7bd566be1d09e44bb777e5a8ab9972b7493cb",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1838006944,
+        "sha256": "6f66fff1ea11c5cb15e8a11c4e9d4db3e597f849b320926a95792effb2d68315"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "b186b08f1f2b76fcf022a9ff094eea3613842d9ee2586d8b5ed49e687e6afbeb"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 530,
+        "sha256": "390cc0700849c17174d7f37de38516b32d7464c76c6fb4189eb9d2288180513b"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      11
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        11
+      ],
+      [
+        11,
+        47,
+        2969,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "f30be7a5d0057cfddc7de63f6ea5867b75611a08b4438556465be98bc0b593ce",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "03_mha_directkv_20b",
+    "recipe_step": 38147,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/20b/03_mha_directkv_20b/step-00038147",
+    "revision": "cd8cb8a1e1936fd0357f756b23a8adb749ea8124",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 2002134824,
+        "sha256": "75fcb4d9a6cf04929d05b8c36c168b4d614a70a81245c5b2dd778e7736185279"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "4a86e0f7d3774170eb35a22c0b623bf7e628918570c234970c9c01e58ad011b4"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 414,
+        "sha256": "ee3dc8d56fd442735ef3e94c48e696ae68321055ed16e604c8a5c568dbea22f9"
+      }
+    ],
+    "expected_ids": [
+      17,
+      318,
+      257,
+      649
+    ],
+    "expected_batch": [
+      [
+        17,
+        318,
+        257,
+        649
+      ],
+      [
+        11,
+        47,
+        17,
+        11
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "f1e2c4e352a7d8078c41ab33e7421aa319b5042e4776c955f2c6b44250ad822e",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "04_mha_20b",
+    "recipe_step": 38147,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "nonloop/20b/04_mha_20b/step-00038147",
+    "revision": "cd8cb8a1e1936fd0357f756b23a8adb749ea8124",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 1811027848,
+        "sha256": "ea1ece9e78df08dc70a2ffa6a828e5fccaca91522dea22271603a64002dfb53f"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 539,
+        "sha256": "decfb7f464c86c48813893b77f340ab991664502b5fe2dccace2b34fffe8d1bd"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 398,
+        "sha256": "10470b9ad3902fa607a95acd5a864ad895b43008b3aee4f67cdbb1b6f1d66722"
+      }
+    ],
+    "expected_ids": [
+      25,
+      383,
+      3274,
+      13851
+    ],
+    "expected_batch": [
+      [
+        25,
+        383,
+        3274,
+        13851
+      ],
+      [
+        11,
+        47,
+        11,
+        47
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy"
+    ],
+    "verified_backend": null,
+    "tensor_digest": "e9708687f1bea0227bed105d56cb726aead17656c80d568b101040f0925bd6a4",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "sft_lt_mla_l26_100b",
+    "recipe_step": 763,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "sft/ultrachat-100m/sft_lt_mla_l26_100b/step-00000763",
+    "revision": "a1fc3295674a04542f78eeef895fa98a6a07efaf",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 4640562480,
+        "sha256": "a8c04207d709e222373dfc8a143b8c2476f588d99c66cb18e9e97a47a60a0f93"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 540,
+        "sha256": "e99266de9869a23acd2e4ff87ef3d05fc9a2117e43c36f59ae899ec6f02b070d"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 403,
+        "sha256": "7e0f5c78a2a49ca78c192a94c761a67eb146896c753f129f06d8cd7d797ad307"
+      }
+    ],
+    "expected_ids": [
+      17,
+      42,
+      17,
+      42
+    ],
+    "expected_batch": [
+      [
+        17,
+        42,
+        17,
+        42
+      ],
+      [
+        222,
+        46582,
+        198,
+        12
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "481ac01307617195a1e0cefbbf3d6fc337d7ec02c05749de7cd0ead8f5e8cdcd",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  },
+  {
+    "id": "sft_tala_l26_100b",
+    "recipe_step": 763,
+    "repo_id": "zdh2026/TALA-All-94-Checkpoints",
+    "subfolder": "sft/ultrachat-100m/sft_tala_l26_100b/step-00000763",
+    "revision": "a1fc3295674a04542f78eeef895fa98a6a07efaf",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 5010115640,
+        "sha256": "a073c19df2cfe558ec419feade7c62e88cd4cdb71f4260e624a6aeb5a2a4c2da"
+      },
+      {
+        "path": "release_manifest.json",
+        "bytes": 540,
+        "sha256": "2e10d550823a13dc4cf9bb5bfbfdad9195a79bcadc5b290e1453df51275da955"
+      },
+      {
+        "path": "resolved_config.json",
+        "bytes": 520,
+        "sha256": "41cf35d5c89cf8fe845675700136a32f1fc18b7f432123d869887e7f9b4302c9"
+      }
+    ],
+    "expected_ids": [
+      318,
+      257,
+      649,
+      835
+    ],
+    "expected_batch": [
+      [
+        318,
+        257,
+        649,
+        835
+      ],
+      [
+        11,
+        47,
+        48,
+        49
+      ]
+    ],
+    "verified_capabilities": [
+      "cpu-fp32",
+      "strict-load",
+      "greedy",
+      "prefill-decode"
+    ],
+    "verified_backend": "expanded",
+    "tensor_digest": "8e187e5379fa2465469721ae700fe68706a1741d8023b8359b5e1da461de91b2",
+    "adapter": null,
+    "adapter_sha256": null,
+    "license": "apache-2.0",
+    "status": "released"
+  }
+]

@@ -83,7 +83,7 @@ def resolve_runtime(raw: dict[str, Any], *, world_size: int, max_steps: int | No
             training.get("stable_end_update", science.get("stable_end_update", max(warmup, int(total * 0.9)))),
         ),
     ))
-    if max_steps is not None and total < decay_start:
+    if max_steps is not None and total <= decay_start:
         warmup = min(warmup, max(0, total // 4))
         decay_start = max(warmup, total - max(1, total // 4))
     distributed = raw.get("distributed", science.get("distributed", {}))
@@ -209,26 +209,56 @@ def _append_jsonl(path: Path, payload: dict[str, Any]) -> None:
         handle.flush()
 
 
-def train(*, raw: dict[str, Any], data_manifest: Path, output_dir: Path, backend: str, max_steps: int | None, global_batch_size: int | None, micro_batch_size: int | None, save_every: int, log_every: int, resume: Path | None, initialization_artifact_root: Path | None = None) -> None:
+def warm_start(folder, model_config, backend, device):
+    """Validate all architecture fields, including settings invisible in the weights."""
+    from ..release import load_pretrained
+
+    folder = Path(folder).expanduser().resolve()
+    if not folder.is_dir():
+        raise ValueError("--init-from needs a local bundle. Run tala-models path MODEL_ID first.")
+    model = load_pretrained(folder, backend=backend, device="cpu")
+    if type(model.config) is not type(model_config) or model.config != model_config:
+        raise ValueError("warm-start model configuration differs from the training recipe")
+    if device is None:
+        return
+    return model.to(device).train()
+
+
+def train(*, raw: dict[str, Any], data_manifest: Path, output_dir: Path, backend: str, max_steps: int | None, global_batch_size: int | None, micro_batch_size: int | None, save_every: int, log_every: int, resume: Path | None, initialization_artifact_root: Path | None = None, cpu_reference: bool = False, init_from: Path | None = None) -> None:
+    if init_from is not None and resume is not None:
+        raise ValueError("choose a fresh optimizer or --resume, not both")
     rank = int(os.environ.get("RANK", "0")); world = int(os.environ.get("WORLD_SIZE", "1")); local = int(os.environ.get("LOCAL_RANK", "0"))
     distributed = world > 1
-    if not torch.cuda.is_available():
-        raise RuntimeError("production training requires CUDA")
-    torch.cuda.set_device(local); device = torch.device("cuda", local)
+    if cpu_reference:
+        if distributed or backend != "reference":
+            raise ValueError("--cpu-reference requires one process and --backend reference")
+        device = torch.device("cpu")
+    else:
+        if not torch.cuda.is_available():
+            raise RuntimeError("production training requires CUDA. Use --cpu-reference --backend reference for a CPU test.")
+        torch.cuda.set_device(local)
+        device = torch.device("cuda", local)
     if distributed:
         dist.init_process_group("nccl")
     runtime = resolve_runtime(raw, world_size=world, max_steps=max_steps, global_batch_size=global_batch_size, micro_batch_size=micro_batch_size)
     if runtime.precision.lower() not in ("bf16", "bfloat16"):
         raise ValueError("the validated production path uses BF16")
     model_config, looped = load_model_config(raw, backend=backend, initialization_artifact_root=initialization_artifact_root)
+    if cpu_reference:
+        runtime = dataclasses.replace(runtime, precision="fp32")
     seed = int(_science(raw).get("seed", getattr(model_config, "initialization_seed", 0)))
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
     stream = ShuffledPackedTokenStream(data_manifest, "train")
     if stream.context != int(getattr(model_config, "context_length")):
         raise ValueError(f"data context {stream.context} != model context {getattr(model_config, 'context_length')}")
-    model = build_training_model(model_config, looped).to(device)
+    if init_from is not None:
+        if runtime.resume_from_step is not None:
+            raise ValueError("this paper continuation requires --resume with its complete parent state")
+        model = warm_start(init_from, model_config, backend, device)
+    else:
+        model = build_training_model(model_config, looped).to(device)
     parameter_count = sum(parameter.numel() for parameter in model.parameters())
-    optimizer = torch.optim.AdamW(optimizer_groups(model, runtime.weight_decay), lr=runtime.peak_lr, betas=runtime.betas, eps=runtime.eps, fused=True)
+    optimizer = torch.optim.AdamW(optimizer_groups(model, runtime.weight_decay), lr=runtime.peak_lr, betas=runtime.betas, eps=runtime.eps, fused=not cpu_reference)
     completed_step = 0; consumed_positions = 0
     if runtime.resume_from_step is not None and resume is None:
         raise ValueError(
@@ -245,8 +275,17 @@ def train(*, raw: dict[str, Any], data_manifest: Path, output_dir: Path, backend
         completed_step = int(payload["completed_step"]); consumed_positions = int(payload["consumed_positions"])
         torch.set_rng_state(payload["cpu_rng_state"].cpu())
         cuda_states = payload["cuda_rng_states"]
-        state_index = rank if len(cuda_states) == world else local
-        torch.cuda.set_rng_state(cuda_states[state_index].cpu(), device=device)
+        if cpu_reference:
+            if (cuda_states or payload.get("training_contract") != dataclasses.asdict(runtime)
+                    or payload.get("model_config") != dataclasses.asdict(model_config)
+                    or consumed_positions != completed_step * runtime.global_batch_size * stream.context
+                    or payload.get("cpu_stream_identity") != stream.identity):
+                raise ValueError("CPU resume requires a matching full-state CPU run and data identity")
+        else:
+            if not cuda_states:
+                raise ValueError("cannot resume a CPU fixture on CUDA")
+            state_index = rank if len(cuda_states) == world else local
+            torch.cuda.set_rng_state(cuda_states[state_index].cpu(), device=device)
     if distributed:
         model = DDP(
             model, device_ids=[local], broadcast_buffers=False,
@@ -256,7 +295,13 @@ def train(*, raw: dict[str, Any], data_manifest: Path, output_dir: Path, backend
     output_dir.mkdir(parents=True, exist_ok=True)
     schedule = WSDConfig(runtime.peak_lr, runtime.final_lr, runtime.warmup_steps, runtime.decay_start_step, runtime.total_steps)
     if rank == 0:
-        (output_dir / "resolved_runtime.json").write_text(json.dumps({"model": dataclasses.asdict(model_config), "training": dataclasses.asdict(runtime), "parameter_count": parameter_count, "backend": backend, "data": stream.identity, "world_size": world, "torch": torch.__version__, "cuda": torch.version.cuda, "gpu": torch.cuda.get_device_name(device)}, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        if init_from is not None:
+            from ..hub import sha256
+            (output_dir / "warm_start.json").write_text(json.dumps({
+                "initial_weight_sha256": sha256(init_from / "model.safetensors"),
+                "optimizer": "fresh", "start_step": 0, "start_cursor": 0
+            }, indent=2) + "\n")
+        (output_dir / "resolved_runtime.json").write_text(json.dumps({"model": dataclasses.asdict(model_config), "training": dataclasses.asdict(runtime), "parameter_count": parameter_count, "backend": backend, "data": stream.identity, "world_size": world, "torch": torch.__version__, "cuda": torch.version.cuda, "gpu": None if cpu_reference else torch.cuda.get_device_name(device)}, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     model.train(); tokens_per_update = runtime.global_batch_size * stream.context
     for zero in range(completed_step, runtime.total_steps):
         started = time.perf_counter(); step = zero + 1; learning_rate = learning_rate_for_step(schedule, step)
@@ -270,7 +315,8 @@ def train(*, raw: dict[str, Any], data_manifest: Path, output_dir: Path, backend
         for micro, cpu_batch in enumerate(batches):
             batch = {name: value.to(device, non_blocking=True) for name, value in cpu_batch.items()}
             synchronize = model.no_sync() if distributed and micro + 1 < len(batches) else contextlib.nullcontext()
-            with synchronize, torch.autocast("cuda", dtype=torch.bfloat16):
+            precision = contextlib.nullcontext() if cpu_reference else torch.autocast("cuda", dtype=torch.bfloat16)
+            with synchronize, precision:
                 logits = model(batch["input_ids"], batch["segment_ids"], batch["position_ids"])
                 numerator, _ = masked_loss_sum(logits, batch["targets"], batch["loss_mask"])
                 loss = ddp_global_token_mean_loss(numerator, valid, world)
@@ -279,13 +325,16 @@ def train(*, raw: dict[str, Any], data_manifest: Path, output_dir: Path, backend
         if not torch.isfinite(gradient_norm): raise FloatingPointError(f"non-finite gradient at update {step}")
         optimizer.step()
         if distributed: dist.all_reduce(numerator_total)
-        consumed_positions += tokens_per_update; torch.cuda.synchronize(device); elapsed = time.perf_counter() - started
+        consumed_positions += tokens_per_update
+        if not cpu_reference:
+            torch.cuda.synchronize(device)
+        elapsed = time.perf_counter() - started
         row = {"completed_step": step, "processed_positions": consumed_positions, "valid_targets": int(valid), "train_nll": float(numerator_total / valid), "learning_rate": learning_rate, "gradient_norm_before_clip": float(gradient_norm), "step_seconds": elapsed, "positions_per_second": tokens_per_update / elapsed, "backend": backend}
         if rank == 0 and (step <= 3 or step % log_every == 0 or step == runtime.total_steps):
             _append_jsonl(output_dir / "metrics.jsonl", row); print(json.dumps(row, sort_keys=True), flush=True)
         if step % save_every == 0 or step == runtime.total_steps:
             if distributed: dist.barrier()
-            local_cuda_rng = torch.cuda.get_rng_state(device).to(device)
+            local_cuda_rng = None if cpu_reference else torch.cuda.get_rng_state(device).to(device)
             if distributed:
                 gathered_cuda_rng = (
                     [torch.empty_like(local_cuda_rng) for _ in range(world)]
@@ -293,9 +342,9 @@ def train(*, raw: dict[str, Any], data_manifest: Path, output_dir: Path, backend
                 )
                 dist.gather(local_cuda_rng, gather_list=gathered_cuda_rng, dst=0)
             else:
-                gathered_cuda_rng = [local_cuda_rng]
+                gathered_cuda_rng = [] if cpu_reference else [local_cuda_rng]
             if rank == 0:
-                save_checkpoint(output_dir / f"checkpoint-step-{step:08d}.pt", {"format": "tala_training_v2", "model_config": dataclasses.asdict(model_config), "training_contract": dataclasses.asdict(runtime), "model": _unwrap(model).state_dict(), "optimizer": optimizer.state_dict(), "completed_step": step, "consumed_positions": consumed_positions, "cpu_rng_state": torch.get_rng_state(), "cuda_rng_states": [state.cpu() for state in gathered_cuda_rng], "data_cursor": {"global_sequence": step * runtime.global_batch_size}})
+                save_checkpoint(output_dir / f"checkpoint-step-{step:08d}.pt", {"format": "tala_training_v2", **({"cpu_stream_identity": stream.identity} if cpu_reference else {}), "model_config": dataclasses.asdict(model_config), "training_contract": dataclasses.asdict(runtime), "model": _unwrap(model).state_dict(), "optimizer": optimizer.state_dict(), "completed_step": step, "consumed_positions": consumed_positions, "cpu_rng_state": torch.get_rng_state(), "cuda_rng_states": [state.cpu() for state in gathered_cuda_rng], "data_cursor": {"global_sequence": step * runtime.global_batch_size}})
             if distributed: dist.barrier()
     if distributed: dist.destroy_process_group()
 

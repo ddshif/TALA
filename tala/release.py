@@ -42,6 +42,8 @@ def load_pretrained(
     source: str | Path,
     *,
     revision: str | None = None,
+    subfolder: str = "",
+    offline: bool = False,
     backend: str = "reference",
     device: str | torch.device = "cpu",
 ) -> nn.Module:
@@ -55,23 +57,63 @@ def load_pretrained(
     except ImportError as error:
         raise RuntimeError("install the 'release' extra") from error
 
-    root = Path(source)
+    root = Path(source).expanduser()
+    if subfolder and any(not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", part)
+                         for part in subfolder.split("/")):
+        raise ValueError("subfolder must be a safe relative bundle directory")
     if revision is not None:
         if not re.fullmatch(r"[0-9a-f]{40}", revision):
             raise ValueError("revision must be a full Hugging Face commit SHA")
         from huggingface_hub import snapshot_download
 
         root = Path(snapshot_download(
-            repo_id=str(source), revision=revision, allow_patterns=list(_RELEASE_FILES),
-            token=False,
+            repo_id=str(source), revision=revision,
+            allow_patterns=[(Path(subfolder) / f).as_posix() for f in _RELEASE_FILES],
+            token=False, local_files_only=offline,
         ))
+    elif not subfolder:
+        from .hub import local_or_cached
+        root = local_or_cached(source, offline=offline)
+    root = root / subfolder
+    for name in _RELEASE_FILES:
+        if not (root / name).is_file():
+            raise FileNotFoundError(f"missing {name} in {root}. Restore the complete model bundle.")
     manifest = json.loads((root / _RELEASE_FILES[0]).read_text(encoding="utf-8"))
     if manifest["paper"] not in _RELEASE_PAPERS or manifest["config_file"] != _RELEASE_FILES[1]:
         raise ValueError("unsupported TALA release contract")
     _verify_files(root, manifest)
     raw = json.loads((root / _RELEASE_FILES[1]).read_text(encoding="utf-8"))
+    if manifest.get("artifact_type") == "soft_bank_discovery_diagnostic":
+        # Use only bundled code. A downloaded model directory never supplies executable code.
+        from .models.softbank import SoftBank
+        if (backend != "reference" or manifest.get("adapter") != "softbank.py"
+                or manifest.get("adapter_sha256") != "7783134346a02b84179302347db5ee10c0853c784e5bd7dd55adad28485aa20c"
+                or raw.get("architecture_id") not in {"b150_soft_budget", "b150_no_pressure"}):
+            raise ValueError("expected a supported B150 release with the reference backend")
+        model = SoftBank(raw["model"])
+        state = load_file(root / _RELEASE_FILES[2], device="cpu")
+        expected = model.state_dict()
+        if (state.keys() != expected.keys()
+                or any(v.shape != expected[k].shape or v.dtype != expected[k].dtype for k, v in state.items())
+                or not torch.equal(state["policy.legal"], model.policy.legal)):
+            raise ValueError("B150 tensor or causal gate mask mismatch")
+        cfg = model.config
+        if (sum(p.numel() for p in model.parameters()), cfg.layers, cfg.loops, cfg.context_length,
+                "float32") != tuple(manifest[k] for k in ("unique_parameters", "physical_layers",
+                                                          "recursions", "context_length", "weight_dtype")):
+            raise ValueError("B150 release metadata mismatch")
+        model.load_state_dict(state, strict=True, assign=True)
+        return model.to(device).eval().requires_grad_(False)
+    if manifest.get("adapter") is not None:
+        raise ValueError("unsupported model adapter")
     config, looped = load_model_config(raw, backend=backend)
-    model = build_training_model(config, looped)
+    # Assign the mapped safetensors directly. Recreate the non-persistent
+    # rotary buffer from the same constructor used by the native model.
+    from .models.components import RotaryEmbedding
+    with torch.device("meta"):
+        model = build_training_model(config, looped)
+    if isinstance(getattr(model, "rotary", None), RotaryEmbedding):
+        model.rotary = RotaryEmbedding(2 * model.rotary.inv_freq.numel(), config.context_length)
     identity = (
         sum(param.numel() for param in model.parameters()),
         config.num_layers, config.recursions if looped else 1, config.context_length,
@@ -97,6 +139,8 @@ def load_pretrained(
         ):
             raise ValueError(f"checkpoint dtype differs from model for {name}")
     model.load_state_dict(state, strict=True, assign=True)
+    if any(b.is_meta for b in model.buffers()):
+        raise ValueError("uninitialized runtime buffer after model-only load")
     return model.to(device).eval()
 
 
@@ -115,6 +159,8 @@ def generate_reference(
         raise ValueError("prompt and requested continuation must fit the configured context")
     if model.training:
         raise ValueError("call eval() before reference generation")
+    if input_ids.min() < 0 or input_ids.max() >= model.config.vocab_size:
+        raise ValueError("token ID outside model vocabulary")
     input_ids = input_ids.to(next(model.parameters()).device)
     prefix = input_ids.unsqueeze(0)
     for _ in range(max_new_tokens):
@@ -145,6 +191,8 @@ def generate_cached(
     capacity = input_ids.numel()+max_new_tokens
     if max_new_tokens<0 or capacity>model.config.context_length:
         raise ValueError("prompt and continuation must fit the configured context")
+    if input_ids.min() < 0 or input_ids.max() >= model.config.vocab_size:
+        raise ValueError("token ID outside model vocabulary")
     ids = input_ids.to(model.embedding.weight.device)[None]
     if not max_new_tokens:
         return ids[0,:0]

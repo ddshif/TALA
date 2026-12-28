@@ -42,6 +42,20 @@ def main() -> None:
             "kv_bytes_per_token_per_physical_layer": None,
             "note": "logical-KV accounting for this specialized non-loop variant is config-specific",
         }
+        width = None
+        if cfg.mode == "clla_share2" and cfg.num_layers % 2 == 0:
+            width = (cfg.num_layers // 2) * cfg.rank
+        elif cfg.mode == "mla_by_layer":
+            width = sum(cfg.layer_ranks)
+        elif cfg.mode == "mla":
+            width = cfg.num_layers * cfg.mla_rank
+        elif cfg.mode in {"gall_mla", "gall_mla_no_l1_stage"}:
+            width = cfg.base_rank + (cfg.num_layers - cfg.stage_start_layer + 1) * cfg.stage_rank
+        if width is not None:
+            whole = 2 * (width + cfg.num_layers * cfg.position_dim)
+            payload.pop("note")
+            payload.update(kv_bytes_per_token_model=whole,
+                           kv_bytes_per_token_per_physical_layer=whole / cfg.num_layers, scalar_bytes=2)
     print(json.dumps(payload, indent=2, sort_keys=True))
 
 

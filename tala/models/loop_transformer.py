@@ -90,7 +90,28 @@ class LoopedTransformer(nn.Module):
         trace: list[dict[str, Any]] | None = None,
         return_hidden: bool = False,
     ) -> Tensor | tuple[Tensor, Tensor]:
-        hidden = self.embedding(input_ids)
+        hidden = self.forward_embeddings(self.embedding(input_ids), segment_ids, position_ids, trace=trace)
+        logits = F.linear(self.output_norm(hidden), self.embedding.weight)
+        if labels is not None:
+            loss = F.cross_entropy(
+                logits.float().reshape(-1, logits.shape[-1]),
+                labels.reshape(-1),
+                ignore_index=-100,
+            )
+            return (loss, hidden) if return_hidden else loss
+        return (logits, hidden) if return_hidden else logits
+
+    def forward_embeddings(self, hidden: Tensor, segment_ids: Tensor, position_ids: Tensor, *,
+                           trace: list[dict[str, Any]] | None = None) -> Tensor:
+        """Run the shared decoder stack on pre-context embeddings [B, T, D].
+
+        Return the last hidden state before output normalization. Keep the same
+        autograd graph for all Base readers. Each call owns fresh sequence state.
+        """
+        if (hidden.ndim != 3 or hidden.shape[-1] != self.config.hidden_size
+                or segment_ids.shape not in (hidden.shape[:2], (1, hidden.shape[1]))
+                or position_ids.shape not in (hidden.shape[:2], (1, hidden.shape[1]))):
+            raise ValueError("expected embeddings [B,T,D] and matching segment and position IDs [B,T]")
         cos, sin = self.rotary(position_ids, hidden.dtype)
         memories: list[dict[str, Any] | None] = [None] * len(self.layers)
         for recursion in range(1, self.config.recursions + 1):
@@ -109,15 +130,7 @@ class LoopedTransformer(nn.Module):
                 )
             if recursion < self.config.recursions:
                 hidden = recursion_input + self.update_norm(hidden - recursion_input)
-        logits = F.linear(self.output_norm(hidden), self.embedding.weight)
-        if labels is not None:
-            loss = F.cross_entropy(
-                logits.float().reshape(-1, logits.shape[-1]),
-                labels.reshape(-1),
-                ignore_index=-100,
-            )
-            return (loss, hidden) if return_hidden else loss
-        return (logits, hidden) if return_hidden else logits
+        return hidden
 
     @property
     def parameter_count(self) -> int:

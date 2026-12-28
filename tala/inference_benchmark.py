@@ -108,3 +108,48 @@ def measure_request(decoder, ids, *, steps=128, timing_mode="eager"):
                 effective_backend=decoder.backend, compact_base_path=cache.compact_base_path,
                 timing_mode=timing_mode, **graph,
                 prefill_memory=prefill_stats, decode_memory=decode_memory.stats())
+
+
+def check_repeats(shape, steps, mode, repeats, paper_single):
+    if paper_single:
+        if tuple(shape) != (1, 4096) or steps != 128 or mode != "graph" or repeats not in (1, 2):
+            raise ValueError("Table 24 single-request trials require B=1, T=4096, graph, 128 steps and 1 or 2 trials")
+    elif repeats < 3:
+        raise ValueError("use at least three independent timing repeats")
+
+
+@torch.inference_mode()
+def check_graph(decoder, ids, steps, atol=0.125):
+    """Compare four next-token logits on independent eager and captured caches."""
+    from .inference_graph import CapturedDecode
+
+    prompt = ids[:1, :-steps]
+    continuation = ids[:1, -steps:]
+    first, eager = decoder.prefill(prompt, capacity=ids.shape[1])
+    second, graph = decoder.prefill(prompt, capacity=ids.shape[1])
+    if (eager.compact_fallback_reason or graph.compact_fallback_reason
+            or eager.length != graph.length or graph.length != prompt.shape[1]):
+        raise RuntimeError("invalid preflight cache")
+    if eager.allocated_bytes != graph.allocated_bytes or eager.inventory() != graph.inventory():
+        raise RuntimeError("cache layouts differ before capture")
+    runner = CapturedDecode(decoder, graph, continuation[:, :1])
+    errors = []
+    for index in range(1 + min(steps, 4)):
+        if index:
+            token = continuation[:, index - 1:index]
+            first = decoder.decode(token, eager)
+            second = runner.decode(token)
+        if (graph.length != eager.length or graph.length != prompt.shape[1] + index
+                or graph.device_position.item() != graph.length):
+            raise RuntimeError("graph cursor diverged from eager decode")
+        err = (first.float() - second.float()).abs().max().item()
+        if not err <= atol or not torch.equal(first.argmax(-1), second.argmax(-1)):
+            raise RuntimeError(f"BF16 graph parity failed at step {index}, abs error {err}")
+        errors.append(err)
+    allocated = graph.allocated_bytes
+    eager.reset()
+    graph.reset()
+    if eager.length or graph.length:
+        raise RuntimeError("failed to reset the test caches")
+    return dict(passed=True, batch=1, atol=atol, max_abs=max(errors),
+                steps=len(errors) - 1, cache_bytes=allocated, greedy_equal=True)

@@ -408,18 +408,7 @@ class NonLoopAttention(nn.Module):
             self.contextual_k = nn.Linear(cfg.hidden_size, cfg.hidden_size, bias=False)
             self.v_table = TokenTable(cfg)
 
-    def forward(
-        self,
-        hidden: Tensor,
-        token_embedding: Tensor,
-        token_ids: Tensor,
-        cos: Tensor,
-        sin: Tensor,
-        segment_ids: Tensor,
-        *,
-        base: Tensor | dict[str, Tensor] | None,
-        trace: list[dict[str, Any]] | None,
-    ) -> Tensor:
+    def project_query_position(self, hidden, cos, sin):
         batch, length, _ = hidden.shape
         query = self.q_proj(hidden).view(
             batch, length, self.cfg.num_heads, -1
@@ -434,6 +423,9 @@ class NonLoopAttention(nn.Module):
             self.position_k(hidden).unsqueeze(1),
             cos.to(hidden.dtype), sin.to(hidden.dtype),
         )
+        return torch.cat((content_query, position_query), dim=-1), position_key
+
+    def content(self, hidden, token_embedding, token_ids, base):
         sources: list[str]
 
         if self.mode in {
@@ -510,7 +502,23 @@ class NonLoopAttention(nn.Module):
                 value = value + self.v_table(token_ids)
                 sources.append("layer_private_V_table")
 
-        full_query = torch.cat((content_query, position_query), dim=-1)
+        return key, value, sources
+
+    def forward(
+        self,
+        hidden: Tensor,
+        token_embedding: Tensor,
+        token_ids: Tensor,
+        cos: Tensor,
+        sin: Tensor,
+        segment_ids: Tensor,
+        *,
+        base: Tensor | dict[str, Tensor] | None,
+        trace: list[dict[str, Any]] | None,
+    ) -> Tensor:
+        batch, length, _ = hidden.shape
+        full_query, position_key = self.project_query_position(hidden, cos, sin)
+        key, value, sources = self.content(hidden, token_embedding, token_ids, base)
         full_key = torch.cat((
             key,
             position_key.expand(-1, self.cfg.num_heads, -1, -1),

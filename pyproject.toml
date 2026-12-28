@@ -23,6 +23,10 @@ release = ["safetensors>=0.4.5", "huggingface_hub>=0.28", "tiktoken>=0.7"]
 inference = ["nvidia-ml-py>=12"]
 
 [project.scripts]
+tala-paper = "tala.cli.paper:main"
+tala-run = "tala.cli.run:main"
+tala-table24 = "tala.cli.table24:main"
+tala-models = "tala.cli.models:main"
 tala-count-resources = "tala.cli.count_resources:main"
 tala-train = "tala.cli.train:main"
 tala-evaluate = "tala.cli.evaluate:main"
@@ -35,3 +39,6 @@ include = ["tala*"]
 
 # The tested environment is recorded separately.  A broad lower bound is used
 # here until the clean-room dependency lock is validated.
+
+[tool.setuptools.package-data]
+tala = ["registry.json", "archive.json"]
