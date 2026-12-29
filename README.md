@@ -5,14 +5,22 @@
 <p align="center">
   <a href="https://ddshif.github.io/TALA/"><img src="https://ddshif.github.io/TALA/project-website.svg" alt="Project Website ↗" width="196" height="40"></a>
   <a href="https://www.youtube.com/watch?v=V1RcBUc7xEE"><img src="https://ddshif.github.io/TALA/youtube-video.svg" alt="YouTube Video ↗" width="196" height="40"></a>
+  <br>
+  <a href="https://arxiv.org/abs/2611.39694v2"><img src="https://img.shields.io/badge/arXiv-2611.39694-B31B1B?logo=arxiv&amp;logoColor=white" alt="arXiv 2611.39694"></a>
+  <a href="https://huggingface.co/papers/2611.39694"><img src="https://img.shields.io/badge/Hugging%20Face-Papers-FFD65A?logo=huggingface&amp;logoColor=FFD65A" alt="Hugging Face Papers"></a>
+  <a href="https://huggingface.co/zdh2026/TALA-All-94-Checkpoints"><img src="https://img.shields.io/badge/Checkpoints-94-ffb000?logo=huggingface&amp;logoColor=FFD65A" alt="94 public checkpoints"></a>
+  <a href="https://github.com/ddshif/TALA/stargazers"><img src="https://img.shields.io/github/stars/ddshif/TALA?style=social" alt="GitHub stars"></a>
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2611.39694v2">Paper</a> &emsp;
-  <a href="https://dev.to/ddshif/what-should-transformers-share-across-layers-j21">Blog</a> &emsp;
-  <a href="https://huggingface.co/zdh2026/TALA-All-94-Checkpoints"><strong>94&nbsp;checkpoints</strong></a> &emsp;
-  <a href="#quick-start">Quick&nbsp;start</a> &emsp;
-  <a href="https://colab.research.google.com/github/ddshif/TALA/blob/main/examples/tala_cpu.ipynb">Colab</a>
+  <a href="https://dev.to/ddshif/what-should-transformers-share-across-layers-j21">Blog</a> ·
+  💡&nbsp;<a href="#architecture">Method</a> ·
+  🤗&nbsp;<a href="https://huggingface.co/collections/zdh2026/tala-research-models">Models</a> ·
+  ⚡&nbsp;<a href="https://ddshif.github.io/TALA/#results">Results</a> ·
+  🚀&nbsp;<a href="#quick-start">Quick&nbsp;start</a> ·
+  <a href="https://colab.research.google.com/github/ddshif/TALA/blob/main/examples/tala_cpu.ipynb">Colab</a> ·
+  🛠️&nbsp;<a href="#python-api">Code</a> ·
+  📜&nbsp;<a href="#citation-and-license">Cite</a>
 </p>
 
 Looped Transformers share weights across passes. Standard attention still needs a separate KV cache for each pass. With 26 layers and four passes, our 1.2B model would store **104 sets of keys and values per token**.
