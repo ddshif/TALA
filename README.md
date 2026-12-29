@@ -1,6 +1,6 @@
 <h1 align="center">TALA</h1>
 
-<p align="center"><strong>Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents</strong></p>
+<p align="center"><strong>Breaking the KV Cache Bottleneck in&nbsp;Looped&nbsp;Transformers with&nbsp;Shared&nbsp;Token&nbsp;Latents</strong></p>
 
 <p align="center">
   <a href="https://ddshif.github.io/TALA/"><img src="https://ddshif.github.io/TALA/project-website.svg" alt="Project Website ↗" width="196" height="40"></a>
@@ -19,7 +19,7 @@ Looped Transformers share weights across passes. Standard attention still needs 
 
 **Token-Anchored Latent Attention (TALA)** computes a *Base* once from each token’s embedding and shares it across all layers and passes. Each layer combines that Base with a small *Stage* from its current hidden state to form its own keys and values.
 
-This cuts the persistent BF16 cache from 677.6 to 55.6 KiB per token (**12.2× compression**).
+The persistent BF16 KV cache shrinks from 677.6 to 55.6 KiB per token (**12.2×**).
 
 <p align="center">
   <a href="#architecture"><img src="docs/media/tala-architecture.png" alt="A token embedding supplies the Base to every layer and loop. Each layer adds a Stage computed from its current hidden state to form keys and values." width="600"></a>
@@ -35,10 +35,15 @@ This cuts the persistent BF16 cache from 677.6 to 55.6 KiB per token (**12.2× c
 
 We trained two 1.2B-scale models on **100B tokens** each, with about 55 KiB of KV cache per token. Compared with looped Multi-head Latent Attention (LT-MLA), TALA gained **1.58 points** on five-shot Commonsense9 and **5.71 points** on RULER-13.
 
-| Model | Dev NLL ↓ | Commonsense9 (5-shot) ↑ | RULER-13 (4K) ↑ |
-| :--- | ---: | ---: | ---: |
-| [LT-MLA](https://huggingface.co/zdh2026/TALA-All-94-Checkpoints/tree/a1fc3295674a04542f78eeef895fa98a6a07efaf/looped/100b/lt_mla_l26_100b/step-00190735) | 2.245 | 60.98 | 63.22 |
-| [TALA](https://huggingface.co/zdh2026/TALA-1.2B-100B) | **2.218** | **62.56** | **68.93** |
+<div align="center">
+
+| Metric | [LT-MLA](https://huggingface.co/zdh2026/TALA-All-94-Checkpoints/tree/a1fc3295674a04542f78eeef895fa98a6a07efaf/looped/100b/lt_mla_l26_100b/step-00190735) | [TALA](https://huggingface.co/zdh2026/TALA-1.2B-100B) |
+| :--- | ---: | ---: |
+| Dev NLL ↓ | 2.245 | **2.218** |
+| Commonsense9 (5-shot) ↑ | 60.98 | **62.56** |
+| RULER-13 (4K) ↑ | 63.22 | **68.93** |
+
+</div>
 
 We measured NLL and Commonsense9 before instruction tuning and RULER-13 after the same short UltraChat fine-tune for both models. Pretraining used 3.08 × 10²¹ FLOPs for TALA and 2.86 × 10²¹ for LT-MLA.
 
